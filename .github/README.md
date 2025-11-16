@@ -1,7 +1,7 @@
 <div align="center">
 
 # 💼 Portfólio Pessoal – Diogo Ataide
-  
+
 [![Deploy](https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel)](https://portfolio-diogoataide.vercel.app)
 [![GitHub Stars](https://img.shields.io/github/stars/diatsilva007/portfolio?style=social)](https://github.com/diatsilva007/portfolio/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/diatsilva007/portfolio)](https://github.com/diatsilva007/portfolio/commits)
@@ -17,8 +17,6 @@
 
 </div>
 
-
-
 ## 📌 Visão Geral
 
 Este repositório contém o código-fonte do meu portfólio pessoal, onde apresento meus projetos, habilidades e experiências profissionais. O objetivo é fornecer uma visão clara e organizada do meu trabalho como desenvolvedor.
@@ -27,10 +25,26 @@ Este repositório contém o código-fonte do meu portfólio pessoal, onde aprese
 
 ## 🚀 Tecnologias Utilizadas
 
-- **HTML5** – Estruturação semântica das páginas.
-- **CSS3** – Estilização responsiva e moderna.
-- **JavaScript (ES6+)** – Interatividade e funcionalidades dinâmicas.
-- **Vercel** – Hospedagem e deploy contínuo.
+### Frontend
+
+- **React 18** – Biblioteca para construção de interfaces de usuário
+- **Vite** – Build tool rápida e moderna
+- **Styled Components** – CSS-in-JS para estilização de componentes
+- **Framer Motion** – Biblioteca de animações para React
+- **React i18next** – Internacionalização (PT/EN)
+
+### UI/UX
+
+- **Swiper.js** – Carrossel touch-friendly para portfolio
+- **Particles.js** – Efeitos de partículas interativas
+- **Boxicons & Font Awesome** – Ícones modernos
+- **Design Responsivo** – Mobile-first com breakpoints otimizados
+
+### Ferramentas & Deploy
+
+- **Vercel** – Hospedagem e deploy contínuo
+- **Git & GitHub** – Controle de versão
+- **Tawk.to** – Chat ao vivo para contato
 
 ---
 
@@ -40,13 +54,28 @@ Este repositório contém o código-fonte do meu portfólio pessoal, onde aprese
   <img src="https://github.com/diatsilva007/portfolio/blob/main/docs/README%20files/portfolio-apresentation.gif" alt="Apresentação do Portfólio" width="100%" height="100%"/>
 </div>
 
-> Interface limpa, responsiva e moderna — 100% HTML, CSS e JavaScript.
+> Interface limpa, responsiva e moderna — React + Vite
+
+---
+
+## ✨ Features
+
+- 🌐 **Multilíngue** – Suporte para Português e Inglês
+- 📱 **100% Responsivo** – Otimizado para mobile, tablet e desktop
+- ⚡ **Performance** – Build otimizado com Vite
+- 🎨 **Animações Suaves** – Framer Motion para transições elegantes
+- 💬 **Chat ao Vivo** – Integração com Tawk.to
+- 🎭 **Carrossel Touch** – Navegação intuitiva no portfolio
+- 🌙 **Tema Escuro** – Design moderno com paleta dark
+- 📥 **Download de Currículo** – PDF disponível para download
+
+---
 
 ## 🖥️ Visualização
 
 Acesse a versão online do portfólio:
 
-👉 [https://portfolio-diogoataide.vercel.app](https://portfolio-diogoataide.vercel.app)
+👉 [https://www.diogoataide.dev](https://www.diogoataide.dev)
 
 ---
 
@@ -64,10 +93,23 @@ Acesse a versão online do portfólio:
    cd portfolio
    ```
 
-3. **Abra o arquivo index.html dentro da pasta portfolio, na raiz do projeto, no seu navegador de preferência**
+3. **Instale as dependências:**
 
    ```bash
-   index.html
+   npm install
+   ```
+
+4. **Execute o projeto em modo de desenvolvimento:**
+
+   ```bash
+   npm run dev
+   ```
+
+5. **Acesse no navegador:**
+
+   ```
+   http://localhost:5173
+   ```
 
 ## 📂 Estrutura do Projeto
 
@@ -153,9 +195,3 @@ Contribuições são bem-vindas! Se você deseja sugerir melhorias ou corrigir a
  # 🙅‍♂️
  
  </div>
-
-
-
-
-
-
