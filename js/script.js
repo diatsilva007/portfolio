@@ -91,14 +91,14 @@ function setLanguage(language) {
         if (translationValue !== undefined) {
           // Tratar placeholders de input/textarea
           if (
-            (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') &&
+            (element.tagName === "INPUT" || element.tagName === "TEXTAREA") &&
             element.placeholder &&
-            key.startsWith('form-placeholder-')
+            key.startsWith("form-placeholder-")
           ) {
             element.placeholder = translationValue;
           }
           // Tratar elementos que podem conter HTML (como o rodapé com &copy;)
-          else if (element.id === 'footer' && key === 'footer') {
+          else if (element.id === "footer" && key === "footer") {
             const currentYear = new Date().getFullYear(); // Obtém o ano atual
             element.innerHTML = translationValue.replace("{YEAR}", currentYear); // Substitui {YEAR} pelo ano atual
           }
@@ -115,20 +115,27 @@ function setLanguage(language) {
       });
 
       // Lógica para traduzir atributos específicos (como alt, title)
-      document.querySelectorAll('[data-translate-attr-alt], [data-translate-attr-title]').forEach(element => {
-        const attrsToTranslate = ['alt', 'title']; // Adicione outros atributos se necessário
-        attrsToTranslate.forEach(attr => {
-          const attrKey = element.getAttribute(`data-translate-attr-${attr}`);
-          if (attrKey) {
-            const translationValue = translations[attrKey];
-            if (translationValue !== undefined) {
-              element.setAttribute(attr, translationValue);
-            } else {
-              console.warn(`Attribute translation key "${attrKey}" for attribute "${attr}" not found for language "${language}". Element:`, element);
+      document
+        .querySelectorAll(
+          "[data-translate-attr-alt], [data-translate-attr-title]"
+        )
+        .forEach((element) => {
+          const attrsToTranslate = ["alt", "title"]; // Adicione outros atributos se necessário
+          attrsToTranslate.forEach((attr) => {
+            const attrKey = element.getAttribute(`data-translate-attr-${attr}`);
+            if (attrKey) {
+              const translationValue = translations[attrKey];
+              if (translationValue !== undefined) {
+                element.setAttribute(attr, translationValue);
+              } else {
+                console.warn(
+                  `Attribute translation key "${attrKey}" for attribute "${attr}" not found for language "${language}". Element:`,
+                  element
+                );
+              }
             }
-          }
+          });
         });
-      });
       // Atualizar o lang da tag <html>
       document.documentElement.lang = language === "pt" ? "pt-br" : language;
     })
@@ -381,7 +388,33 @@ if (document.querySelector(".portfolio-swiper")) {
     ".portfolio-swiper .swiper-slide"
   );
   portfolioSlides.forEach((slide) => {
-    slide.addEventListener("click", function () {
+    const handleCardInteraction = function (e) {
+      const portfolioBox = this.querySelector(".portfolio-box");
+
+      // Previne que links internos ativem o toggle
+      if (e.target.closest("a")) {
+        return;
+      }
+
+      // Previne comportamento padrão em touch para evitar duplo clique
+      if (e.type === "touchend") {
+        e.preventDefault();
+      }
+
+      // Toggle da classe active no card clicado
+      if (portfolioBox) {
+        // Remove active de todos os outros cards
+        portfolioSlides.forEach((otherSlide) => {
+          const otherBox = otherSlide.querySelector(".portfolio-box");
+          if (otherBox && otherBox !== portfolioBox) {
+            otherBox.classList.remove("active");
+          }
+        });
+
+        // Toggle active no card atual
+        portfolioBox.classList.toggle("active");
+      }
+
       // Verifica se é uma visualização móvel (ex: largura da tela menor que 640px,
       // que é o breakpoint onde o layout do swiper começa a mudar no seu código)
       // Ajuste o valor 640 conforme os breakpoints do seu Swiper/CSS, se necessário.
@@ -395,7 +428,11 @@ if (document.querySelector(".portfolio-swiper")) {
           portfolioSwiper.autoplay.stop();
         }
       }
-    });
+    };
+
+    // Adiciona listeners para click e touch
+    slide.addEventListener("click", handleCardInteraction);
+    slide.addEventListener("touchend", handleCardInteraction);
   });
 
   // --- MELHORIA ADICIONAL: Reiniciar autoplay ao clicar fora do Swiper ---
@@ -689,84 +726,92 @@ document.addEventListener("DOMContentLoaded", () => {
   // Garante que o DOM está carregado
   const testimonials = [
     {
-      originalText: "Quero agradecer ao Diogo Ataide pelo excelente trabalho realizado em nosso site! O resultado ficou super didático, criativo e com uma navegação fácil e intuitiva. Parabéns pela dedicação e profissionalismo. Super recomendo!",
+      originalText:
+        "Quero agradecer ao Diogo Ataide pelo excelente trabalho realizado em nosso site! O resultado ficou super didático, criativo e com uma navegação fácil e intuitiva. Parabéns pela dedicação e profissionalismo. Super recomendo!",
       originalAuthor: "Geisiane da Costa",
       originalRole: "Gerente da Mega Dogão Carioca",
       avatar: "img/avatars/Geisiane-da-Costa.jpg", // Substitua pela URL real
       textKey: "testimonial_geisiane_text",
       authorKey: "testimonial_geisiane_author",
       roleKey: "testimonial_geisiane_role",
-      avatarAltKey: "testimonial_geisiane_avatar_alt"
+      avatarAltKey: "testimonial_geisiane_avatar_alt",
     },
     {
-      originalText: "A aplicação web que o Diogo desenvolveu para nós superou todas as expectativas. É intuitiva, rápida e melhorou significativamente nosso fluxo de trabalho.",
+      originalText:
+        "A aplicação web que o Diogo desenvolveu para nós superou todas as expectativas. É intuitiva, rápida e melhorou significativamente nosso fluxo de trabalho.",
       originalAuthor: "Carlos Pereira",
       originalRole: "Diretor de Operações, Designs Criativos Co.",
       avatar: "https://placehold.co/100x100/00eeff/1f242d?text=CP", // Substitua pela URL real
       textKey: "testimonial_carlos_text",
       authorKey: "testimonial_carlos_author",
       roleKey: "testimonial_carlos_role",
-      avatarAltKey: "testimonial_carlos_avatar_alt"
+      avatarAltKey: "testimonial_carlos_avatar_alt",
     },
     {
-      originalText: "Profissionalismo exemplar e um olhar atento aos detalhes. O Diogo entregou um produto de alta qualidade dentro do prazo.",
+      originalText:
+        "Profissionalismo exemplar e um olhar atento aos detalhes. O Diogo entregou um produto de alta qualidade dentro do prazo.",
       originalAuthor: "Mariana Costa",
       originalRole: "CEO, Inovações Digitais",
       avatar: "https://placehold.co/100x100/00eeff/1f242d?text=MC", // Substitua pela URL real
       textKey: "testimonial_mariana_text",
       authorKey: "testimonial_mariana_author",
       roleKey: "testimonial_mariana_role",
-      avatarAltKey: "testimonial_mariana_avatar_alt"
+      avatarAltKey: "testimonial_mariana_avatar_alt",
     },
     {
-      originalText: "A experiência de trabalhar com o Diogo foi incrível. Ele não só atendeu às nossas necessidades, mas também trouxe ideias inovadoras que melhoraram nosso projeto.",
+      originalText:
+        "A experiência de trabalhar com o Diogo foi incrível. Ele não só atendeu às nossas necessidades, mas também trouxe ideias inovadoras que melhoraram nosso projeto.",
       originalAuthor: "Roberto Silva",
       originalRole: "Gerente de Projetos, Tech Solutions",
       avatar: "https://placehold.co/100x100/00eeff/1f242d?text=RS", // Substitua pela URL real
       textKey: "testimonial_roberto_text",
       authorKey: "testimonial_roberto_author",
       roleKey: "testimonial_roberto_role",
-      avatarAltKey: "testimonial_roberto_avatar_alt"
+      avatarAltKey: "testimonial_roberto_avatar_alt",
     },
     {
-      originalText: "O Diogo é um profissional excepcional. Sua capacidade de entender nossas necessidades e transformá-las em soluções práticas foi impressionante.",
+      originalText:
+        "O Diogo é um profissional excepcional. Sua capacidade de entender nossas necessidades e transformá-las em soluções práticas foi impressionante.",
       originalAuthor: "Ana Oliveira",
       originalRole: "Coordenadora de Marketing, Agência Criativa",
       avatar: "https://placehold.co/100x100/00eeff/1f242d?text=AO", // Substitua pela URL real
       textKey: "testimonial_ana_text",
       authorKey: "testimonial_ana_author",
       roleKey: "testimonial_ana_role",
-      avatarAltKey: "testimonial_ana_avatar_alt"
+      avatarAltKey: "testimonial_ana_avatar_alt",
     },
     {
-      originalText: "A dedicação e o profissionalismo do Diogo foram fundamentais para o sucesso do nosso projeto. Ele superou nossas expectativas em todos os aspectos.",
+      originalText:
+        "A dedicação e o profissionalismo do Diogo foram fundamentais para o sucesso do nosso projeto. Ele superou nossas expectativas em todos os aspectos.",
       originalAuthor: "Lucas Santos",
       originalRole: "Fundador, Startups Inovadoras",
       avatar: "https://placehold.co/100x100/00eeff/1f242d?text=LS", // Substitua pela URL real
       textKey: "testimonial_lucas_text",
       authorKey: "testimonial_lucas_author",
       roleKey: "testimonial_lucas_role",
-      avatarAltKey: "testimonial_lucas_avatar_alt"
+      avatarAltKey: "testimonial_lucas_avatar_alt",
     },
     {
-      originalText: "A colaboração com o Diogo foi uma experiência enriquecedora. Ele trouxe uma nova perspectiva ao nosso projeto e ajudou a transformá-lo em algo realmente especial.",
+      originalText:
+        "A colaboração com o Diogo foi uma experiência enriquecedora. Ele trouxe uma nova perspectiva ao nosso projeto e ajudou a transformá-lo em algo realmente especial.",
       originalAuthor: "Fernanda Lima",
       originalRole: "Designer Gráfico, Estúdio Criativo",
       avatar: "https://placehold.co/100x100/00eeff/1f242d?text=FL", // Substitua pela URL real
       textKey: "testimonial_fernanda_text",
       authorKey: "testimonial_fernanda_author",
       roleKey: "testimonial_fernanda_role",
-      avatarAltKey: "testimonial_fernanda_avatar_alt"
+      avatarAltKey: "testimonial_fernanda_avatar_alt",
     },
     {
-      originalText: "O Diogo é um desenvolvedor talentoso e comprometido. Sua atenção aos detalhes e sua capacidade de resolver problemas foram cruciais para o sucesso do nosso projeto.",
+      originalText:
+        "O Diogo é um desenvolvedor talentoso e comprometido. Sua atenção aos detalhes e sua capacidade de resolver problemas foram cruciais para o sucesso do nosso projeto.",
       originalAuthor: "Gustavo Almeida",
       originalRole: "CTO, Soluções Tecnológicas",
       avatar: "https://placehold.co/100x100/00eeff/1f242d?text=GA", // Substitua pela URL real
       textKey: "testimonial_gustavo_text",
       authorKey: "testimonial_gustavo_author",
       roleKey: "testimonial_gustavo_role",
-      avatarAltKey: "testimonial_gustavo_avatar_alt"
+      avatarAltKey: "testimonial_gustavo_avatar_alt",
     },
     // Para adicionar um novo depoimento, basta adicionar um novo objeto aqui.
     // Localize as imagens: Certifique-se de que as imagens reais dos avatares estejam em alguma pasta dentro do seu projeto (por exemplo, uma pasta img/avatars/).

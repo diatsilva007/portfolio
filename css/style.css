@@ -1,3 +1,6 @@
+/* Imports the Poppins font from Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
 /* Configurações de cores */
 /* :root { // Movido para baixo para consolidar
   --main-color: #00eeff;
@@ -47,9 +50,6 @@
     transform: rotate(0deg);
   }
 }
-
-/* Imports the Poppins font from Google Fonts */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
 /* Definindo variáveis para cores */
 :root {
@@ -122,16 +122,19 @@ button {
 
 html {
   font-family: "Poppins", sans-serif;
-  font-size: 16px; /* Base font size */
-  overflow-x: hidden; /* Prevenir scroll horizontal no nível do HTML */
+  font-size: 16px;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 body {
   background-color: var(--bg-color-01);
   color: var(--text-color);
-  line-height: 1.6; /* Bom para legibilidade */
+  line-height: 1.6;
   margin: 0;
-  overflow-x: hidden; /* Adicionado para evitar barras de rolagem horizontais indesejadas */
+  padding: 0;
+  padding-bottom: 80px;
+  width: 100%;
 }
 
 header {
@@ -139,35 +142,50 @@ header {
   top: 0;
   left: 0;
   width: 100%;
-  padding: 1.1rem 6%; /* Adicionado padding lateral percentual para responsividade */
+  padding: 1.1rem 6%;
   background-color: var(--bg-color-01);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  z-index: 1000; /* Garante que o header fique acima do menu responsivo */
-  transform: translateZ(0); /* Ajuda a resolver problemas de empilhamento com elementos transformados */
+  z-index: 1000;
+  box-sizing: border-box;
 }
 
 .logo {
-  font-size: 1.7rem;
   color: var(--text-color);
   font-weight: 600;
-  cursor: default;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: none;
 }
-/* .nav-responsive (bloco antigo) foi movido/substituído pela versão mais recente */
+
+.nav button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+}
 
 .nav a,
+.nav button,
 .nav-responsive a {
   font-size: 1.2rem;
   color: var(--text-color);
   padding: 0.5rem 1rem;
   transition: 0.4s;
+  text-decoration: none;
 }
 
 .nav a:hover,
+.nav button:hover,
 .nav-responsive a:hover {
-      /* background-color: var(--main-color); */
-      /* color: var(--bg-color-01); */
+  /* background-color: var(--main-color); */
+  /* color: var(--bg-color-01); */
   color: var(--main-color);
 }
 
@@ -177,146 +195,118 @@ header {
   margin-right: 1px;
 }
 
+/* Garante que o root container não limite a altura */
+#root {
+  min-height: 100%;
+  width: 100%;
+  display: block;
+}
+
 section {
   min-height: 100vh;
-  padding: 6rem 6% 2rem; /* Usando padding lateral percentual */
+  padding: 6rem 6% 2rem;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: block;
 }
 
 span {
   color: var(--main-color);
 }
 
-/* Efeito partículas */
-#particles-js {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  /* z-index: -1; /* Fica atrás dos outros elementos */
+/* Serviços - estilos originais completos */
+.services h2,
+.portfolio h2,
+.contact h2,
+.about h3 {
+  color: var(--text-color);
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-bottom: 0.75rem;
+  margin-bottom: 3rem;
+  position: relative;
+  font-size: 2rem;
 }
-/* /Efeito partículas */
-.home,
-.about {
+
+.services h2::after,
+.portfolio h2::after,
+.contact h2::after,
+.about h3::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background-color: var(--main-color);
+  border-radius: 2px;
+}
+
+.services-container {
   display: flex;
-  flex-direction: row; /* Mantido, mas será column em telas menores */
+  flex-direction: row;
   justify-content: space-evenly;
-  align-items: center;
-  gap: 2rem; /* Adiciona um espaço entre o conteúdo e a imagem */
+  text-align: center;
 }
 
-.home-img,
-.about-img {
-  position: relative; /* Para potenciais pseudo-elementos ou overlays */
-  padding: 0.75rem; /* Espaço entre a borda externa e a imagem */
-  border-radius: 1.25rem; /* Cantos arredondados para o contêiner */
-  background-color: var(--bg-color-02); /* Fundo para a área de padding, destaca a moldura */
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15),
-              0 0 0 2px transparent; /* Sombra e borda de transição (para o hover) */
-  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), /* Transição mais elástica e um pouco mais longa */
-              box-shadow 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-  /* As definições de borda específicas (direita/esquerda/inferior) vêm depois */
-  /* Garante que o container da imagem não encolha demais */
-  flex-shrink: 0;
-  overflow: hidden; /* Essencial para o efeito de brilho na imagem e parallax de fundo */
+.services-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 25rem;
+  margin-left: 1rem;
+  text-align: center;
 }
 
-.home-img { /* Mantém a borda original, mas agora aplicada a um contêiner com padding */
-  border-right: solid 0.6rem var(--main-color);
-  border-bottom: solid 0.6rem var(--main-color);
-  border-image: linear-gradient(135deg, transparent 50%, var(--main-color)) 1;
+.services-box .texto-paragrafo {
+  text-align: justify;
 }
 
-.about-img { /* Mantém a borda original */
-  border-left: solid 0.6rem var(--main-color);
-  border-bottom: solid 0.6rem var(--main-color);
-  border-image: linear-gradient(225deg, transparent 50%, var(--main-color)) 1;
-}
-
-/* Camada de fundo parallax sutil para o contêiner da imagem */
-.home-img::before,
-.about-img::before {
-  content: '';
-  position: absolute;
-  top: -10%; left: -10%; /* Começa um pouco fora para permitir movimento */
-  width: 120%;
-  height: 120%;
-  background-image: linear-gradient(45deg, color-mix(in srgb, var(--main-color) 5%, transparent) 0%, color-mix(in srgb, var(--bg-color-01) 80%, black) 100%);
-  opacity: 0.3; /* Sutil */
-  z-index: 0; /* Atrás da imagem */
-  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.5s ease-out;
-  border-radius: inherit; /* Herda o border-radius do pai */
-}
-
-.home-img:hover::before,
-.about-img:hover::before {
-  transform: translateX(5px) translateY(5px) scale(1.05); /* Movimento sutil e oposto ao hover principal */
-  opacity: 0.45;
-}
-
-.home-img img,
-.about-img img {
-  display: block; /* Remove espaço extra abaixo da imagem */
-  position: relative; /* Para o efeito de brilho e para ficar acima do ::before do pai */
-  z-index: 1;
-  width: 100%; /* Faz a imagem preencher o contêiner (considerando o padding do pai) */
-  height: auto; /* Mantém a proporção da imagem. */
-  /* Se você quiser que as imagens tenham uma altura consistente e preencham o espaço verticalmente,
-     você precisaria definir uma altura para .home-img/.about-img ou usar align-items: stretch
-     no flex pai (.home, .about) e então usar:
-     height: 100%; object-fit: cover;
-     Por agora, height: auto é mais seguro para manter a proporção original da imagem. */
-  border-radius: 0.85rem; /* Cantos arredondados para a imagem */
-  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.5s ease-in-out;
-  /* box-shadow: 0 4px 15px rgba(0,0,0,0.1); Sombra sutil na própria imagem - substituído por filter */
-  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.18)); /* Sombra projetada sutil para dar profundidade inicial */
-  overflow: hidden; /* Necessário para o efeito de brilho na imagem */
-}
-
-/* Efeito de brilho (glint/shine) na imagem */
-.home-img img::after, /* Usando ::after para a imagem, pois o contêiner já usa ::before */
-.about-img img::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -150%; /* Começa totalmente à esquerda, fora da imagem */
-  width: 70%; /* Largura do brilho */
-  height: 100%;
-  background: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.25) 50%, /* Intensidade do brilho */
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: skewX(-25deg); /* Inclina o brilho */
-  transition: left 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
-  z-index: 2; /* Acima da imagem, mas abaixo de outros conteúdos do .portfolio-layer se houver */
-}
-
-.home-img:hover,
-.about-img:hover {
-  transform: translateY(-12px) scale(1.05) rotate(1.8deg); /* Interação um pouco mais pronunciada */
-  box-shadow: 0 25px 55px color-mix(in srgb, var(--main-color) 22%, transparent), /* Sombra principal mais difusa */
-              0 0 0 4px var(--main-color), /* Contorno de destaque */
-              0 0 20px color-mix(in srgb, var(--main-color) 35%, transparent) inset; /* Brilho interno mais forte */
-}
-
-.home-img:hover img::after,
-.about-img:hover img::after {
-  left: 120%; /* Move o brilho para a direita, varrendo a imagem */
-  transition-delay: 0.1s; /* Pequeno delay para o brilho começar após o hover */
-}
-
-.home-img:hover img,
-.about-img:hover img {
-  transform: scale(1.04) rotate(-0.8deg); /* Interação da imagem um pouco mais pronunciada */
-  filter: brightness(1.1) drop-shadow(0 5px 12px rgba(0,0,0,0.28)); /* Brilho e sombra mais intensos */
-}
-
-.about {
+.services-container .services-box {
+  padding: 2rem 1rem 2.5rem;
+  border-radius: 1.2rem;
+  text-align: center;
+  border: solid 0.15rem var(--bg-color-01);
   background-color: var(--bg-color-02);
+  transition: 0.5s ease;
 }
 
+.services-container .services-box:hover {
+  border-color: var(--main-color);
+  transform: scale(1.03);
+}
+
+.services-box i {
+  font-size: 4.3rem;
+  color: var(--main-color);
+}
+
+.services-box h3 {
+  font-size: 1.5rem;
+}
+
+.services-box p {
+  margin: 0.5rem;
+  letter-spacing: 0.1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* About Section Content Styles */
 .home-content {
   position: relative;
   z-index: 1;
@@ -345,6 +335,157 @@ span {
   margin-top: 1.2rem;
   text-align: justify;
   font-size: 1.25rem;
+}
+
+/* Efeito partículas */
+#particles-js {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Não captura scroll/clicks, permitindo rolagem da página */
+  /* z-index: -1; /* Fica atrás dos outros elementos */
+}
+/* Reativa interações no canvas do particles.js (hover/click) sem bloquear o scroll */
+#particles-js canvas {
+  pointer-events: auto;
+}
+/* /Efeito partículas */
+.home,
+.about {
+  position: relative; /* Faz o #particles-js ficar limitado apenas à seção Home */
+  display: flex;
+  flex-direction: row; /* Mantido, mas será column em telas menores */
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 2rem; /* Adiciona um espaço entre o conteúdo e a imagem */
+}
+
+.about {
+  background-color: var(--bg-color-02);
+}
+
+.home-img,
+.about-img {
+  position: relative; /* Para potenciais pseudo-elementos ou overlays */
+  padding: 0.75rem; /* Espaço entre a borda externa e a imagem */
+  border-radius: 1.25rem; /* Cantos arredondados para o contêiner */
+  background-color: var(
+    --bg-color-02
+  ); /* Fundo para a área de padding, destaca a moldura */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), 0 0 0 2px transparent; /* Sombra e borda de transição (para o hover) */
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    /* Transição mais elástica e um pouco mais longa */ box-shadow 0.5s
+      cubic-bezier(0.25, 0.8, 0.25, 1);
+  /* As definições de borda específicas (direita/esquerda/inferior) vêm depois */
+  /* Garante que o container da imagem não encolha demais */
+  flex-shrink: 0;
+  overflow: hidden; /* Essencial para o efeito de brilho na imagem e parallax de fundo */
+}
+
+.home-img {
+  /* Mantém a borda original, mas agora aplicada a um contêiner com padding */
+  border-right: solid 0.6rem var(--main-color);
+  border-bottom: solid 0.6rem var(--main-color);
+  border-image: linear-gradient(135deg, transparent 50%, var(--main-color)) 1;
+}
+
+.about-img {
+  /* Mantém a borda original */
+  border-left: solid 0.6rem var(--main-color);
+  border-bottom: solid 0.6rem var(--main-color);
+  border-image: linear-gradient(225deg, transparent 50%, var(--main-color)) 1;
+}
+
+/* Camada de fundo parallax sutil para o contêiner da imagem */
+.home-img::before,
+.about-img::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: -10%; /* Começa um pouco fora para permitir movimento */
+  width: 120%;
+  height: 120%;
+  background-image: linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--main-color) 5%, transparent) 0%,
+    color-mix(in srgb, var(--bg-color-01) 80%, black) 100%
+  );
+  opacity: 0.3; /* Sutil */
+  z-index: 0; /* Atrás da imagem */
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1),
+    opacity 0.5s ease-out;
+  border-radius: inherit; /* Herda o border-radius do pai */
+}
+
+.home-img:hover::before,
+.about-img:hover::before {
+  transform: translateX(5px) translateY(5px) scale(1.05); /* Movimento sutil e oposto ao hover principal */
+  opacity: 0.45;
+}
+
+.home-img img,
+.about-img img {
+  display: block; /* Remove espaço extra abaixo da imagem */
+  position: relative; /* Para o efeito de brilho e para ficar acima do ::before do pai */
+  z-index: 1;
+  width: 100%; /* Faz a imagem preencher o contêiner (considerando o padding do pai) */
+  height: auto; /* Mantém a proporção da imagem. */
+  /* Se você quiser que as imagens tenham uma altura consistente e preencham o espaço verticalmente,
+     você precisaria definir uma altura para .home-img/.about-img ou usar align-items: stretch
+     no flex pai (.home, .about) e então usar:
+     height: 100%; object-fit: cover;
+     Por agora, height: auto é mais seguro para manter a proporção original da imagem. */
+  border-radius: 0.85rem; /* Cantos arredondados para a imagem */
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    filter 0.5s ease-in-out;
+  /* box-shadow: 0 4px 15px rgba(0,0,0,0.1); Sombra sutil na própria imagem - substituído por filter */
+  filter: drop-shadow(
+    0 2px 5px rgba(0, 0, 0, 0.18)
+  ); /* Sombra projetada sutil para dar profundidade inicial */
+  overflow: hidden; /* Necessário para o efeito de brilho na imagem */
+}
+
+/* Efeito de brilho (glint/shine) na imagem */
+.home-img img::after, /* Usando ::after para a imagem, pois o contêiner já usa ::before */
+.about-img img::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%; /* Começa totalmente à esquerda, fora da imagem */
+  width: 70%; /* Largura do brilho */
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.25) 50%,
+    /* Intensidade do brilho */ rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg); /* Inclina o brilho */
+  transition: left 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+  z-index: 2; /* Acima da imagem, mas abaixo de outros conteúdos do .portfolio-layer se houver */
+}
+
+.home-img:hover,
+.about-img:hover {
+  transform: translateY(-12px) scale(1.05) rotate(1.8deg); /* Interação um pouco mais pronunciada */
+  box-shadow: 0 25px 55px color-mix(in srgb, var(--main-color) 22%, transparent),
+    /* Sombra principal mais difusa */ 0 0 0 4px var(--main-color),
+    /* Contorno de destaque */ 0 0 20px
+      color-mix(in srgb, var(--main-color) 35%, transparent) inset; /* Brilho interno mais forte */
+}
+
+.home-img:hover img::after,
+.about-img:hover img::after {
+  left: 120%; /* Move o brilho para a direita, varrendo a imagem */
+  transition-delay: 0.1s; /* Pequeno delay para o brilho começar após o hover */
+}
+
+.home-img:hover img,
+.about-img:hover img {
+  transform: scale(1.04) rotate(-0.8deg); /* Interação da imagem um pouco mais pronunciada */
+  filter: brightness(1.1) drop-shadow(0 5px 12px rgba(0, 0, 0, 0.28)); /* Brilho e sombra mais intensos */
 }
 
 h1 {
@@ -458,7 +599,8 @@ h1 {
 .services h2::after,
 .portfolio h2::after,
 .contact h2::after,
-.about h3::after { /* Incluído no agrupamento */
+.about h3::after {
+  /* Incluído no agrupamento */
   content: "";
   position: absolute;
   left: 50%;
@@ -543,6 +685,10 @@ h1 {
   box-shadow: 0 0 0.6rem var(--bg-color-01);
   overflow: hidden;
   display: flex;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .portfolio-box img {
@@ -575,7 +721,9 @@ h1 {
   text-align: center;
   padding: 1.5rem; /* Reduzido globalmente para dar mais espaço ao conteúdo */
   opacity: 0; /* Começa invisível, para um fade-in mais suave */
-  transform: translateY(20px); /* Começa um pouco abaixo, para um efeito de subida suave */
+  transform: translateY(
+    20px
+  ); /* Começa um pouco abaixo, para um efeito de subida suave */
   transition: 0.5s ease;
   color: var(--text-color);
   box-sizing: border-box; /* Garante que o padding não aumente o tamanho total */
@@ -585,13 +733,19 @@ h1 {
   opacity: 1;
   transform: translateY(0); /* Sobe para a posição final */
 }
+
+/* Suporte para dispositivos touch - mostra layer quando card está ativo */
+.portfolio-box.active .portfolio-layer {
+  opacity: 1;
+  transform: translateY(0);
+}
 .portfolio-layer h4 {
   /* Corrigido de h3 para h4 para corresponder ao HTML */
   font-size: 1.8rem;
   margin-bottom: 0.5rem;
   word-break: break-word; /* Permite quebrar palavras longas */
   overflow-wrap: break-word; /* Alternativa/complemento para word-break */
-          color: var(--text-color);
+  color: var(--text-color);
 }
 
 .portfolio-layer p {
@@ -599,7 +753,7 @@ h1 {
   margin-bottom: 1rem;
   line-height: 1.5;
   text-align: justify; /* Justifica o texto do parágrafo */
-          color: var(--text-color);
+  color: var(--text-color);
   max-width: 95%; /* Garante que o parágrafo não ocupe toda a largura, melhorando a leitura */
 
   /* Ajustes para evitar que o texto ultrapasse a div */
@@ -621,15 +775,15 @@ h1 {
 
 /* Estilo para a barra de rolagem no Chrome/Edge/Safari */
 .portfolio-layer p::-webkit-scrollbar {
-    width: 6px;
+  width: 6px;
 }
 .portfolio-layer p::-webkit-scrollbar-thumb {
-    background-color: var(--main-color);
-    border-radius: 3px;
+  background-color: var(--main-color);
+  border-radius: 3px;
 }
 .portfolio-layer p::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.1); /* Fundo claro */
-    border-radius: 10px;
+  background: rgba(0, 0, 0, 0.1); /* Fundo claro */
+  border-radius: 10px;
 }
 /* Regras de quebra de palavra já estavam aqui, mantidas */
 /*  word-break: break-word;  Removido - já definido acima */
@@ -671,8 +825,12 @@ h1 {
   align-items: center;
   justify-content: center;
   padding: 8px 15px; /* Ajuste o padding */
-  background-color: var(--bg-color-02); /* Fundo escuro (cinza ardósia) para o estado padrão */
-  color: var(--text-color); /* Texto branco para alto contraste no fundo escuro */
+  background-color: var(
+    --bg-color-02
+  ); /* Fundo escuro (cinza ardósia) para o estado padrão */
+  color: var(
+    --text-color
+  ); /* Texto branco para alto contraste no fundo escuro */
   border-radius: 25px; /* Bordas mais arredondadas */
   font-size: 0.9rem; /* Tamanho da fonte */
   font-weight: 500;
@@ -700,23 +858,28 @@ h1 {
 
 /* Estilo específico para o botão de Deploy, se quiser diferenciar */
 .portfolio-layer .btn-project.btn-deploy {
-    background-color: #007bff; /* Azul como exemplo, pode ser outra cor do seu tema */
-    color: var(--text-color); /* Usando var(--text-color) que é #ffffff, para garantir texto branco */
+  background-color: #007bff; /* Azul como exemplo, pode ser outra cor do seu tema */
+  color: var(
+    --text-color
+  ); /* Usando var(--text-color) que é #ffffff, para garantir texto branco */
 }
 
 .portfolio-layer .btn-project.btn-deploy:hover {
-    background-color: #0056b3; /* Azul mais escuro no hover */
-    border-color: #0056b3; /* Borda correspondente */
-    color: var(--text-color); /* Mantém o texto branco */
+  background-color: #0056b3; /* Azul mais escuro no hover */
+  border-color: #0056b3; /* Borda correspondente */
+  color: var(--text-color); /* Mantém o texto branco */
 }
-/* .btn-project:active {  Estilo antigo
+
+/* Comentado: estilo active anterior
+.btn-project:active {
   outline: 2px solid var(--main-color);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--bg-color-01) 70%, transparent),
-    0 4px 12px color-mix(in srgb, var(--main-color) 40%, transparent); /* Consistent glow with hover 
-}*/
+    0 4px 12px color-mix(in srgb, var(--main-color) 40%, transparent);
+}
+*/
 
-.portfolio-layer .btn-project:focus-visible { Estilo antigo
+.portfolio-layer .btn-project:focus-visible {
   font-size: 1.8rem;
   margin-right: 0.5rem;
   transition: transform 0.3s ease; /* Add transition for the icon */
@@ -732,7 +895,7 @@ h1 {
   padding: 2.5rem 3rem; /* Padding interno mais generoso */
   background-color: var(--bg-color-02);
   border-radius: 1.2rem; /* Bordas mais suaves */
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 0 1px 5px rgba(0,0,0,0.08); /* Sombra mais suave e difundida */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 0 1px 5px rgba(0, 0, 0, 0.08); /* Sombra mais suave e difundida */
 }
 
 .contact form .input-group {
@@ -769,7 +932,11 @@ h1 {
 
 .contact form .input-box input::placeholder,
 .contact form .input-box textarea::placeholder {
-  color: color-mix(in srgb, var(--text-color) 50%, transparent); /* Placeholder ainda mais sutil */
+  color: color-mix(
+    in srgb,
+    var(--text-color) 50%,
+    transparent
+  ); /* Placeholder ainda mais sutil */
   opacity: 1;
 }
 
@@ -777,7 +944,7 @@ h1 {
 .contact form .form-message {
   display: block;
   font-size: 0.75rem;
-  padding-left: 0.2rem; 
+  padding-left: 0.2rem;
   font-weight: 500;
   opacity: 0;
   max-height: 0;
@@ -801,7 +968,11 @@ h1 {
 .contact form .input-box input.error-field,
 .contact form .input-box textarea.error-field {
   border-color: var(--color-04);
-  background-color: color-mix(in srgb, var(--color-04) 10%, var(--bg-color-01)); /* Fundo levemente avermelhado mais perceptível */
+  background-color: color-mix(
+    in srgb,
+    var(--color-04) 10%,
+    var(--bg-color-01)
+  ); /* Fundo levemente avermelhado mais perceptível */
 }
 
 .contact form .input-box input.error-field:focus,
@@ -954,83 +1125,134 @@ h1 {
 
 /* Rodapé Animação de Fade In no Footer */
 .footer {
-  background-color: var(--bg-color-02);
-  color: var(--text-color); /* Mantido text-color, ajuste se preferir --main-color */
+  background: linear-gradient(
+    to top,
+    rgba(35, 41, 51, 0.95),
+    rgba(31, 36, 45, 0.92)
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-color);
   text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 15px 10px; /* Padding interno base para o conteúdo do footer */
-  box-sizing: border-box; /* Garante que o padding não aumente as dimensões totais */
-  opacity: 0; /* Começa invisível, aparece com o scroll */
-  transition: opacity 1s ease-in-out; /* Efeito de transição */
+  height: 70px;
+  padding: 6px 15px;
+  box-sizing: border-box;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(100%);
   z-index: 998;
+  border-top: 1px solid rgba(0, 238, 255, 0.15);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
 }
 
 /* Quando o footer aparecer, ele terá opacidade 1 */
 body.scrolled .footer {
   opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
-
 /* Animação do Coração Pulsante no Footer */
 .heartbeat {
-  display: inline-block; /* Necessário para transform funcionar corretamente */
+  display: inline-block;
   animation: heartbeat-animation 1.5s infinite ease-in-out;
-  color: #ff4757; /* Cor vermelha para o coração, ajuste se desejar */
-  font-size: 1.2em; /* Um pouco maior para destaque, ajuste conforme necessário */
-  position: relative; /* Para melhor controle de posicionamento se necessário */
-  top: 0.1em; /* Pequeno ajuste vertical para alinhar melhor com o texto */
+  color: #ff4757;
+  font-size: 1.1em;
+  position: relative;
+  top: 0.05em;
+  margin: 0;
+  padding: 0 0.3em;
+  vertical-align: middle;
 }
 
 @keyframes heartbeat-animation {
-  0%, 100% { /* Estado inicial e final, coração no tamanho normal */
+  0%,
+  100% {
+    /* Estado inicial e final, coração no tamanho normal */
     transform: scale(1);
   }
-  14% { /* Pico da primeira "batida", coração aumenta mais */
+  14% {
+    /* Pico da primeira "batida", coração aumenta mais */
     transform: scale(1.3);
   }
-  28% { /* Coração volta ao normal após a primeira batida */
+  28% {
+    /* Coração volta ao normal após a primeira batida */
     transform: scale(1);
   }
-  42% { /* Pico da segunda "batida", um pouco menor que a primeira */
+  42% {
+    /* Pico da segunda "batida", um pouco menor que a primeira */
     transform: scale(1.15);
   }
-  70% { /* Coração volta ao normal, preparando para o ciclo reiniciar */
+  70% {
+    /* Coração volta ao normal, preparando para o ciclo reiniciar */
     transform: scale(1);
   }
 }
 
 /* Ajuste opcional para o texto do footer se necessário */
 .footer p {
-  /* O font-size base será definido nas media queries. Removido 1.5rem daqui. */
-  line-height: 1.6; /* Garante uma boa legibilidade entre as linhas */
+  font-size: 0.875rem;
+  line-height: 1.3;
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  word-spacing: 0;
+  max-width: 1200px;
+  width: 100%;
+  padding: 0 12px;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 /* Botão Voltar ao Topo - Estilos Base */
 .back-to-top {
   position: fixed;
-  background-color: var(--main-color);
-  color: var(--bg-color-01); /* Cor do ícone */
+  background: linear-gradient(
+    135deg,
+    var(--main-color) 0%,
+    rgba(0, 238, 255, 0.8) 100%
+  );
+  color: var(--bg-color-01);
   border-radius: 50%;
-  display: flex; /* Para centralizar o ícone */
+  display: flex;
   align-items: center;
   justify-content: center;
-  bottom: 20px; /* Posição base, será ajustada para ficar acima do Tawk.to se necessário */
-  right: 20px;  /* Posição base */
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  bottom: 70px;
+  right: 20px;
   cursor: pointer;
-  z-index: 1000; /* Acima do footer e tawk.to, mas abaixo do menu hamburguer (1001) */
+  z-index: 1000;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(30px); /* Começa um pouco abaixo para efeito de subida */
-  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease, background-color 0.3s ease;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2); /* Sombra sutil */
+  transform: translateY(100px) scale(0.8);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 20px rgba(0, 238, 255, 0.3), 0 4px 10px rgba(0, 0, 0, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
 .back-to-top:hover {
-  background-color: color-mix(in srgb, var(--main-color) 85%, black); /* Escurece um pouco no hover */
-  box-shadow: 0 5px 15px rgba(var(--main-color-rgb), 0.35); /* Sombra mais pronunciada no hover */
-  transform: translateY(-3px) scale(1.05); /* Leve elevação e aumento no hover */
+  background: linear-gradient(
+    135deg,
+    rgba(0, 238, 255, 1) 0%,
+    rgba(0, 200, 255, 0.9) 100%
+  );
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 12px 30px rgba(0, 238, 255, 0.5), 0 6px 15px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(0, 238, 255, 0.4);
+  animation: pulse-glow 1.5s ease-in-out infinite;
 }
 
 .back-to-top:active {
@@ -1041,7 +1263,20 @@ body.scrolled .footer {
 body.scrolled .back-to-top {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+/* Animação de pulsação para o botão */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 12px 30px rgba(0, 238, 255, 0.5),
+      0 6px 15px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 238, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 12px 35px rgba(0, 238, 255, 0.7),
+      0 6px 18px rgba(0, 0, 0, 0.3), 0 0 30px rgba(0, 238, 255, 0.6);
+  }
 }
 
 /* Botão currículo */
@@ -1060,6 +1295,56 @@ body.scrolled .back-to-top {
   justify-content: center; /* Alinha o ícone horizontalmente */
 }
 
+/* Encrypt Button Effect */
+.encrypt-btn {
+  position: relative;
+  overflow: hidden;
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.08em;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.encrypt-btn .flex {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.encrypt-text {
+  display: inline-block;
+  min-width: 120px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.encrypt-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transform: scale(1.25);
+  background: linear-gradient(
+    to top,
+    transparent 0%,
+    transparent 40%,
+    var(--main-color) 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.encrypt-btn:hover .encrypt-gradient {
+  opacity: 1;
+}
+
+.encrypt-btn:hover {
+  color: color-mix(in srgb, var(--main-color) 70%, white);
+  transform: translateY(-2px);
+}
+
 /* Cor dos links */
 a {
   color: var(--main-color);
@@ -1068,7 +1353,7 @@ a {
 /* Botão */
 .btn {
   display: inline-block;
-  padding: 0.8rem 1.5rem;
+  padding: 0.1rem 1.5rem;
   background-color: var(--main-color);
   border-radius: 2rem;
   color: var(--bg-color-02);
@@ -1092,11 +1377,11 @@ a {
 
 /* Estilos para o painel do menu responsivo (quando ativo) */
 .nav-responsive {
-  display: none; /* Escondido por padrão. JS alterna para display: flex com a classe .active */
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
+  height: 100vh;
   background-color: var(--bg-color-02);
   z-index: 999; /* Abaixo do header (1000) e do ícone do menu (1001) */
 
@@ -1111,24 +1396,32 @@ a {
   padding-right: 5%;
   box-sizing: border-box;
   overflow-y: auto; /* Permite rolagem se o conteúdo for extenso */
-  /* Adicione transições se desejar animação de entrada/saída */
-  /* Ex: opacity: 0; transform: translateX(100%); transition: opacity 0.3s, transform 0.3s; */
+
+  /* Animações de entrada/saída */
+  opacity: 0;
+  transform: translateY(-100%);
+  transition: opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+    transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none; /* Desabilita interação quando fechado */
 }
 
-.nav-responsive.active { /* Classe adicionada via JavaScript para mostrar o menu */
+.nav-responsive.active {
+  /* Classe adicionada via JavaScript para mostrar o menu */
   display: flex;
-  /* Ex: opacity: 1; transform: translateX(0); */
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto; /* Habilita interação quando aberto */
 }
 
 /* Botão menu hamburguer */
 .menu-hamburguer {
-  /* O display (block/none) é controlado pelas media queries abaixo */
   cursor: pointer;
-  position: absolute; /* Posicionamento absoluto em relação ao 'header' */
-  top: 1.1rem;  /* Posiciona o centro vertical do ícone alinhado com o padding-top do header */
-  right: 6%;  /* Alinha com o padding lateral do header. Ajuste para valor fixo se preferir. */
-  transform: translateY(-50%); /* Centraliza o ícone verticalmente em relação ao novo 'top: 1.1rem' */
-  z-index: 1001; /* Acima do header e do painel .nav-responsive */
+  position: fixed;
+  top: 1.5rem;
+  right: 15px;
+  z-index: 1001;
+  pointer-events: auto;
+  display: none;
 }
 
 .bar1,
@@ -1164,6 +1457,10 @@ a {
   .nav {
     display: none;
   }
+
+  .nav-responsive {
+    display: flex;
+  }
   h1 {
     font-size: 1.4rem;
   }
@@ -1178,6 +1475,7 @@ a {
 
   section {
     padding: 6rem 2.5rem;
+    width: 100%;
   }
 
   .home,
@@ -1185,7 +1483,8 @@ a {
     flex-direction: column;
     gap: 1.2rem;
   }
-  body { /* Ajuste para telas XS */
+  body {
+    /* Ajuste para telas XS */
     /* Footer height ~50px + Tawk.to height ~60px + space ~10px = ~120px */
     padding-bottom: 120px;
   }
@@ -1229,15 +1528,15 @@ a {
   }
 
   .footer {
-    padding: 10px 10px; /* Padding interno do footer */
+    padding: 6px 10px; /* Footer mais compacto em XS */
   }
   .footer p {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
   .back-to-top {
     /* Se Tawk.to estiver no canto inferior direito (~60-70px de altura) */
     bottom: 85px; /* (Altura Tawk.to + 15px de espaço) */
-    right: 15px;
+    right: 10px; /* Reduzido para garantir visibilidade */
     width: 40px;
     height: 40px;
     font-size: 18px;
@@ -1245,14 +1544,76 @@ a {
 
   /* Ajustes específicos para o conteúdo do portfolio em telas pequenas */
   .portfolio-box .portfolio-layer {
-    padding: 1rem; /* Padding reduzido para telas pequenas */
+    padding: 1rem;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    pointer-events: auto !important;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    min-height: 40%;
+    background: linear-gradient(
+      to top,
+      rgba(0, 14, 23, 0.95) 0%,
+      rgba(0, 14, 23, 0.85) 70%,
+      transparent 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Remove regra de active em mobile já que o conteúdo está sempre visível */
+  .portfolio-box.active .portfolio-layer {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    pointer-events: auto;
   }
 
   .portfolio-layer h4 {
-    font-size: 1.4rem; /* Fonte menor para o título */
-    margin-bottom: 0.6rem;
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
   }
 
+  .portfolio-layer p {
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+    line-height: 1.4;
+    max-height: 60px;
+    overflow-y: auto;
+    text-align: center;
+  }
+
+  .project-tags {
+    gap: 0.3rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-tags span {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .project-links {
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .portfolio-layer .btn-project {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    min-width: 90px;
+  }
+
+  .portfolio-layer .btn-project i {
+    font-size: 0.9rem;
+    margin-right: 4px;
+  }
   .portfolio-layer p {
     max-height: 80px;
     font-size: 0.95rem;
@@ -1274,7 +1635,8 @@ a {
     gap: 0.5rem;
   }
 
-  .btn-project { /* Dentro de .portfolio-layer */
+  .btn-project {
+    /* Dentro de .portfolio-layer */
     font-size: 0.9rem;
     padding: 0.5rem 0.8rem;
   }
@@ -1292,7 +1654,8 @@ a {
     max-width: 65%;
   }
 
-  body { /* Ajuste para telas SM */
+  body {
+    /* Ajuste para telas SM */
     /* Footer height ~55px + Tawk.to height ~60px + space ~10px = ~125px */
     padding-bottom: 125px;
   }
@@ -1320,10 +1683,10 @@ a {
   }
 
   .footer {
-    padding: 12px 15px; /* Padding interno do footer */
+    padding: 8px 12px; /* Footer mais compacto em SM */
   }
   .footer p {
-    font-size: 0.9rem;
+    font-size: 0.82rem;
   }
   .back-to-top {
     bottom: 90px; /* (Altura Tawk.to + 20px de espaço) */
@@ -1337,7 +1700,7 @@ a {
 /* Medium (md): Tablet */
 @media (min-width: 768px) {
   .menu-hamburguer {
-    display: none;
+    display: none !important; /* Força esconder em tablet/desktop */
   }
 
   .nav {
@@ -1346,10 +1709,13 @@ a {
   }
 
   .nav-responsive {
-    display: none;
+    display: none !important; /* Força esconder em tablet/desktop */
+    opacity: 0;
+    pointer-events: none;
   }
 
-  body { /* Ajuste para telas MD */
+  body {
+    /* Ajuste para telas MD */
     /* Footer height ~60px + Tawk.to height ~60px + space ~15px = ~135px */
     padding-bottom: 135px;
   }
@@ -1383,6 +1749,59 @@ a {
     max-width: 35%;
   }
 
+  /* Reset portfolio-layer para telas grandes - volta ao comportamento hover */
+  .portfolio-box .portfolio-layer {
+    opacity: 0;
+    transform: translateY(20px);
+    height: 100%;
+    min-height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 14, 23, 0.8));
+    padding: 1.5rem;
+    justify-content: center;
+  }
+
+  .portfolio-box:hover .portfolio-layer {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .portfolio-layer h4 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .portfolio-layer p {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    max-height: 120px;
+  }
+
+  .project-tags {
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-tags span {
+    font-size: 1.1rem;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .project-links {
+    gap: 10px;
+    margin-top: 1rem;
+  }
+
+  .portfolio-layer .btn-project {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    min-width: 110px;
+  }
+
+  .portfolio-layer .btn-project i {
+    font-size: 1.1rem;
+    margin-right: 6px;
+  }
+
   .home-content,
   .about-content {
     width: 50%;
@@ -1399,10 +1818,10 @@ a {
   }
 
   .footer {
-    padding: 15px 20px; /* Padding interno do footer */
+    padding: 10px 16px; /* Footer mais compacto em MD */
   }
   .footer p {
-    font-size: 1rem;
+    font-size: 0.88rem;
   }
   .back-to-top {
     bottom: 90px; /* (Altura Tawk.to + 20px de espaço) */
@@ -1433,7 +1852,8 @@ a {
     gap: 10px;
   }
 
-  body { /* Ajuste para telas LG */
+  body {
+    /* Ajuste para telas LG */
     /* Footer height ~65px + Tawk.to height ~60px + space ~15px = ~140px */
     padding-bottom: 140px;
   }
@@ -1450,10 +1870,10 @@ a {
   }
 
   .footer {
-    padding: 18px 25px; /* Padding interno do footer */
+    padding: 12px 18px; /* Footer mais compacto em LG */
   }
   .footer p {
-    font-size: 1.1rem;
+    font-size: 0.95rem;
   }
   .back-to-top {
     /* (Altura Tawk.to + 25px de espaço) */
@@ -1469,7 +1889,8 @@ a {
     max-width: 25%;
   }
 
-  body { /* Ajuste para telas XL */
+  body {
+    /* Ajuste para telas XL */
     /* Footer height ~70px + Tawk.to height ~60px + space ~20px = ~150px */
     padding-bottom: 150px;
   }
@@ -1506,10 +1927,10 @@ a {
   }
 
   .footer {
-    padding: 20px 30px; /* Padding interno do footer */
+    padding: 12px 20px; /* Footer mais compacto em XL */
   }
   .footer p {
-    font-size: 1.2rem;
+    font-size: 1rem;
   }
   .back-to-top {
     /* (Altura Tawk.to + 25px de espaço) */
@@ -1566,9 +1987,9 @@ a {
   height: 100%; /* Estica para preencher a altura do slide (devido ao align-items: stretch no slide) */
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out; /* Transições suaves para o box */
-  /* Seus estilos existentes de .portfolio-box (border-radius, box-shadow, overflow: hidden para efeitos internos) devem ser mantidos.
-       O overflow:hidden aqui é para o conteúdo DENTRO do portfolio-box, não para o slide em si. */
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  transition: transform 0.1s ease-out, box-shadow 0.3s ease-out;
 }
 
 /* Estilo para slides não ativos no modo Coverflow para dar mais foco ao slide ativo */
@@ -1603,7 +2024,8 @@ a {
   /* Adiciona um fundo sutil para melhor visibilidade sobre imagens variadas */
   background-color: rgba(30, 30, 30, 0.3);
   border-radius: 50%;
-  transition: background-color 0.3s ease, transform 0.2s ease, opacity 0.3s ease, box-shadow 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.2s ease, opacity 0.3s ease,
+    box-shadow 0.3s ease;
   z-index: 10; /* Garante que fiquem sobre os slides */
 }
 
@@ -1649,8 +2071,8 @@ a {
   opacity: 0.6;
   width: 10px;
   height: 10px;
-  margin: 0 5px !important; /* Espaçamento entre os bullets */
-  transition: background-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+  margin: 0 4px;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
 }
 
 .portfolio-swiper .swiper-pagination-bullet-active {
@@ -1661,7 +2083,8 @@ a {
 
 /* Hover para bullets da paginação (apenas em dispositivos com mouse) */
 @media (hover: hover) and (pointer: fine) {
-  .portfolio-swiper .swiper-pagination-bullet:not(.swiper-pagination-bullet-active):hover {
+  .portfolio-swiper
+    .swiper-pagination-bullet:not(.swiper-pagination-bullet-active):hover {
     background-color: var(--main-color);
     opacity: 0.8;
   }
@@ -1720,8 +2143,9 @@ a {
   box-sizing: border-box; /* Garante que o padding não aumente a largura total */
 }
 
-/* Estilo para cada link DENTRO do .nav-responsive-items */
-.nav-responsive-items a {
+/* Estilo para cada link/botão DENTRO do .nav-responsive-items */
+.nav-responsive-items a,
+.nav-responsive-items button {
   padding: 10px 0; /* Espaçamento vertical */
   font-size: 1.2rem; /* Tamanho da fonte */
   text-decoration: none;
@@ -1730,11 +2154,18 @@ a {
   margin-bottom: 10px; /* Espaçamento entre os links */
   text-align: right; /* Força o alinhamento do texto do link à direita */
   transition: color 0.3s ease; /* Transição para o hover */
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  width: auto;
 }
-.nav-responsive-items a:hover {
+.nav-responsive-items a:hover,
+.nav-responsive-items button:hover {
   color: var(--main-color); /* Cor no hover, igual à navegação desktop */
 }
-.nav-responsive-items a:last-child {
+.nav-responsive-items a:last-child,
+.nav-responsive-items button:last-child {
   margin-bottom: 0; /* Remove a margem do último link */
 }
 
@@ -1755,7 +2186,8 @@ a {
   width: 35px; /* Tamanho das bandeiras */
   height: auto; /* Mantém a proporção */
   border-radius: 4px; /* Bordas levemente arredondadas */
-  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, opacity 0.25s ease-out;
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out,
+    opacity 0.25s ease-out;
 }
 .nav-responsive-flags img:hover {
   transform: scale(1.15) translateY(-2px); /* Leve elevação e aumento */
@@ -1766,178 +2198,204 @@ a {
 /* Se você tiver uma classe como .flag-spacing, pode ajustar ou remover
    as margens dela se .nav-responsive-flags img já cuidar disso. */
 
-   /* Estilos para Links de Redes Sociais */
+/* Estilos para Links de Redes Sociais */
 .social-media {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5rem; /* Espaçamento ligeiramente aumentado */
-    margin-top: 3rem; /* Aumentado o espaço acima */
-    margin-bottom: 2rem; /* Adicionado espaço abaixo, antes do botão CV */
-    pointer-events: auto; /* ESSENCIAL: Permite cliques nos links dentro de .home-content */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem; /* Espaçamento ligeiramente aumentado */
+  margin-top: 3rem; /* Aumentado o espaço acima */
+  margin-bottom: 2rem; /* Adicionado espaço abaixo, antes do botão CV */
+  pointer-events: auto; /* ESSENCIAL: Permite cliques nos links dentro de .home-content */
 }
 
 .social-icon-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px; /* Tamanho ligeiramente aumentado */
-    height: 48px; /* Tamanho ligeiramente aumentado */
-    border-radius: 50%;
-    color: #ffffff; /* Cor do ícone */
-    text-decoration: none;
-    font-size: 24px; /* Tamanho do ícone aumentado */
-    position: relative; /* Necessário para pseudo-elementos ::before e ::after */
-    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), /* Efeito de "pulo" elástico */
-                box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transição mais suave para a sombra */
-    box-shadow:
-        /* Efeito de espessura 3D sutil - borda inferior escura derivada do fundo */
-        0 2px 0px color-mix(in srgb, var(--bg-color-01) 65%, black),
-        /* Sombra principal projetada mais suave */
-        0 4px 8px rgba(0, 0, 0, 0.15);
-    /* overflow: hidden; Removido para não cortar brilhos/tooltips externos */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; /* Tamanho ligeiramente aumentado */
+  height: 48px; /* Tamanho ligeiramente aumentado */
+  border-radius: 50%;
+  color: #ffffff; /* Cor do ícone */
+  text-decoration: none;
+  font-size: 24px; /* Tamanho do ícone aumentado */
+  position: relative; /* Necessário para pseudo-elementos ::before e ::after */
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    /* Efeito de "pulo" elástico */ box-shadow 0.35s
+      cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transição mais suave para a sombra */
+  box-shadow:
+        /* Efeito de espessura 3D sutil - borda inferior escura derivada do fundo */ 0
+      2px 0px color-mix(in srgb, var(--bg-color-01) 65%, black),
+    /* Sombra principal projetada mais suave */ 0 4px 8px rgba(0, 0, 0, 0.15);
+  /* overflow: hidden; Removido para não cortar brilhos/tooltips externos */
 }
 
 /* Efeito de borda neon dinâmica no hover usando ::before */
 .social-icon-link::before {
-    content: '';
-    position: absolute;
-    /* Ligeiramente maior que o ícone para a borda aparecer ao redor */
-    top: -3px; left: -3px; right: -3px; bottom: -3px;
-    border-radius: 50%;
-    border: 2px solid transparent; /* Borda inicialmente transparente */
-    opacity: 0;
-    transform: scale(0.8); /* Começa menor */
-    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-                opacity 0.35s ease-out,
-                border-color 0.35s ease-out;
-    z-index: 0; /* Atrás do conteúdo do link (ícone), mas acima do fundo do link */
-    pointer-events: none; /* Não interfere com os eventos do mouse no link */
+  content: "";
+  position: absolute;
+  /* Ligeiramente maior que o ícone para a borda aparecer ao redor */
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 50%;
+  border: 2px solid transparent; /* Borda inicialmente transparente */
+  opacity: 0;
+  transform: scale(0.8); /* Começa menor */
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    opacity 0.35s ease-out, border-color 0.35s ease-out;
+  z-index: 0; /* Atrás do conteúdo do link (ícone), mas acima do fundo do link */
+  pointer-events: none; /* Não interfere com os eventos do mouse no link */
 }
 
 .social-icon-link:hover,
-.social-icon-link:focus-visible { /* Adicionado estado de foco para acessibilidade */
-    transform: translateY(-5px) scale(1.12); /* Interação de hover levemente mais sutil */
-    box-shadow:
-        /* Espessura 3D mais pronunciada e contrastante no hover */
-        0 3px 0px color-mix(in srgb, var(--bg-color-01) 55%, black),
-        /* Sombra projetada mais forte e distante devido à elevação */
-        0 8px 18px rgba(0, 0, 0, 0.25);
-    outline: none; /* Remove outline padrão no foco, pois temos o box-shadow */
+.social-icon-link:focus-visible {
+  /* Adicionado estado de foco para acessibilidade */
+  transform: translateY(-5px) scale(1.12); /* Interação de hover levemente mais sutil */
+  box-shadow:
+        /* Espessura 3D mais pronunciada e contrastante no hover */ 0
+      3px 0px color-mix(in srgb, var(--bg-color-01) 55%, black),
+    /* Sombra projetada mais forte e distante devido à elevação */ 0 8px 18px
+      rgba(0, 0, 0, 0.25);
+  outline: none; /* Remove outline padrão no foco, pois temos o box-shadow */
 }
 
 .social-icon-link:hover::before,
 .social-icon-link:focus-visible::before {
-    transform: scale(1); /* Borda expande para o tamanho normal */
-    opacity: 0.8; /* Borda neon se torna visível */
-    border-color: var(--main-color); /* Cor principal do site para o brilho neon */
+  transform: scale(1); /* Borda expande para o tamanho normal */
+  opacity: 0.8; /* Borda neon se torna visível */
+  border-color: var(
+    --main-color
+  ); /* Cor principal do site para o brilho neon */
 }
 
 /* Tooltip personalizada usando ::after */
 .social-icon-link::after {
-    content: attr(aria-label); /* Pega o texto do atributo aria-label */
-    position: absolute;
-    bottom: 130%; /* Posiciona a tooltip acima do ícone */
-    left: 50%;
-    transform: translateX(-50%) translateY(5px); /* Começa um pouco para baixo e centralizada */
-    background-color: var(--bg-color-02); /* Fundo da tooltip */
-    color: var(--text-color); /* Texto da tooltip */
-    padding: 7px 14px; /* Espaçamento interno da tooltip */
-    border-radius: 6px; /* Bordas arredondadas */
-    font-size: 0.9rem; /* Tamanho da fonte da tooltip */
-    font-weight: 500;
-    white-space: nowrap; /* Impede que o texto da tooltip quebre linha */
-    opacity: 0;
-    visibility: hidden;
-    /* Transição suave com delay para não aparecer/sumir abruptamente */
-    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, visibility 0s 0.3s;
-    z-index: 20; /* Garante que a tooltip fique sobre outros elementos */
-    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
-    pointer-events: none; /* Não interfere com os eventos do mouse no link */
+  content: attr(aria-label); /* Pega o texto do atributo aria-label */
+  position: absolute;
+  bottom: 130%; /* Posiciona a tooltip acima do ícone */
+  left: 50%;
+  transform: translateX(-50%) translateY(5px); /* Começa um pouco para baixo e centralizada */
+  background-color: var(--bg-color-02); /* Fundo da tooltip */
+  color: var(--text-color); /* Texto da tooltip */
+  padding: 7px 14px; /* Espaçamento interno da tooltip */
+  border-radius: 6px; /* Bordas arredondadas */
+  font-size: 0.9rem; /* Tamanho da fonte da tooltip */
+  font-weight: 500;
+  white-space: nowrap; /* Impede que o texto da tooltip quebre linha */
+  opacity: 0;
+  visibility: hidden;
+  /* Transição suave com delay para não aparecer/sumir abruptamente */
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out,
+    visibility 0s 0.3s;
+  z-index: 20; /* Garante que a tooltip fique sobre outros elementos */
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  pointer-events: none; /* Não interfere com os eventos do mouse no link */
 }
 
 .social-icon-link:hover::after,
 .social-icon-link:focus-visible::after {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(-8px); /* Move a tooltip para cima */
-    transition-delay: 0.1s, 0.1s, 0s; /* Pequeno delay para a tooltip aparecer */
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-8px); /* Move a tooltip para cima */
+  transition-delay: 0.1s, 0.1s, 0s; /* Pequeno delay para a tooltip aparecer */
 }
 
 .social-icon-link i {
-    line-height: 1;
-    position: relative; /* Para garantir que o ícone fique sobre o ::before */
-    z-index: 1;
-    /* Atualiza a transição para incluir transform e text-shadow com duração e easing consistentes */
-    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-                text-shadow 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  line-height: 1;
+  position: relative; /* Para garantir que o ícone fique sobre o ::before */
+  z-index: 1;
+  /* Atualiza a transição para incluir transform e text-shadow com duração e easing consistentes */
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    text-shadow 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .social-icon-link:hover i,
 .social-icon-link:focus-visible i {
-    /* Ajusta o transform para um efeito 3D mais pronunciado */
-    transform: perspective(200px) scale(1.15) translateZ(15px) rotateY(-10deg);
-    /* Adiciona text-shadow para o efeito de rastro/sombra 3D no ícone */
-    text-shadow: 
-        /* Camadas para profundidade */
-        0 1px 0px rgba(0,0,0,0.1), /* Sombra sutil logo abaixo */
-        1px 1px 0px rgba(0,0,0,0.08),
-        2px 2px 0px rgba(0,0,0,0.06),
-        3px 3px 0px rgba(0,0,0,0.04),
-        4px 4px 0px rgba(0,0,0,0.02),
-        /* Brilho sutil com a cor principal para destacar */
-        0 0 8px rgba(var(--main-color-rgb), 0.3),
-        /* Sombra projetada mais escura para contraste */
-        2px 4px 5px rgba(0,0,0,0.2);
+  /* Ajusta o transform para um efeito 3D mais pronunciado */
+  transform: perspective(200px) scale(1.15) translateZ(15px) rotateY(-10deg);
+  /* Adiciona text-shadow para o efeito de rastro/sombra 3D no ícone */
+  text-shadow: 
+        /* Camadas para profundidade */ 0 1px 0px
+      rgba(0, 0, 0, 0.1),
+    /* Sombra sutil logo abaixo */ 1px 1px 0px rgba(0, 0, 0, 0.08),
+    2px 2px 0px rgba(0, 0, 0, 0.06), 3px 3px 0px rgba(0, 0, 0, 0.04),
+    4px 4px 0px rgba(0, 0, 0, 0.02),
+    /* Brilho sutil com a cor principal para destacar */ 0 0 8px
+      rgba(var(--main-color-rgb), 0.3),
+    /* Sombra projetada mais escura para contraste */ 2px 4px 5px
+      rgba(0, 0, 0, 0.2);
 }
 
 /* Cores de fundo específicas de cada rede social */
 .social-icon-link.github {
-    background-color: #24292e;
+  background-color: #24292e;
 }
 .social-icon-link.github:hover,
 .social-icon-link.github:focus-visible {
-    background-color: #3a4047; /* Levemente mais claro no hover */
+  background-color: #3a4047; /* Levemente mais claro no hover */
 }
 
 .social-icon-link.facebook {
-    background-color: #1877F2;
+  background-color: #1877f2;
 }
 .social-icon-link.facebook:hover,
 .social-icon-link.facebook:focus-visible {
-    background-color: #136ad5; /* Levemente mais escuro no hover */
+  background-color: #136ad5; /* Levemente mais escuro no hover */
 }
 
 .social-icon-link.instagram {
-    background: #f09433; 
-    background: -moz-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); 
-    background: -webkit-linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); 
-    background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); 
-    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f09433', endColorstr='#bc1888',GradientType=1 );
+  background: #f09433;
+  background: -moz-linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+  background: -webkit-linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f09433', endColorstr='#bc1888',GradientType=1 );
 }
 /* Para o Instagram, o hover no background é mais complexo com gradiente.
    O efeito de borda neon e sombra já fornecerão um bom feedback visual. */
 
 .social-icon-link.linkedin {
-    background-color: #0A66C2;
+  background-color: #0a66c2;
 }
 .social-icon-link.linkedin:hover,
 .social-icon-link.linkedin:focus-visible {
-    background-color: #095bb1; /* Levemente mais escuro no hover */
+  background-color: #095bb1; /* Levemente mais escuro no hover */
 }
 
 .social-icon-link.xtwitter {
-    background-color: #000000;
+  background-color: #000000;
 }
 .social-icon-link.xtwitter:hover,
 .social-icon-link.xtwitter:focus-visible {
-    background-color: #1e1e1e; /* Levemente mais claro no hover */
+  background-color: #1e1e1e; /* Levemente mais claro no hover */
 }
 
 /* Garante que o ícone FontAwesome (X) seja renderizado corretamente */
 .social-icon-link .fab.fa-x-twitter {
-    font-family: "Font Awesome 6 Brands", "FontAwesome", sans-serif; /* Adicionado FontAwesome como fallback genérico */
-    font-weight: 400; /* Brands são geralmente 400 ou 'normal' */
+  font-family: "Font Awesome 6 Brands", "FontAwesome", sans-serif; /* Adicionado FontAwesome como fallback genérico */
+  font-weight: 400; /* Brands são geralmente 400 ou 'normal' */
 }
 
 /* ==========================================================================
@@ -1949,175 +2407,289 @@ a {
    As regras aqui são para garantir que os ajustes de posicionamento coordenado
    com o rodapé sejam aplicados corretamente. */
 
-
 /* styles.css ou seu arquivo CSS principal */
 
 .nav .language-switcher-container {
-    margin-left: 1.5rem; /* Aumenta o espaço entre o último link e as bandeiras */
+  margin-left: 1.5rem;
+  gap: 10px;
+  position: relative;
 }
 
 .language-switcher-container {
-    display: flex; /* Alinha os botões de idioma lado a lado */
-    align-items: center; /* Centraliza verticalmente, se necessário */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
 }
 
 .language-switcher {
-    background-color: transparent; /* Fundo transparente por padrão */
-    border: 2px solid transparent; /* Borda base, transparente */
-    padding: 4px; /* Espaço entre a borda e a imagem da bandeira */
-    margin: 0 7px; /* Espaçamento horizontal entre os botões de bandeira */
-    cursor: pointer;
-    border-radius: 50%; /* Torna o botão perfeitamente circular */
-    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transição suave e elástica */
-    line-height: 0; /* Remove espaço extra se a imagem não preencher o botão */
-    display: inline-flex; /* Para melhor controle do conteúdo interno */
-    align-items: center;
-    justify-content: center;
-    width: 42px; /* Largura do círculo do botão */
-    height: 42px; /* Altura do círculo do botão */
-    overflow: hidden; /* Garante que a imagem não ultrapasse o círculo */
-    position: relative; /* Essencial para o posicionamento dos pseudo-elementos */
+  background: linear-gradient(
+    145deg,
+    rgba(13, 38, 54, 0.8),
+    rgba(13, 38, 54, 0.95)
+  );
+  border: 2px solid rgba(0, 238, 255, 0.3);
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  position: relative;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 238, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  margin-top: 0 !important;
+  color: inherit !important;
+  font-weight: normal !important;
+  letter-spacing: normal !important;
 }
 
-/* Pseudo-elemento para o efeito de preenchimento radial no hover */
+/* Efeito de brilho animado */
 .language-switcher::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    background-color: color-mix(in srgb, var(--main-color) 25%, transparent); /* Cor do preenchimento */
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), height 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-    z-index: 0; /* Atrás da imagem */
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(0, 238, 255, 0.1),
+    transparent 30%
+  );
+  animation: rotate 3s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 0;
 }
 
-.language-switcher:hover::before,
-.language-switcher:focus-visible::before {
-    width: 120%; /* Um pouco maior que o botão para cobrir totalmente */
-    height: 120%;
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.language-switcher:hover::before {
+  opacity: 1;
 }
 
 .language-switcher img {
-    display: block; /* Garante que a imagem se comporte como bloco */
-    position: relative; /* Para garantir que a imagem fique acima do ::before */
-    z-index: 1;
-    width: 30px;  /* Largura da imagem da bandeira, menor que o botão */
-    height: 22px; /* Altura da imagem da bandeira */
-    border-radius: 4px; /* Arredondamento um pouco maior na própria imagem */
-    object-fit: cover; /* Garante que a imagem cubra o espaço designado sem distorcer */
-    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: block;
+  position: relative;
+  z-index: 2;
+  width: 32px;
+  height: 24px;
+  border-radius: 5px;
+  object-fit: cover;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .language-switcher:hover,
-.language-switcher:focus-visible { /* :focus-visible para melhor acessibilidade no foco por teclado */
-    border-color: var(--main-color); /* A borda ainda aparece sobre o ::before */
-    background-color: color-mix(in srgb, var(--main-color) 10%, transparent); /* Fundo sutil com a cor principal */
-    transform: scale(1.18) translateY(-3px); /* Efeito de "flutuar" e aumentar mais pronunciado */
-    box-shadow: 0 6px 18px color-mix(in srgb, var(--main-color) 30%, transparent),
-                0 0 0 3px color-mix(in srgb, var(--main-color) 20%, transparent); /* Sombra e brilho externo */
-    outline: none;
+.language-switcher:focus-visible {
+  border-color: var(--main-color);
+  background: linear-gradient(
+    145deg,
+    rgba(0, 238, 255, 0.2),
+    rgba(13, 38, 54, 0.95)
+  );
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 10px 30px rgba(0, 238, 255, 0.5),
+    0 0 0 3px rgba(0, 238, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  outline: none;
 }
 
 .language-switcher:hover img,
 .language-switcher:focus-visible img {
-    transform: scale(1.05); /* Leve zoom na imagem da bandeira no hover do botão */
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(0, 238, 255, 0.3);
 }
 
-/* Estilo para o botão de idioma ativo */
+/* Idioma ativo */
 .language-switcher.active-lang {
-    border-color: var(--main-color);
-    border-width: 3px; /* Borda um pouco mais grossa para o ativo */
-    /* A sombra base será controlada pela animação */
-    transform: scale(1.1); /* Leve aumento para o botão ativo, menor que o hover */
-    opacity: 1; /* Garante opacidade total para o ativo */
-    filter: grayscale(0%); /* Remove qualquer filtro de grayscale */
-    animation: active-flag-pulse 2.5s infinite ease-in-out;
+  border-color: var(--main-color);
+  border-width: 2.5px;
+  background: linear-gradient(
+    145deg,
+    rgba(0, 238, 255, 0.25),
+    rgba(13, 38, 54, 0.98)
+  );
+  transform: scale(1.05);
+  animation: active-flag-pulse 3s infinite ease-in-out;
+  position: relative;
+  cursor: default;
+}
+
+.language-switcher.active-lang::after {
+  content: "●";
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  background: linear-gradient(135deg, #00eeff 0%, #00c8ff 100%);
+  color: #0d2636;
+  font-size: 10px;
+  font-weight: bold;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  box-shadow: 0 3px 12px rgba(0, 238, 255, 0.7), 0 0 0 3px rgba(13, 38, 54, 0.9),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  animation: checkmark-appear 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes checkmark-appear {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
 }
 
 @keyframes active-flag-pulse {
-    0% {
-        box-shadow: 0 0 12px color-mix(in srgb, var(--main-color) 40%, transparent),
-                    0 0 0 0px color-mix(in srgb, var(--main-color) 20%, transparent);
-    }
-    50% {
-        box-shadow: 0 0 20px color-mix(in srgb, var(--main-color) 65%, transparent),
-                    0 0 0 4px color-mix(in srgb, var(--main-color) 10%, transparent);
-    }
-    100% {
-        box-shadow: 0 0 12px color-mix(in srgb, var(--main-color) 40%, transparent),
-                    0 0 0 0px color-mix(in srgb, var(--main-color) 20%, transparent);
-    }
+  0%,
+  100% {
+    box-shadow: 0 6px 25px rgba(0, 238, 255, 0.6),
+      0 0 0 0 rgba(0, 238, 255, 0.4), 0 2px 5px rgba(0, 238, 255, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  50% {
+    box-shadow: 0 8px 35px rgba(0, 238, 255, 0.8),
+      0 0 0 5px rgba(0, 238, 255, 0.25), 0 2px 5px rgba(0, 238, 255, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
 }
 
-/* Brilho sutil na imagem da bandeira ativa */
 .language-switcher.active-lang img {
-    filter: drop-shadow(0 0 3px var(--main-color));
+  filter: drop-shadow(0 0 5px rgba(0, 238, 255, 0.6)) brightness(1.1);
 }
 
-/* Tooltip customizada */
-.language-switcher::after {
-    content: attr(title); /* Pega o texto do atributo title do botão */
-    position: absolute;
-    bottom: 125%; /* Posiciona acima do botão */
-    left: 50%;
-    transform: translateX(-50%) translateY(5px); /* Começa um pouco para baixo */
-    background-color: var(--bg-color-02);
-    color: var(--text-color);
-    padding: 6px 12px;
-    border-radius: 5px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out, visibility 0s 0.25s;
-    z-index: 10; /* Acima de outros elementos */
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+/* Bandeiras inativas */
+.language-switcher:not(.active-lang) {
+  opacity: 0.75;
+  filter: grayscale(40%) brightness(0.9);
+}
+
+.language-switcher:not(.active-lang):hover {
+  opacity: 1;
+  filter: grayscale(0%) brightness(1.05);
+}
+
+/* Tooltip customizada mais moderna */
+.language-switcher:not(.active-lang)::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: linear-gradient(
+    135deg,
+    rgba(13, 38, 54, 0.98),
+    rgba(0, 238, 255, 0.2)
+  );
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 100;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 0 1.5px rgba(0, 238, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+}
+
+/* Seta do tooltip */
+.language-switcher:not(.active-lang)::before {
+  content: "";
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%) translateY(26px);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 7px solid rgba(13, 38, 54, 0.98);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 99;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 .language-switcher:hover::after,
 .language-switcher:focus-visible::after {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(-5px); /* Move para a posição final */
-    transition-delay: 0.1s, 0.1s, 0s; /* Pequeno delay para aparecer */
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-5px);
+  transition-delay: 0.3s;
 }
 
-/* Opcional: Diminuir um pouco a opacidade das bandeiras inativas */
-.language-switcher:not(.active-lang) {
-    opacity: 0.6; /* Torna os inativos um pouco mais sutis */
-    filter: grayscale(40%); /* Adiciona um leve tom de cinza aos inativos */
+.language-switcher:hover:not(.active-lang)::before,
+.language-switcher:focus-visible:not(.active-lang)::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(11px);
+  transition-delay: 0.3s;
 }
 
-.language-switcher:not(.active-lang):hover {
-    opacity: 1; /* Opacidade total no hover, mesmo se inativo */
-    filter: grayscale(0%); /* Remove o filtro de cinza no hover */
-}
+/* Ajustes para mobile */
+@media (max-width: 768px) {
+  .nav .language-switcher-container {
+    margin-left: 0;
+    margin-top: 1rem;
+    justify-content: center;
+    gap: 12px;
+  }
 
-/* Para o menu responsivo, se precisar de ajustes específicos */
-.nav-responsive-flags .language-switcher {
-    /* Os estilos globais de .language-switcher já se aplicam.
-       Ajuste o tamanho ou margens aqui se necessário para o mobile. */
-    width: 38px; height: 38px; /* Exemplo de tamanho um pouco menor para mobile */
-    /* margin: 0 5px; */ /* Espaçamento ligeiramente menor no mobile */
-}
+  .language-switcher {
+    width: 44px;
+    height: 44px;
+  }
 
-.nav-responsive-flags .language-switcher img {
-    width: 26px; height: 19px; /* Imagem menor para botões menores no mobile */
+  .language-switcher img {
+    width: 30px;
+    height: 22px;
+  }
+
+  /* Tooltip não aparece no mobile para evitar problemas */
+  .language-switcher::after,
+  .language-switcher::before {
+    display: none;
+  }
 }
 
 /* Animação de flutuação aprimorada para imagens */
 @keyframes enhancedFloatAnimation {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0) scale(1);
-    filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.15)); /* Sombra quando a imagem está "mais baixa" */
+    filter: drop-shadow(
+      0 6px 4px rgba(0, 0, 0, 0.15)
+    ); /* Sombra quando a imagem está "mais baixa" */
   }
   50% {
     transform: translateY(-20px) scale(1.03); /* Move mais para cima e aumenta levemente o tamanho */
-    filter: drop-shadow(0 22px 10px rgba(0, 0, 0, 0.2)); /* Sombra mais pronunciada e afastada quando "mais alta" */
+    filter: drop-shadow(
+      0 22px 10px rgba(0, 0, 0, 0.2)
+    ); /* Sombra mais pronunciada e afastada quando "mais alta" */
   }
 }
 
@@ -2135,261 +2707,246 @@ a {
 
 /* Testimonials Section - REFINADO */
 .testimonials {
-    padding: 80px 5% 100px; /* Aumentar padding vertical, manter responsivo lateral */
-    background-color: var(--bg-color-01); /* Fundo consistente com outras seções escuras */
-    text-align: center;
-    position: relative;
-    /* overflow: hidden;  Comentado ou removido para permitir que o efeito parallax não seja cortado */
-    perspective: 1500px; /* Adiciona perspectiva para o efeito parallax na seção inteira */
+  padding: 80px 5%;
+  background-color: var(--bg-color-01);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
 }
 
 .testimonials h2 {
-    margin-bottom: 4.5rem; /* Mais espaço abaixo do título */
-    font-size: 2.6rem; /* Ajuste fino no tamanho do título */
-    color: var(--text-color);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    position: relative;
+  margin-bottom: 4.5rem;
+  font-size: 2.6rem;
+  color: var(--text-color);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
 }
 
 .testimonials h2 span {
-    color: var(--main-color);
+  color: var(--main-color);
 }
 
-/* Linha decorativa abaixo do título da seção de depoimentos (se não estiver global) */
 .testimonials h2::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: -15px; /* Ajustar posição da linha */
-    transform: translateX(-50%);
-    width: 120px; /* Linha um pouco maior */
-    height: 5px;  /* Linha mais espessa */
-    background-color: var(--main-color);
-    border-radius: 3px;
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -15px;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 5px;
+  background-color: var(--main-color);
+  border-radius: 3px;
 }
 
-
-.testimonial-swiper {
-    width: 100%;
-    padding-top: 20px;
-    padding-bottom: 50px; /* Reduzido, pois não há mais setas ocupando espaço vertical */
-    transform-style: preserve-3d; /* Necessário para transformações 3D no contêiner do Swiper */
-    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transição suave para o reset do parallax */
-    overflow: hidden; /* Adicionado para conter os slides e evitar overflow que causa barras de rolagem */
+/* Ticker Container */
+.testimonial-ticker-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 600px;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
 }
 
-.testimonial-swiper .swiper-slide {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    height: auto; 
-    box-sizing: border-box;
-    perspective: 1200px; /* Adiciona perspectiva para o efeito 3D no card */
-    padding: 10px 0; /* Adiciona um pouco de padding vertical para o efeito 3D não cortar */
+.testimonial-ticker {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 20px 0;
+}
+
+.testimonial-ticker:hover {
+  animation-play-state: paused;
 }
 
 .testimonial-box {
-    transform-style: preserve-3d; /* Necessário para transformações 3D */
-    background: #2c333f; /* Um pouco mais claro que o bg-color-02 para leve destaque */
-    border-radius: 15px; /* Bordas mais arredondadas */
-    padding: 30px 35px; /* Mais padding interno */
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), /* Sombra base mais suave */
-                0 0 0 1px rgba(255, 255, 255, 0.05); /* Borda interna sutil para definição */
-    text-align: left;
-    width: 100%;
-    max-width: 500px; /* Aumentar um pouco a largura máxima do card */
-    margin: 0 10px; /* Margem lateral entre os cards, ajuste se usar spaceBetween alto */
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
-                box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-    min-height: 280px; /* Altura mínima para consistência, ajuste conforme o conteúdo */
+  background: linear-gradient(135deg, #2c333f 0%, #1a1f2e 100%);
+  border-radius: 20px;
+  padding: 35px 40px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  text-align: left;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  min-height: 250px;
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--main-color),
+    #00d4ff,
+    var(--main-color)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.testimonial-box:hover::before {
+  opacity: 1;
+}
+
+.testimonial-box:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 35px rgba(0, 212, 255, 0.25), 0 0 0 2px var(--main-color);
+  background: linear-gradient(135deg, #323a4a 0%, #1f2533 100%);
 }
 
 .testimonial-header {
-    display: flex;
-    align-items: center; /* Alinha avatar e ícone de citação verticalmente */
-    margin-bottom: 20px; /* Espaço abaixo do cabeçalho do depoimento */
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
 }
 
 .testimonial-avatar {
-    width: 70px; /* Tamanho do avatar */
-    height: 70px;
-    border-radius: 50%; /* Avatar circular */
-    object-fit: cover; /* Garante que a imagem cubra o espaço sem distorcer */
-    margin-right: 20px; /* Espaço entre o avatar e o ícone de citação */
-    border: 3px solid var(--main-color); /* Borda com a cor principal */
-    box-shadow: 0 0 10px rgba(var(--main-color-rgb), 0.3);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 20px;
+  border: 3px solid var(--main-color);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+  transition: all 0.3s ease;
 }
 
-/* Ajusta a margem do ícone de citação, já que o avatar está antes dele */
-.testimonial-header .testimonial-quote-icon {
-    margin-bottom: 0; /* Remove a margem inferior original, pois está no flex */
-}
-.testimonial-box:hover {
-    transform: translateY(-10px) scale(1.03) rotateY(8deg) rotateX(2deg); /* Efeito 3D no hover */
-    box-shadow: 0 12px 35px rgba(var(--main-color-rgb), 0.25), /* Sombra principal mais pronunciada com a cor do tema */
-                0 0 0 2px var(--main-color); /* Borda de destaque no hover */
+.testimonial-box:hover .testimonial-avatar {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.6);
 }
 
-.testimonial-quote-icon {
-    font-size: 2.5rem; /* Ícone de citação maior */
-    color: var(--main-color);
-    /* margin-bottom: 20px;  Movido para .testimonial-header */
-    opacity: 0.8;
-}
-
-.swiper-slide:not(.swiper-slide-active) .testimonial-box {
-    /* Opcional: Reduzir um pouco a opacidade dos cards não ativos se quiser mais foco no ativo */
-    /* opacity: 0.75; */
-}
-
-.testimonial-text {
-    font-size: 1.05rem; /* Ligeiramente maior para melhor leitura */
-    line-height: 1.75;
-    color: #e0e0e0; /* Cor do texto um pouco mais clara */
-    margin-bottom: 25px;
-    font-style: italic;
-    flex-grow: 1; /* Faz o texto ocupar o espaço disponível */
-}
-.testimonial-footer {
-    margin-top: auto; /* Empurra o rodapé (autor e cargo) para baixo */
-    padding-top: 15px; /* Espaço acima do nome do autor */
-    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Linha sutil acima do autor */
-}
-
-.testimonial-author {
-    font-size: 1.15rem;
-    font-weight: 700; /* Mais destaque para o autor */
-    color: #fff;
-    margin-bottom: 7px;
-    /* margin-top: auto; Movido para .testimonial-footer */
+.testimonial-info h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 5px;
 }
 
 .testimonial-role {
-    font-size: 0.95rem;
-    color: #b0b0b0; /* Cor do cargo um pouco mais clara */
-    font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--main-color);
+  font-weight: 500;
 }
 
-/* Animação de entrada para os elementos do card quando o slide se torna ativo */
-.testimonial-box .testimonial-quote-icon,
-.testimonial-box .testimonial-text,
-.testimonial-box .testimonial-author,
-.testimonial-box .testimonial-header /* Animando o header como um bloco */ {
-    opacity: 0;
-    transform: translateY(25px); /* Começam um pouco abaixo */
-    transition-property: opacity, transform;
-    transition-duration: 0.55s; /* Duração da animação de entrada */
-    transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1); /* Easing suave */
-}
-/* Animação para o cabeçalho (avatar + ícone) */
-.swiper-slide-active .testimonial-box .testimonial-header {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.25s; /* Delay para o ícone */
-}
-/* Os delays dos outros elementos podem precisar de ajuste se o header animar como um todo */
-.swiper-slide-active .testimonial-box .testimonial-text {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.4s; /* Delay para o texto */
-}
-.swiper-slide-active .testimonial-box .testimonial-author {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.55s; /* Delay para o autor */
-}
-.swiper-slide-active .testimonial-box .testimonial-role {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.65s; /* Delay para o cargo */
+.testimonial-rating {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 15px;
 }
 
-/* Ajuste para a animação de entrada do rodapé */
-.swiper-slide-active .testimonial-box .testimonial-footer {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: 0.55s; /* Ajuste o delay conforme necessário, deve ser após o texto */
+.testimonial-rating i {
+  color: #ffd700;
+  font-size: 1.1rem;
 }
 
-/* Esconder Setas de Navegação */
-.testimonial-swiper .swiper-button-next,
-.testimonial-swiper .swiper-button-prev {
-    display: none !important;
+.testimonial-text {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #e0e0e0;
+  margin: 0;
+  font-style: italic;
+  flex-grow: 1;
+  position: relative;
+  padding-left: 20px;
 }
 
-/* Estilização da Paginação (Bullets) do Swiper de Testemunhos */
-.testimonial-swiper .swiper-pagination-bullet {
-    background-color: rgba(255, 255, 255, 0.4); /* Cor base mais sutil */
-    opacity: 1; /* Opacidade total, a cor controla a visibilidade */
-    width: 10px;
-    height: 10px;
-    margin: 0 6px !important; /* Ajustar espaçamento */
-    transition: background-color 0.3s ease, transform 0.3s ease, width 0.3s ease;
-    border-radius: 50%; /* Garante que sejam circulares */
+.testimonial-text::before {
+  content: "\201C";
+  position: absolute;
+  left: -5px;
+  top: -10px;
+  font-size: 3rem;
+  color: var(--main-color);
+  opacity: 0.3;
+  font-style: normal;
 }
 
-.testimonial-swiper .swiper-pagination-bullet-active {
-    background-color: var(--main-color);
-    transform: scale(1.3);
-    width: 12px; /* Bullet ativo um pouco maior */
+.testimonial-role {
+  font-size: 0.95rem;
+  color: #b0b0b0; /* Cor do cargo um pouco mais clara */
+  font-weight: 500;
 }
 
 /* Hover para bullets da paginação (apenas em dispositivos com mouse) */
 @media (hover: hover) and (pointer: fine) {
-    .testimonial-swiper .swiper-pagination-bullet:not(.swiper-pagination-bullet-active):hover {
-        background-color: rgba(255, 255, 255, 0.7);
-        transform: scale(1.1);
-    }
+  .testimonial-swiper
+    .swiper-pagination-bullet:not(.swiper-pagination-bullet-active):hover {
+    background-color: rgba(255, 255, 255, 0.7);
+    transform: scale(1.1);
+  }
 }
 
 /* Ajustes para telas menores */
 @media (max-width: 768px) {
-    .testimonials {
-        padding: 60px 5% 80px;
-    }
-    .testimonials h2 {
-        font-size: 2.2rem;
-        margin-bottom: 3.5rem;
-    }
-    .testimonials h2::after {
-        width: 100px;
-        height: 4px;
-        bottom: -10px;
-    }
-    .testimonial-box {
-        padding: 25px 20px;
-        max-width: 90%; /* Permite que o card ocupe mais espaço */
-        min-height: auto; /* Altura mínima automática em telas menores */
-    }
-    .testimonial-text {
-        font-size: 1rem;
-    }
-    .testimonial-author {
-        font-size: 1.1rem;
-    }
+  .testimonials {
+    padding: 60px 5% 80px;
+  }
+  .testimonials h2 {
+    font-size: 2.2rem;
+    margin-bottom: 3.5rem;
+  }
+  .testimonials h2::after {
+    width: 100px;
+    height: 4px;
+    bottom: -10px;
+  }
+  .testimonial-box {
+    padding: 25px 20px;
+    max-width: 90%; /* Permite que o card ocupe mais espaço */
+    min-height: auto; /* Altura mínima automática em telas menores */
+  }
+  .testimonial-text {
+    font-size: 1rem;
+  }
+  .testimonial-author {
+    font-size: 1.1rem;
+  }
 }
 
 @media (max-width: 480px) {
-    .testimonial-text {
-        font-size: 0.95rem;
-        line-height: 1.65;
-    }
-    .testimonial-author {
-        font-size: 1rem;
-    }
-    .testimonial-role {
-        font-size: 0.85rem;
-    }
-    .testimonial-swiper .swiper-pagination-bullet {
-        width: 8px;
-        height: 8px;
-        margin: 0 4px !important;
-    }
-    .testimonial-swiper .swiper-pagination-bullet-active {
-        width: 10px;
-    }
+  .testimonial-text {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+  .testimonial-author {
+    font-size: 1rem;
+  }
+  .testimonial-role {
+    font-size: 0.85rem;
+  }
+  .testimonial-swiper .swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    margin: 0 4px !important;
+  }
+  .testimonial-swiper .swiper-pagination-bullet-active {
+    width: 10px;
+  }
 }

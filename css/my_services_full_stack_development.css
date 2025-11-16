@@ -167,6 +167,9 @@ header {
   letter-spacing: 0.1rem;
   transition: 0.3s ease;
   margin-top: 1.2rem;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .main-section .btn:hover {
@@ -174,6 +177,22 @@ header {
   background-color: inherit;
   color: var(--main-color);
   cursor: pointer;
+}
+
+.navigation-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+  justify-content: center;
+}
+
+.navigation-buttons .btn {
+  margin-top: 0;
+  flex: 1;
+  min-width: 120px;
+  max-width: 200px;
+  text-align: center;
 }
 
 /* Conteúdo oculto */
