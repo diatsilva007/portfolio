@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Routes, Route } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import ScrollToTop from "./components/ScrollToTop.jsx";
@@ -22,6 +23,44 @@ import MobileDevelopmentPage from "./pages/MobileDevelopmentPage.jsx";
 
 const App = () => {
   const location = useLocation();
+  const { t, i18n } = useTranslation();
+
+  // Tab animation effect
+  useEffect(() => {
+    const originalTitle = "Portfolio - Diogo Ataide";
+    const messages = {
+      pt: [
+        "👋 Hey, volte aqui!",
+        "💼 Veja meu portfólio!",
+        "🚀 Não vá embora!",
+      ],
+      en: ["👋 Hey, come back!", "💼 Check my portfolio!", "🚀 Don't leave!"],
+    };
+
+    let messageIndex = 0;
+    let interval;
+    const currentLang = i18n.language.startsWith("pt") ? "pt" : "en";
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        interval = setInterval(() => {
+          document.title = messages[currentLang][messageIndex];
+          messageIndex = (messageIndex + 1) % messages[currentLang].length;
+        }, 1500);
+      } else {
+        clearInterval(interval);
+        document.title = originalTitle;
+        messageIndex = 0;
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      clearInterval(interval);
+    };
+  }, [i18n.language]);
 
   // Inicializar AOS apenas uma vez
   useEffect(() => {
