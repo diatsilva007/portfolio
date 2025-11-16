@@ -142,13 +142,23 @@ header {
   top: 0;
   left: 0;
   width: 100%;
-  padding: 1.1rem 6%;
+  padding: 0.5rem 6%;
   background-color: var(--bg-color-01);
   display: flex;
   justify-content: space-between;
   align-items: center;
   z-index: 1000;
   box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+/* Backdrop blur effect when scrolled */
+header.scrolled {
+  background-color: rgba(31, 36, 45, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  padding: 0.4rem 6%;
 }
 
 .logo {
@@ -156,43 +166,138 @@ header {
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   background: none;
   border: none;
   padding: 0;
   text-decoration: none;
+  transition: transform 0.3s ease;
 }
 
-.nav button {
+.logo:hover {
+  transform: scale(1.05);
+}
+
+/* Navigation Items with Icons */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-item {
   font-family: inherit;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 0.5rem 1rem;
-}
-
-.nav a,
-.nav button,
-.nav-responsive a {
-  font-size: 1.2rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.95rem;
   color: var(--text-color);
-  padding: 0.5rem 1rem;
-  transition: 0.4s;
+  transition: all 0.3s ease;
   text-decoration: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 8px;
 }
 
-.nav a:hover,
-.nav button:hover,
-.nav-responsive a:hover {
-  /* background-color: var(--main-color); */
-  /* color: var(--bg-color-01); */
+.nav-label {
+  position: relative;
+}
+
+/* Animated underline effect */
+.nav-item::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--main-color), #00ffaa);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.nav-item:hover::before,
+.nav-item.active::before {
+  width: 80%;
+}
+
+.nav-item:hover {
   color: var(--main-color);
+  background-color: rgba(0, 238, 255, 0.05);
 }
 
-.flag-spacing {
+/* Active state */
+.nav-item.active {
+  color: var(--main-color);
+  font-weight: 500;
+}
+
+/* Language Switcher with Toggle Effect */
+.language-switcher-container {
+  display: flex;
+  align-items: center;
+  margin-left: 1rem;
+}
+
+.language-toggle {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.3rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  position: relative;
+}
+
+.language-switcher {
+  background: none;
+  border: none;
   cursor: pointer;
-  margin-left: 1px;
-  margin-right: 1px;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.language-switcher img {
+  display: block;
+  transition: transform 0.3s ease;
+  filter: grayscale(50%) opacity(0.7);
+}
+
+.language-switcher:hover img {
+  transform: scale(1.1);
+  filter: grayscale(0%) opacity(1);
+}
+
+.language-switcher.active-lang {
+  background-color: var(--main-color);
+  box-shadow: 0 0 15px rgba(0, 238, 255, 0.3);
+}
+
+.language-switcher.active-lang img {
+  filter: grayscale(0%) opacity(1);
+}
+
+.language-switcher::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle,
+    rgba(0, 238, 255, 0.2) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.language-switcher.active-lang::after {
+  opacity: 1;
 }
 
 /* Garante que o root container não limite a altura */
@@ -1382,35 +1487,47 @@ a {
   left: 0;
   width: 100%;
   height: 100vh;
-  background-color: var(--bg-color-02);
-  z-index: 999; /* Abaixo do header (1000) e do ícone do menu (1001) */
-
-  /* Layout principal: bandeiras à esquerda, links à direita */
+  background: linear-gradient(
+    135deg,
+    var(--bg-color-02) 0%,
+    var(--bg-color-01) 100%
+  );
+  z-index: 999;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-
-  padding-top: 4rem; /* Espaço para o header. Ajuste conforme a altura do seu header. */
+  padding-top: 4rem;
   padding-bottom: 3rem;
-  padding-left: 5%; /* Espaçamento lateral */
+  padding-left: 5%;
   padding-right: 5%;
   box-sizing: border-box;
-  overflow-y: auto; /* Permite rolagem se o conteúdo for extenso */
-
-  /* Animações de entrada/saída */
+  overflow-y: auto;
   opacity: 0;
   transform: translateY(-100%);
   transition: opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
     transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-  pointer-events: none; /* Desabilita interação quando fechado */
+  pointer-events: none;
 }
 
 .nav-responsive.active {
-  /* Classe adicionada via JavaScript para mostrar o menu */
   display: flex;
   opacity: 1;
   transform: translateY(0);
-  pointer-events: auto; /* Habilita interação quando aberto */
+  pointer-events: auto;
+}
+
+/* Language switcher in mobile menu */
+.nav-responsive .language-switcher-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.nav-responsive .language-toggle {
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.5rem;
 }
 
 /* Botão menu hamburguer */
@@ -2137,36 +2254,54 @@ a {
 /* Contêiner para os links de navegação DENTRO do .nav-responsive ativo */
 .nav-responsive-items {
   display: flex;
-  flex-direction: column; /* Empilha os links verticalmente */
-  align-items: flex-end; /* Alinha os textos dos links à direita, dentro deste bloco */
-  /* width: auto; /* A largura será determinada pelo conteúdo e pelo flex pai .nav-responsive */
-  box-sizing: border-box; /* Garante que o padding não aumente a largura total */
+  flex-direction: column;
+  align-items: flex-end;
+  box-sizing: border-box;
 }
 
-/* Estilo para cada link/botão DENTRO do .nav-responsive-items */
+/* Mobile menu items with icons */
 .nav-responsive-items a,
 .nav-responsive-items button {
-  padding: 10px 0; /* Espaçamento vertical */
-  font-size: 1.2rem; /* Tamanho da fonte */
+  padding: 12px 0;
+  font-size: 1.2rem;
   text-decoration: none;
-  color: var(--text-color); /* Cor do texto dos links */
-  white-space: nowrap; /* Evita quebra de linha em links longos */
-  margin-bottom: 10px; /* Espaçamento entre os links */
-  text-align: right; /* Força o alinhamento do texto do link à direita */
-  transition: color 0.3s ease; /* Transição para o hover */
+  color: var(--text-color);
+  white-space: nowrap;
+  margin-bottom: 12px;
+  text-align: right;
+  transition: all 0.3s ease;
   background: none;
   border: none;
   cursor: pointer;
   font-family: inherit;
   width: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  position: relative;
 }
+
+.nav-responsive-items .nav-icon {
+  font-size: 1.1rem;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
 .nav-responsive-items a:hover,
 .nav-responsive-items button:hover {
-  color: var(--main-color); /* Cor no hover, igual à navegação desktop */
+  color: var(--main-color);
+  transform: translateX(-5px);
 }
+
+.nav-responsive-items a:hover .nav-icon,
+.nav-responsive-items button:hover .nav-icon {
+  transform: scale(1.2);
+  opacity: 1;
+}
+
 .nav-responsive-items a:last-child,
 .nav-responsive-items button:last-child {
-  margin-bottom: 0; /* Remove a margem do último link */
+  margin-bottom: 0;
 }
 
 /* Contêiner para as bandeiras de tradução DENTRO do .nav-responsive ativo */
