@@ -1,7 +1,6 @@
 import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import resumePdf from "../../docs/resume/Resume - Diogo.pdf";
 import EncryptButton from "./EncryptButton";
 
 const HomeSection = () => {
@@ -203,7 +202,7 @@ const HomeSection = () => {
         </div>
         <div className="btn-cv">
           <EncryptButton
-            href={resumePdf}
+            href="/resume/Resume - Diogo.pdf"
             download="Resume - Diogo.pdf"
             text={t("CV-button")}
           />
