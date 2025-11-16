@@ -120,11 +120,17 @@ button {
   scroll-behavior: smooth;
 }
 
+img,
+video,
+iframe,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
 html {
   font-family: "Poppins", sans-serif;
   font-size: 16px;
-  overflow-x: hidden;
-  width: 100%;
 }
 
 body {
@@ -135,6 +141,9 @@ body {
   padding: 0;
   padding-bottom: 80px;
   width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative;
 }
 
 header {
@@ -142,6 +151,7 @@ header {
   top: 0;
   left: 0;
   width: 100%;
+  max-width: 100vw;
   padding: 0.5rem 6%;
   background-color: var(--bg-color-01);
   display: flex;
@@ -250,6 +260,7 @@ header.scrolled {
   background-color: rgba(255, 255, 255, 0.05);
   border-radius: 12px;
   position: relative;
+  overflow: hidden;
 }
 
 .language-switcher {
@@ -303,24 +314,20 @@ header.scrolled {
 /* Garante que o root container não limite a altura */
 #root {
   min-height: 100%;
-  width: 100%;
   display: block;
 }
 
 section {
   min-height: 100vh;
   padding: 6rem 6% 2rem;
+  box-sizing: border-box;
   position: relative;
   width: 100%;
-  box-sizing: border-box;
-  display: block;
 }
 
 main {
   position: relative;
   z-index: 1;
-  width: 100%;
-  display: block;
 }
 
 span {
@@ -448,23 +455,29 @@ span {
   top: 0;
   left: 0;
   width: 100%;
+  max-width: 100%;
   height: 100%;
-  pointer-events: none; /* Não captura scroll/clicks, permitindo rolagem da página */
-  /* z-index: -1; /* Fica atrás dos outros elementos */
+  pointer-events: none;
+  overflow: hidden;
 }
 /* Reativa interações no canvas do particles.js (hover/click) sem bloquear o scroll */
 #particles-js canvas {
   pointer-events: auto;
+  max-width: 100%;
+  width: 100%;
 }
 /* /Efeito partículas */
 .home,
 .about {
-  position: relative; /* Faz o #particles-js ficar limitado apenas à seção Home */
+  position: relative;
   display: flex;
-  flex-direction: row; /* Mantido, mas será column em telas menores */
+  flex-direction: row;
   justify-content: space-evenly;
   align-items: center;
-  gap: 2rem; /* Adiciona um espaço entre o conteúdo e a imagem */
+  gap: 2rem;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
 }
 
 .about {
@@ -1246,6 +1259,7 @@ h1 {
   bottom: 0;
   left: 0;
   width: 100%;
+  max-width: 100vw;
   height: 70px;
   padding: 6px 15px;
   box-sizing: border-box;
@@ -1486,6 +1500,7 @@ a {
   top: 0;
   left: 0;
   width: 100%;
+  max-width: 100vw;
   height: 100vh;
   background: linear-gradient(
     135deg,
@@ -1502,6 +1517,7 @@ a {
   padding-right: 5%;
   box-sizing: border-box;
   overflow-y: auto;
+  overflow-x: hidden;
   opacity: 0;
   transform: translateY(-100%);
   transition: opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
@@ -1534,21 +1550,32 @@ a {
 .menu-hamburguer {
   cursor: pointer;
   position: fixed;
-  top: 1.5rem;
-  right: 15px;
-  z-index: 1001;
+  top: 0.5rem;
+  right: 6%;
+  z-index: 10001;
   pointer-events: auto;
   display: none;
+  padding: 0.4rem 0.5rem;
+  background-color: rgba(0, 238, 255, 0.1);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 238, 255, 0.2);
+}
+
+.menu-hamburguer:hover {
+  background-color: rgba(0, 238, 255, 0.2);
+  transform: scale(1.05);
 }
 
 .bar1,
 .bar2,
 .bar3 {
-  width: 2rem;
-  height: 0.3rem;
+  width: 1.5rem;
+  height: 0.2rem;
   background-color: var(--text-color);
-  margin: 0.4rem 0;
+  margin: 0.3rem 0;
   transition: 0.3s ease;
+  border-radius: 3px;
 }
 
 .change .bar1 {
@@ -1591,14 +1618,19 @@ a {
   }
 
   section {
-    padding: 6rem 2.5rem;
+    padding: 6rem 4% 2rem;
     width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
   }
 
   .home,
   .about {
     flex-direction: column;
     gap: 1.2rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   body {
     /* Ajuste para telas XS */
@@ -1618,10 +1650,14 @@ a {
   .about-img {
     width: 80%;
     max-width: 80%;
+    box-sizing: border-box;
   }
   .home-content,
   .about-content {
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
   }
 
   .home-content div {
@@ -2573,7 +2609,7 @@ a {
   justify-content: center;
   width: 52px;
   height: 52px;
-  overflow: visible;
+  overflow: hidden;
   position: relative;
   backdrop-filter: blur(15px);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 238, 255, 0.1),
