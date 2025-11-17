@@ -1,0 +1,246 @@
+/* Feedback Visual do Formulário */
+
+/* Garante que o botão de envio fique sempre visível */
+.contact form .load-button {
+  position: relative !important;
+  z-index: 10 !important;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  margin-top: 1.5rem !important;
+}
+
+/* Estados dos campos de input */
+.input-box.success input,
+.input-box.success textarea {
+  border-color: #00ff88 !important;
+  background-color: rgba(0, 255, 136, 0.05) !important;
+}
+
+.input-box.error input,
+.input-box.error textarea {
+  border-color: #ff4757 !important;
+  background-color: rgba(255, 71, 87, 0.05) !important;
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+/* Ícones de validação */
+.input-box.success .validation-icon::before {
+  content: "✓";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #00ff88;
+  font-size: 1.2rem;
+  font-weight: bold;
+  animation: scaleIn 0.3s ease-out;
+}
+
+.input-box.error .validation-icon::before {
+  content: "✕";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ff4757;
+  font-size: 1.2rem;
+  font-weight: bold;
+  animation: scaleIn 0.3s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: translateY(-50%) scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Mensagens de erro por campo */
+.form-message.error-message {
+  display: block;
+  color: #ff4757;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  margin-left: 0.5rem;
+  font-weight: 500;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mensagem de status do formulário (sucesso/erro geral) */
+.form-status-message {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  margin: 1.5rem 0;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  animation: slideUp 0.4s ease-out;
+  position: relative;
+  z-index: 5;
+}
+
+.form-status-message.success {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 136, 0.15),
+    rgba(0, 255, 136, 0.05)
+  );
+  border: 2px solid #00ff88;
+  color: #00ff88;
+}
+
+.form-status-message.success svg {
+  stroke: #00ff88;
+  animation: checkmark 0.5s ease-out;
+}
+
+@keyframes checkmark {
+  0% {
+    stroke-dasharray: 50;
+    stroke-dashoffset: 50;
+  }
+  100% {
+    stroke-dasharray: 50;
+    stroke-dashoffset: 0;
+  }
+}
+
+.form-status-message.error {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 71, 87, 0.15),
+    rgba(255, 71, 87, 0.05)
+  );
+  border: 2px solid #ff4757;
+  color: #ff4757;
+}
+
+.form-status-message.error svg {
+  stroke: #ff4757;
+  animation: errorPulse 0.5s ease-out;
+}
+
+@keyframes errorPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Efeito de foco nos campos */
+.input-box input:focus,
+.input-box textarea:focus {
+  outline: none;
+  border-color: #00eeff !important;
+  box-shadow: 0 0 0 3px rgba(0, 238, 255, 0.1),
+    0 4px 12px rgba(0, 238, 255, 0.2) !important;
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+/* Animação de pulso para campos com erro */
+.input-box.error input:focus,
+.input-box.error textarea:focus {
+  border-color: #ff4757 !important;
+  box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.1),
+    0 4px 12px rgba(255, 71, 87, 0.2) !important;
+}
+
+/* Ajuste para textarea */
+.input-box.success .validation-icon::before,
+.input-box.error .validation-icon::before {
+  top: 20px;
+  transform: translateY(0);
+}
+
+/* Loading state para os inputs durante submit */
+.contact form.submitting .input-box input,
+.contact form.submitting .input-box textarea {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .form-status-message {
+    font-size: 0.9rem;
+    padding: 0.875rem 1.25rem;
+  }
+
+  .form-message.error-message {
+    font-size: 0.8rem;
+  }
+
+  .input-box.success .validation-icon::before,
+  .input-box.error .validation-icon::before {
+    font-size: 1rem;
+    right: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-status-message {
+    font-size: 0.85rem;
+    padding: 0.75rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .form-status-message svg {
+    width: 20px;
+    height: 20px;
+  }
+}
