@@ -1,14 +1,21 @@
-import React, { useRef } from "react";
+import React, { useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import LoadButton from "./LoadButton";
 
 const ContactSection = () => {
   const formRef = useRef(null);
   const { t } = useTranslation();
 
-  const handleSubmit = () => {
-    setTimeout(() => {
-      if (formRef.current) formRef.current.reset();
-    }, 1000);
+  // Reseta o formulário quando o componente é montado (volta para a página)
+  useEffect(() => {
+    if (formRef.current) {
+      formRef.current.reset();
+    }
+  }, []);
+
+  const handleSubmit = (e) => {
+    // Não previne o comportamento padrão - deixa o Formspree processar
+    // O formulário será enviado normalmente para o Formspree
   };
 
   return (
@@ -137,15 +144,14 @@ const ContactSection = () => {
           className="form-submission-status-message"
         ></div>
 
-        <button
+        <LoadButton
           type="submit"
-          className="btn"
           data-translate="send"
           data-aos="zoom-in"
           data-aos-delay="800"
         >
           {t("send")}
-        </button>
+        </LoadButton>
       </form>
     </section>
   );

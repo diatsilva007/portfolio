@@ -147,65 +147,71 @@ const PortfolioSection = () => {
     hidden: {
       opacity: 0,
       y: 100,
-      rotateX: -25,
-      rotateY: -15,
-      scale: 0.8,
+      rotateX: -35,
+      rotateY: -20,
+      scale: 0.7,
+      z: -100,
     },
     visible: (index) => ({
       opacity: 1,
       y: 0,
       rotateX: 0,
-      rotateY: index % 2 === 0 ? -8 : 8, // Alternância de inclinação
+      rotateY: index % 2 === 0 ? -5 : 5,
       scale: 1,
+      z: 0,
       transition: {
-        duration: 0.8,
-        delay: index * 0.15,
+        duration: 1,
+        delay: index * 0.12,
         ease: [0.25, 0.46, 0.45, 0.94],
         type: "spring",
-        stiffness: 80,
-        damping: 15,
+        stiffness: 100,
+        damping: 20,
       },
     }),
   };
 
   const imageVariants = {
     initial: {
-      scale: 1.2,
+      scale: 1.3,
       z: 0,
+      filter: "brightness(0.8)",
     },
     visible: {
       scale: 1,
-      z: 30,
+      z: 20,
+      filter: "brightness(1)",
       transition: {
-        duration: 0.8,
+        duration: 1,
         ease: "easeOut",
       },
     },
     hover: {
-      scale: 1.15,
-      z: 60,
-      rotateZ: 2,
-      transition: { duration: 0.4 },
+      scale: 1.2,
+      z: 80,
+      rotateZ: 3,
+      filter: "brightness(1.1) saturate(1.2)",
+      transition: { duration: 0.5, ease: "easeOut" },
     },
   };
 
   const layerVariants = {
     initial: {
       opacity: 0,
-      y: 30,
+      y: 40,
       z: 0,
     },
     visible: {
       opacity: 0,
-      y: 20,
-      z: 40,
-      transition: { duration: 0.5 },
+      y: 30,
+      z: 30,
+      transition: { duration: 0.6 },
     },
     hover: {
       opacity: 1,
       y: 0,
-      z: 50,
-      transition: { duration: 0.3 },
+      z: 100,
+      backdropFilter: "blur(8px)",
+      transition: { duration: 0.4, ease: "easeOut" },
     },
   };
 
@@ -291,27 +297,27 @@ const PortfolioSection = () => {
               onClick={() => handleCardClick(project.id)}
               style={{
                 transformStyle: "preserve-3d",
-                perspective: "1500px",
+                perspective: "2000px",
                 cursor: "pointer",
               }}
               animate={{
-                rotateY: [null, index % 2 === 0 ? -8 : 8],
+                rotateY: [null, index % 2 === 0 ? -5 : 5],
                 transition: {
-                  duration: 2,
+                  duration: 3,
                   repeat: Infinity,
                   repeatType: "reverse",
                   ease: "easeInOut",
                 },
               }}
               whileHover={{
-                y: -20,
-                scale: 1.08,
+                y: -30,
+                scale: 1.12,
                 rotateY: 0,
                 rotateX: 0,
-                z: 80,
+                z: 120,
                 boxShadow:
-                  "0 30px 60px rgba(0, 238, 255, 0.4), 0 0 40px rgba(0, 238, 255, 0.2)",
-                transition: { duration: 0.4 },
+                  "0 40px 80px rgba(0, 238, 255, 0.5), 0 0 60px rgba(0, 238, 255, 0.3), inset 0 0 20px rgba(0, 238, 255, 0.1)",
+                transition: { duration: 0.5, ease: "easeOut" },
               }}
               onMouseMove={(e) => {
                 const card = e.currentTarget;
@@ -322,13 +328,17 @@ const PortfolioSection = () => {
                 const centerX = rect.width / 2;
                 const centerY = rect.height / 2;
 
-                const rotateY = ((x - centerX) / centerX) * 20;
-                const rotateX = ((y - centerY) / centerY) * -20;
+                const rotateY = ((x - centerX) / centerX) * 25;
+                const rotateX = ((y - centerY) / centerY) * -25;
 
-                card.style.transform = `perspective(1500px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(40px) scale(1.08)`;
+                card.style.transform = `perspective(2000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(60px) scale(1.12)`;
+                card.style.boxShadow = `0 40px 80px rgba(0, 238, 255, 0.5), ${
+                  rotateY * 2
+                }px ${rotateX * 2}px 40px rgba(0, 238, 255, 0.3)`;
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = "";
+                e.currentTarget.style.boxShadow = "";
               }}
             >
               <motion.img
