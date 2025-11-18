@@ -10,18 +10,198 @@
   margin-top: 1.5rem !important;
 }
 
+/* Estilos para PhoneInput */
+.phone-input-box {
+  position: relative;
+  z-index: 2;
+}
+
+/* Força o container principal a ter z-index baixo */
+.contact form .input-group {
+  position: relative;
+  z-index: 1;
+}
+
+/* Aumenta z-index do input-group que contém o phone-input quando necessário */
+.contact form .input-group:has(.phone-input-box) {
+  z-index: 1000;
+}
+
+/* Quando o dropdown está aberto, aumenta o z-index do grupo do telefone */
+.phone-input-box.phone-dropdown-open {
+  z-index: 10000 !important;
+}
+
+.phone-input-box .react-international-phone-input-container {
+  width: 100%;
+  position: relative;
+  z-index: inherit;
+}
+
+.phone-input-box
+  .react-international-phone-input-container
+  .react-international-phone-input {
+  width: 100%;
+  padding: 1rem 1.3rem;
+  padding-left: 3.5rem;
+  border: 2px solid transparent;
+  border-radius: 0.6rem;
+  background-color: var(--bg-color-01);
+  color: var(--text-color);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease,
+    background-color 0.3s ease;
+  position: relative;
+  z-index: 1;
+  resize: none;
+}
+
+.phone-input-box
+  .react-international-phone-input-container
+  .react-international-phone-input:focus {
+  outline: none;
+  border-color: var(--main-color);
+  background-color: color-mix(in srgb, var(--bg-color-01) 90%, black);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--main-color) 25%, transparent);
+}
+
+.phone-input-box
+  .react-international-phone-input-container
+  .react-international-phone-input::placeholder {
+  color: color-mix(in srgb, var(--text-color) 50%, transparent);
+  opacity: 1;
+}
+
+.phone-input-box.success
+  .react-international-phone-input-container
+  .react-international-phone-input {
+  border-color: var(--color-02) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--color-02) 10%,
+    var(--bg-color-01)
+  ) !important;
+}
+
+.phone-input-box.error
+  .react-international-phone-input-container
+  .react-international-phone-input {
+  border-color: var(--color-04) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--color-04) 10%,
+    var(--bg-color-01)
+  ) !important;
+  animation: shake 0.4s ease-in-out;
+}
+
+.phone-input-box.success
+  .react-international-phone-input-container
+  .react-international-phone-input:focus {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-02) 25%, transparent) !important;
+}
+
+.phone-input-box.error
+  .react-international-phone-input-container
+  .react-international-phone-input:focus {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-04) 25%, transparent) !important;
+}
+
+.phone-input-box .react-international-phone-country-selector-button {
+  border: none;
+  background: transparent;
+  border-right: 2px solid transparent;
+  padding: 0 0.75rem;
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.phone-input-box .react-international-phone-country-selector-button:hover {
+  background-color: color-mix(in srgb, var(--main-color) 10%, transparent);
+}
+
+.phone-input-box .react-international-phone-country-selector-dropdown {
+  background-color: var(--bg-color-01) !important;
+  border: 2px solid var(--main-color) !important;
+  border-radius: 0.6rem !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+  z-index: 999999 !important;
+  position: absolute !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5),
+    0 0 0 4px color-mix(in srgb, var(--main-color) 15%, transparent) !important;
+  margin-top: 0.5rem !important;
+  left: 0 !important;
+  top: 100% !important;
+}
+
+/* Regra global para garantir que o dropdown apareça acima de tudo */
+.react-international-phone-country-selector-dropdown {
+  z-index: 999999 !important;
+  position: absolute !important;
+  background-color: var(--bg-color-01) !important;
+  border: 2px solid var(--main-color) !important;
+  border-radius: 0.6rem !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 0 4px color-mix(in srgb, var(--main-color) 15%, transparent) !important;
+}
+
+.phone-input-box
+  .react-international-phone-country-selector-dropdown__list-item {
+  padding: 0.75rem 1rem;
+  color: var(--text-color);
+  transition: background-color 0.2s ease;
+  border-radius: 0.3rem;
+  margin: 0.2rem 0.3rem;
+}
+
+.phone-input-box
+  .react-international-phone-country-selector-dropdown__list-item:hover {
+  background-color: color-mix(in srgb, var(--main-color) 20%, transparent);
+}
+
 /* Estados dos campos de input */
+.input-box {
+  position: relative;
+  z-index: 1;
+}
+
 .input-box.success input,
 .input-box.success textarea {
-  border-color: #00ff88 !important;
-  background-color: rgba(0, 255, 136, 0.05) !important;
+  border-color: var(--color-02) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--color-02) 10%,
+    var(--bg-color-01)
+  ) !important;
 }
 
 .input-box.error input,
 .input-box.error textarea {
-  border-color: #ff4757 !important;
-  background-color: rgba(255, 71, 87, 0.05) !important;
+  border-color: var(--color-04) !important;
+  background-color: color-mix(
+    in srgb,
+    var(--color-04) 10%,
+    var(--bg-color-01)
+  ) !important;
   animation: shake 0.4s ease-in-out;
+}
+
+.input-box.success input:focus,
+.input-box.success textarea:focus {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-02) 25%, transparent) !important;
+}
+
+.input-box.error input:focus,
+.input-box.error textarea:focus {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-04) 25%, transparent) !important;
 }
 
 @keyframes shake {
@@ -51,7 +231,7 @@
   right: 15px;
   top: 50%;
   transform: translateY(-50%);
-  color: #00ff88;
+  color: var(--color-02);
   font-size: 1.2rem;
   font-weight: bold;
   animation: scaleIn 0.3s ease-out;
@@ -63,7 +243,7 @@
   right: 15px;
   top: 50%;
   transform: translateY(-50%);
-  color: #ff4757;
+  color: var(--color-04);
   font-size: 1.2rem;
   font-weight: bold;
   animation: scaleIn 0.3s ease-out;
@@ -83,7 +263,7 @@
 /* Mensagens de erro por campo */
 .form-message.error-message {
   display: block;
-  color: #ff4757;
+  color: var(--color-04);
   font-size: 0.85rem;
   margin-top: 0.5rem;
   margin-left: 0.5rem;
@@ -122,15 +302,15 @@
 .form-status-message.success {
   background: linear-gradient(
     135deg,
-    rgba(0, 255, 136, 0.15),
-    rgba(0, 255, 136, 0.05)
+    color-mix(in srgb, var(--color-02) 15%, transparent),
+    color-mix(in srgb, var(--color-02) 5%, transparent)
   );
-  border: 2px solid #00ff88;
-  color: #00ff88;
+  border: 2px solid var(--color-02);
+  color: var(--color-02);
 }
 
 .form-status-message.success svg {
-  stroke: #00ff88;
+  stroke: var(--color-02);
   animation: checkmark 0.5s ease-out;
 }
 
@@ -148,15 +328,15 @@
 .form-status-message.error {
   background: linear-gradient(
     135deg,
-    rgba(255, 71, 87, 0.15),
-    rgba(255, 71, 87, 0.05)
+    color-mix(in srgb, var(--color-04) 15%, transparent),
+    color-mix(in srgb, var(--color-04) 5%, transparent)
   );
-  border: 2px solid #ff4757;
-  color: #ff4757;
+  border: 2px solid var(--color-04);
+  color: var(--color-04);
 }
 
 .form-status-message.error svg {
-  stroke: #ff4757;
+  stroke: var(--color-04);
   animation: errorPulse 0.5s ease-out;
 }
 
@@ -185,9 +365,8 @@
 .input-box input:focus,
 .input-box textarea:focus {
   outline: none;
-  border-color: #00eeff !important;
-  box-shadow: 0 0 0 3px rgba(0, 238, 255, 0.1),
-    0 4px 12px rgba(0, 238, 255, 0.2) !important;
+  border-color: var(--main-color) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--main-color) 25%, transparent) !important;
   transform: translateY(-2px);
   transition: all 0.3s ease;
 }
@@ -195,9 +374,8 @@
 /* Animação de pulso para campos com erro */
 .input-box.error input:focus,
 .input-box.error textarea:focus {
-  border-color: #ff4757 !important;
-  box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.1),
-    0 4px 12px rgba(255, 71, 87, 0.2) !important;
+  border-color: var(--color-04) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-04) 25%, transparent) !important;
 }
 
 /* Ajuste para textarea */

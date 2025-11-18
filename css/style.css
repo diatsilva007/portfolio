@@ -120,6 +120,16 @@ button {
   scroll-behavior: smooth;
 }
 
+/* Força o dropdown do PhoneInput a aparecer sempre no topo */
+.react-international-phone-country-selector-dropdown {
+  z-index: 999999 !important;
+  position: fixed !important;
+  background-color: #0d2636 !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 0.6rem !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
 img,
 video,
 iframe,

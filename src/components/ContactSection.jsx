@@ -1,6 +1,8 @@
 import React, { useRef, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
+import { PhoneInput } from "react-international-phone";
+import "react-international-phone/style.css";
 import LoadButton from "./LoadButton";
 import "./ContactSection.css";
 
@@ -8,6 +10,7 @@ const ContactSection = () => {
   const formRef = useRef(null);
   const { t } = useTranslation();
   const [formStatus, setFormStatus] = useState(null); // 'success', 'error', null
+  const [phone, setPhone] = useState("");
   const [validationErrors, setValidationErrors] = useState({});
   const [touchedFields, setTouchedFields] = useState({});
 
@@ -18,6 +21,7 @@ const ContactSection = () => {
       setFormStatus(null);
       setValidationErrors({});
       setTouchedFields({});
+      setPhone("");
     }
   }, []);
 
@@ -48,10 +52,8 @@ const ContactSection = () => {
           // Remove todos os caracteres não numéricos para validação
           const digitsOnly = value.replace(/\D/g, "");
 
-          // Aceita formatos:
-          // Brasil: 10-11 dígitos (com ou sem código do país)
-          // Internacional: 7-15 dígitos
-          if (digitsOnly.length < 7 || digitsOnly.length > 15) {
+          // Aceita formatos internacionais: mínimo 7 dígitos
+          if (digitsOnly.length < 7) {
             errors.phone = "Telefone inválido";
           }
         }
@@ -78,104 +80,6 @@ const ContactSection = () => {
     }
 
     return errors;
-  };
-
-  const formatPhoneNumber = (value) => {
-    // Remove tudo que não é número ou +
-    const cleaned = value.replace(/[^\d+]/g, "");
-
-    // Se estiver vazio, retorna vazio
-    if (!cleaned || cleaned === "+") {
-      return cleaned || "";
-    }
-
-    // Se começar com +, é internacional
-    if (cleaned.startsWith("+")) {
-      const numbers = cleaned.slice(1);
-
-      if (numbers.length === 0) {
-        return "+";
-      } else if (numbers.length === 1) {
-        // +1 (EUA, Canadá)
-        return `+${numbers}`;
-      } else if (numbers.length <= 3) {
-        // +1 2 ou +55 1
-        return `+${numbers.slice(
-          0,
-          numbers.length <= 2 ? numbers.length : 2
-        )} ${numbers.slice(numbers.length <= 2 ? numbers.length : 2)}`;
-      } else if (numbers.length <= 6) {
-        // +1 212 ou +55 11 9
-        const countryCode = numbers.slice(0, numbers.length > 4 ? 2 : 1);
-        const rest = numbers.slice(countryCode.length);
-        return `+${countryCode} ${rest}`;
-      } else if (numbers.length <= 10) {
-        // +1 212 1234 ou +55 11 91234
-        const countryCode = numbers.slice(0, numbers.length > 9 ? 2 : 1);
-        const rest = numbers.slice(countryCode.length);
-        const areaCode = rest.slice(0, numbers.length > 9 ? 2 : 3);
-        const remaining = rest.slice(areaCode.length);
-        return `+${countryCode} (${areaCode}) ${remaining}`;
-      } else {
-        // +1 (212) 1234-5678 ou +55 (11) 91234-5678
-        const countryCode = numbers.slice(0, numbers.length > 12 ? 2 : 1);
-        const rest = numbers.slice(countryCode.length);
-        const areaCode = rest.slice(0, numbers.length > 12 ? 2 : 3);
-        const middle = rest.slice(
-          areaCode.length,
-          areaCode.length + (numbers.length > 12 ? 5 : 4)
-        );
-        const end = rest.slice(
-          areaCode.length + (numbers.length > 12 ? 5 : 4),
-          areaCode.length + (numbers.length > 12 ? 9 : 8)
-        );
-        return `+${countryCode} (${areaCode}) ${middle}-${end}`;
-      }
-    } else {
-      // Formato brasileiro sem código do país
-      const numbers = cleaned;
-
-      if (numbers.length === 0) {
-        return "";
-      } else if (numbers.length === 1) {
-        return numbers;
-      } else if (numbers.length <= 2) {
-        return `(${numbers}`;
-      } else if (numbers.length <= 6) {
-        return `(${numbers.slice(0, 2)}) ${numbers.slice(2)}`;
-      } else if (numbers.length === 7) {
-        return `(${numbers.slice(0, 2)}) ${numbers.slice(2, 3)}-${numbers.slice(
-          3
-        )}`;
-      } else if (numbers.length === 8) {
-        return `(${numbers.slice(0, 2)}) ${numbers.slice(2, 6)}-${numbers.slice(
-          6
-        )}`;
-      } else if (numbers.length === 9) {
-        return `(${numbers.slice(0, 2)}) ${numbers.slice(2, 7)}-${numbers.slice(
-          7
-        )}`;
-      } else if (numbers.length === 10) {
-        // Fixo: (11) 1234-5678
-        return `(${numbers.slice(0, 2)}) ${numbers.slice(2, 6)}-${numbers.slice(
-          6,
-          10
-        )}`;
-      } else {
-        // Celular com 9 dígitos: (11) 91234-5678
-        return `(${numbers.slice(0, 2)}) ${numbers.slice(2, 7)}-${numbers.slice(
-          7,
-          11
-        )}`;
-      }
-    }
-  };
-
-  const handlePhoneChange = (e) => {
-    const { value } = e.target;
-    const formatted = formatPhoneNumber(value);
-    e.target.value = formatted;
-    handleFieldChange(e);
   };
 
   const handleFieldChange = (e) => {
@@ -330,16 +234,22 @@ const ContactSection = () => {
         </div>
 
         <div className="input-group" data-aos="fade-right" data-aos-delay="500">
-          <div className={`input-box ${getFieldStatus("phone")}`}>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              placeholder={t("form-placeholder-phone")}
-              onChange={handlePhoneChange}
-              onBlur={handleFieldBlur}
-              data-translate="form-placeholder-phone"
-              maxLength="20"
+          <div
+            className={`input-box phone-input-box ${getFieldStatus("phone")}`}
+          >
+            <PhoneInput
+              defaultCountry="br"
+              value={phone}
+              onChange={(phone) => {
+                setPhone(phone);
+                handleFieldChange({ target: { name: "phone", value: phone } });
+              }}
+              onBlur={() => handleFieldBlur({ target: { name: "phone" } })}
+              inputProps={{
+                name: "phone",
+                required: true,
+                placeholder: t("form-placeholder-phone"),
+              }}
             />
             <span className="validation-icon"></span>
           </div>
