@@ -1480,6 +1480,7 @@ a {
   letter-spacing: 0.1rem;
   transition: 0.3s ease;
   margin-top: 1.2rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .btn:hover {
@@ -1487,11 +1488,13 @@ a {
   background-color: inherit;
   color: var(--main-color);
   cursor: pointer;
+  text-shadow: none;
 }
 
 /* Garante que o texto dentro do span do .btn seja visível por padrão */
 .btn span {
   color: inherit; /* Herda a cor do elemento .btn pai */
+  font-weight: inherit;
 }
 
 /* Estilos para o painel do menu responsivo (quando ativo) */
@@ -1643,7 +1646,15 @@ a {
     align-items: center;
     justify-content: center;
     gap: 5px;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    padding: 1rem 1.8rem !important;
     /* pointer-events: auto; */ /* Removido daqui, já está no .btn-cv global */
+  }
+
+  .btn-cv span {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.05rem;
   }
 
   .home-img,
@@ -1833,6 +1844,14 @@ a {
     align-items: center;
     justify-content: center;
     gap: 5px;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    padding: 0.9rem 1.6rem !important;
+  }
+
+  .btn-cv span {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.05rem;
   }
 
   .footer {
@@ -1889,6 +1908,14 @@ a {
     align-items: center;
     justify-content: center;
     gap: 10px;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    padding: 1.1rem 2rem !important;
+  }
+
+  .btn-cv span {
+    text-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.08rem;
   }
 
   .home,
