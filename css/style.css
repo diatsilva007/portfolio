@@ -304,23 +304,6 @@ header.scrolled {
   filter: grayscale(0%) opacity(1);
 }
 
-.language-switcher::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle,
-    rgba(0, 238, 255, 0.2) 0%,
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.language-switcher.active-lang::after {
-  opacity: 1;
-}
-
 /* Garante que o root container não limite a altura */
 #root {
   min-height: 100%;
