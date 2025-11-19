@@ -2,10 +2,10 @@
   position: relative;
   display: inline-block !important;
   visibility: visible !important;
-  padding: 1.2rem 3rem;
+  padding: 0.7rem 3rem;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #0d2636;
+  color: #051219;
   background: linear-gradient(135deg, #00eeff 0%, #00d4ff 50%, #00b8e6 100%);
   border: 2px solid #00eeff;
   border-radius: 50px;
@@ -19,17 +19,17 @@
   min-width: 220px;
   margin-top: 1.5rem;
   font-family: "Poppins", sans-serif;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
 .load-button:hover {
-  color: #0d2636;
+  color: #051219;
   background: linear-gradient(135deg, #00fff2 0%, #00eeff 50%, #00d4ff 100%);
   box-shadow: 0 6px 30px rgba(0, 238, 255, 0.6),
     0 12px 40px rgba(0, 238, 255, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.2);
   transform: translateY(-3px) scale(1.02);
   border-color: #00fff2;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .load-button:active {
@@ -74,8 +74,8 @@
 .spinner {
   width: 20px;
   height: 20px;
-  border: 3px solid rgba(13, 38, 54, 0.3);
-  border-top-color: #0d2636;
+  border: 3px solid rgba(5, 18, 25, 0.3);
+  border-top-color: #051219;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
