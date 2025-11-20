@@ -101,18 +101,24 @@ const Header = () => {
         <i>{t("portfolio-title")}</i>
       </button>
 
-      <nav className="nav">
+      <nav className="nav" role="navigation" aria-label="Navegação principal">
         {menuItems.map((item) => (
           <button
             key={item.id}
             onClick={() => handleNavigation(item.id)}
             className={`nav-item ${activeSection === item.id ? "active" : ""}`}
             data-translate={item.id}
+            aria-label={`Ir para seção ${item.label}`}
+            aria-current={activeSection === item.id ? "page" : undefined}
           >
             <span className="nav-label">{item.label}</span>
           </button>
         ))}
-        <div className="language-switcher-container">
+        <div
+          className="language-switcher-container"
+          role="group"
+          aria-label="Seletor de idioma"
+        >
           <div className="language-toggle">
             <button
               type="button"
@@ -123,6 +129,7 @@ const Header = () => {
               }`}
               onClick={() => changeLanguage("pt")}
               aria-label="Mudar para Português"
+              aria-pressed={i18n.language === "pt" || i18n.language === "pt-BR"}
               title="Português"
             >
               <img
@@ -139,6 +146,7 @@ const Header = () => {
               }`}
               onClick={() => changeLanguage("en")}
               aria-label="Switch to English"
+              aria-pressed={i18n.language === "en"}
               title="English"
             >
               <img
@@ -152,18 +160,30 @@ const Header = () => {
         </div>
       </nav>
 
-      <div
+      <button
         className={`menu-hamburguer ${menuOpen ? "change" : ""}`}
         onClick={toggleMenu}
-        aria-label="Abrir menu"
+        aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+        aria-expanded={menuOpen}
+        aria-controls="nav-responsive"
       >
-        <div className="bar1"></div>
-        <div className="bar2"></div>
-        <div className="bar3"></div>
-      </div>
+        <div className="bar1" aria-hidden="true"></div>
+        <div className="bar2" aria-hidden="true"></div>
+        <div className="bar3" aria-hidden="true"></div>
+      </button>
 
-      <nav className={`nav-responsive ${menuOpen ? "active" : ""}`}>
-        <div className="language-switcher-container">
+      <nav
+        id="nav-responsive"
+        className={`nav-responsive ${menuOpen ? "active" : ""}`}
+        role="navigation"
+        aria-label="Menu mobile"
+        aria-hidden={!menuOpen}
+      >
+        <div
+          className="language-switcher-container"
+          role="group"
+          aria-label="Seletor de idioma"
+        >
           <div className="language-toggle">
             <button
               type="button"
@@ -174,6 +194,7 @@ const Header = () => {
               }`}
               onClick={() => changeLanguage("pt")}
               aria-label="Mudar para Português"
+              aria-pressed={i18n.language === "pt" || i18n.language === "pt-BR"}
               title="Português"
             >
               <img
@@ -190,6 +211,7 @@ const Header = () => {
               }`}
               onClick={() => changeLanguage("en")}
               aria-label="Switch to English"
+              aria-pressed={i18n.language === "en"}
               title="English"
             >
               <img
@@ -207,8 +229,12 @@ const Header = () => {
               key={item.id}
               onClick={() => handleNavigation(item.id)}
               data-translate={item.id}
+              aria-label={`Ir para seção ${item.label}`}
+              aria-current={activeSection === item.id ? "page" : undefined}
             >
-              <span className="nav-icon">{item.icon}</span>
+              <span className="nav-icon" aria-hidden="true">
+                {item.icon}
+              </span>
               {item.label}
             </button>
           ))}
