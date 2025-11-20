@@ -4,7 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import "./i18n"; // inicializa i18n
 
-import "../css/style.css"; // aproveitando CSS legado
+import "./css/style.css"; // aproveitando CSS legado
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import "../../css/my_services_full_stack_development.css";
+import "../css/my_services_full_stack_development.css";
 
 const FullStackDevelopmentPage = () => {
   const { t } = useTranslation();

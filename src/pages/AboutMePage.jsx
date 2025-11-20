@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import "../../css/about_me.css";
+import "../css/about_me.css";
 
 const AboutMePage = () => {
   const { t } = useTranslation();

@@ -1,32 +1,13 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { viteStaticCopy } from "vite-plugin-static-copy";
 import path from "path";
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [
-    react(),
-    viteStaticCopy({
-      targets: [
-        {
-          src: "img/**/*",
-          dest: "img",
-        },
-        {
-          src: "css/**/*",
-          dest: "css",
-        },
-        {
-          src: "js/**/*",
-          dest: "js",
-        },
-      ],
-    }),
-  ],
+  plugins: [react()],
   resolve: {
     alias: {
-      "@css": path.resolve(__dirname, "./css"),
+      "@css": path.resolve(__dirname, "./src/css"),
       "@js": path.resolve(__dirname, "./js"),
       "@img": path.resolve(__dirname, "./img"),
     },

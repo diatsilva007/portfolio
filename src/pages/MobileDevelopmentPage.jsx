@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import "../../css/my_services_mobile_development.css";
+import "../css/my_services_mobile_development.css";
 
 const MobileDevelopmentPage = () => {
   const { t } = useTranslation();
