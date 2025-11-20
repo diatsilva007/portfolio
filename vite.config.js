@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { viteStaticCopy } from "vite-plugin-static-copy";
+import path from "path";
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -23,6 +24,13 @@ export default defineConfig({
       ],
     }),
   ],
+  resolve: {
+    alias: {
+      "@css": path.resolve(__dirname, "./css"),
+      "@js": path.resolve(__dirname, "./js"),
+      "@img": path.resolve(__dirname, "./img"),
+    },
+  },
   server: {
     // Security headers for development
     headers: {
