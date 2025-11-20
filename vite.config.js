@@ -9,16 +9,16 @@ export default defineConfig({
     viteStaticCopy({
       targets: [
         {
-          src: "img",
-          dest: "",
+          src: "img/**/*",
+          dest: "img",
         },
         {
-          src: "css",
-          dest: "",
+          src: "css/**/*",
+          dest: "css",
         },
         {
-          src: "js",
-          dest: "",
+          src: "js/**/*",
+          dest: "js",
         },
       ],
     }),
