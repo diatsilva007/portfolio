@@ -1691,12 +1691,12 @@ a {
     font-size: 0.78rem;
   }
   .back-to-top {
-    /* Se Tawk.to estiver no canto inferior direito (~60-70px de altura) */
-    bottom: 85px; /* (Altura Tawk.to + 15px de espaço) */
-    right: 10px; /* Reduzido para garantir visibilidade */
+    bottom: 100px; /* Espaço extra para não sobrepor o botão de gerenciar cookies */
+    right: 10px;
     width: 40px;
     height: 40px;
     font-size: 18px;
+    z-index: 1001;
   }
 
   /* Ajustes específicos para o conteúdo do portfolio em telas pequenas */

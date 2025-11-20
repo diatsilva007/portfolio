@@ -255,5 +255,23 @@
   "testimonial_gustavo_text": "\"O Diogo é um desenvolvedor talentoso e comprometido. Sua atenção aos detalhes e sua capacidade de resolver problemas foram cruciais para o sucesso do nosso projeto.\"",
   "testimonial_gustavo_author": "Gustavo Almeida",
   "testimonial_gustavo_role": "CTO, Soluções Tecnológicas",
-  "testimonial_gustavo_avatar_alt": "Avatar de Gustavo Almeida"
+  "testimonial_gustavo_avatar_alt": "Avatar de Gustavo Almeida",
+  "cookies": {
+    "title": "🍪 Usamos Cookies",
+    "description": "Utilizamos cookies para melhorar sua experiência, analisar o tráfego do site e personalizar conteúdo. Ao clicar em 'Aceitar Todos', você concorda com o uso de todos os cookies conforme nossa Política de Privacidade.",
+    "privacyPolicy": "Ver Política de Privacidade",
+    "acceptAll": "Aceitar Todos",
+    "necessary": "Apenas Necessários",
+    "customize": "Personalizar",
+    "preferences": "Preferências de Cookies",
+    "preferencesDescription": "Escolha quais tipos de cookies você deseja permitir. Cookies necessários são sempre habilitados.",
+    "necessaryTitle": "Cookies Necessários",
+    "necessaryDesc": "Essenciais para o funcionamento básico do site. Não podem ser desabilitados.",
+    "analyticsTitle": "Cookies de Análise",
+    "analyticsDesc": "Ajudam a entender como os visitantes interagem com o site, fornecendo informações sobre métricas de visitantes, taxa de rejeição, fonte de tráfego, etc.",
+    "marketingTitle": "Cookies de Marketing",
+    "marketingDesc": "Utilizados para rastrear visitantes em diferentes sites para exibir anúncios relevantes e personalizados.",
+    "back": "Voltar",
+    "savePreferences": "Salvar Preferências"
+  }
 }

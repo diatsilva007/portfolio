@@ -256,5 +256,23 @@
   "testimonial_gustavo_text": "\"Diogo is a talented and committed developer. His attention to detail and problem-solving skills were crucial to our project's success.\"",
   "testimonial_gustavo_author": "Gustavo Almeida",
   "testimonial_gustavo_role": "CTO, Tech Solutions",
-  "testimonial_gustavo_avatar_alt": "Gustavo Almeida's Avatar"
+  "testimonial_gustavo_avatar_alt": "Gustavo Almeida's Avatar",
+  "cookies": {
+    "title": "🍪 We Use Cookies",
+    "description": "We use cookies to improve your experience, analyze website traffic and personalize content. By clicking 'Accept All', you agree to the use of all cookies in accordance with our Privacy Policy.",
+    "privacyPolicy": "View Privacy Policy",
+    "acceptAll": "Accept All",
+    "necessary": "Necessary Only",
+    "customize": "Customize",
+    "preferences": "Cookie Preferences",
+    "preferencesDescription": "Choose which types of cookies you want to allow. Necessary cookies are always enabled.",
+    "necessaryTitle": "Necessary Cookies",
+    "necessaryDesc": "Essential for the basic functioning of the website. Cannot be disabled.",
+    "analyticsTitle": "Analytics Cookies",
+    "analyticsDesc": "Help understand how visitors interact with the website by providing information about visitor metrics, bounce rate, traffic source, etc.",
+    "marketingTitle": "Marketing Cookies",
+    "marketingDesc": "Used to track visitors across websites to display relevant and personalized ads.",
+    "back": "Back",
+    "savePreferences": "Save Preferences"
+  }
 }

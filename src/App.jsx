@@ -15,11 +15,13 @@ import AboutSection from "./components/AboutSection.jsx";
 import ContactSection from "./components/ContactSection.jsx";
 import Footer from "./components/Footer.jsx";
 import BackToTop from "./components/BackToTop.jsx";
+import CookieConsent from "./components/CookieConsent.jsx";
 import PageTransition from "./components/PageTransition.jsx";
 import AboutMePage from "./pages/AboutMePage.jsx";
 import WebDevelopmentPage from "./pages/WebDevelopmentPage.jsx";
 import FullStackDevelopmentPage from "./pages/FullStackDevelopmentPage.jsx";
 import MobileDevelopmentPage from "./pages/MobileDevelopmentPage.jsx";
+import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 
 const App = () => {
   const location = useLocation();
@@ -186,10 +188,12 @@ const App = () => {
               </PageTransition>
             }
           />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         </Routes>
       </AnimatePresence>
       <Footer />
       <BackToTop />
+      <CookieConsent />
     </>
   );
 };

@@ -19,6 +19,22 @@ const Footer = () => {
         data-translate="footer"
         dangerouslySetInnerHTML={{ __html: sanitizedFooterText }}
       />
+      <button
+        className="manage-cookies-btn"
+        style={{
+          marginTop: "1rem",
+          padding: "0.5rem 1.2rem",
+          borderRadius: 8,
+          background: "var(--main-color)",
+          color: "#081b29",
+          fontWeight: 600,
+          border: "none",
+          cursor: "pointer",
+        }}
+        onClick={() => window.dispatchEvent(new Event("openCookieConsent"))}
+      >
+        Gerenciar Cookies
+      </button>
     </footer>
   );
 };
