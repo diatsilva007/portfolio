@@ -2,7 +2,7 @@
 
 # 💼 Portfólio Pessoal – Diogo Ataide
 
-[![Deploy](https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel)](https://portfolio-diogoataide.vercel.app)
+[![Deploy](https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel)](https://www.diogoataide.dev)
 [![GitHub Stars](https://img.shields.io/github/stars/diatsilva007/portfolio?style=social)](https://github.com/diatsilva007/portfolio/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/diatsilva007/portfolio)](https://github.com/diatsilva007/portfolio/commits)
 [![Repo Size](https://img.shields.io/github/repo-size/diatsilva007/portfolio)](https://github.com/diatsilva007/portfolio)
