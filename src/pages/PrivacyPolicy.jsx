@@ -13,16 +13,16 @@ const PrivacyPolicy = () => (
     }}
   >
     <h1 style={{ color: "var(--main-color)" }}>Política de Privacidade</h1>
-    <p>Última atualização: 20/11/2025</p>
+    <p>Última atualização: 22/11/2025</p>
     <h2>1. Quem somos</h2>
     <p>
       Este site é mantido por Diogo Ataide, desenvolvedor independente. Para
       dúvidas sobre privacidade, entre em contato pelo e-mail:{" "}
       <a
-        href="mailto:diogoataide.dev@gmail.com"
+        href="mailto:diogo.ataidee@gmail.com"
         style={{ color: "var(--main-color)" }}
       >
-        diogoataide.dev@gmail.com
+        diogo.ataidee@gmail.com
       </a>
     </p>
     <h2>2. Quais dados coletamos</h2>
@@ -77,10 +77,10 @@ const PrivacyPolicy = () => (
     <p>
       Para dúvidas sobre privacidade, envie e-mail para{" "}
       <a
-        href="mailto:diogoataide.dev@gmail.com"
+        href="mailto:diogo.ataidee@gmail.com"
         style={{ color: "var(--main-color)" }}
       >
-        diogoataide.dev@gmail.com
+        diogo.ataidee@gmail.com
       </a>
     </p>
   </div>

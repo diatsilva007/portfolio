@@ -1,3 +1,60 @@
+/* ========================= */
+/* Política de Privacidade  */
+/* ========================= */
+.privacy-policy {
+  background: var(--bg-color-01);
+  color: var(--text-color);
+  max-width: 800px;
+  margin: 48px auto 48px auto;
+  padding: 2.5rem 2rem;
+  border-radius: 18px;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.18);
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  transition: box-shadow 0.2s;
+}
+.privacy-policy h1 {
+  color: var(--main-color);
+  font-size: 2.2rem;
+  margin-bottom: 0.5em;
+  text-align: center;
+}
+.privacy-policy h2 {
+  color: var(--main-color);
+  font-size: 1.3rem;
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+}
+.privacy-policy ul {
+  margin-left: 1.2em;
+  margin-bottom: 1em;
+  padding-left: 1.2em;
+}
+.privacy-policy li {
+  margin-bottom: 0.5em;
+}
+.privacy-policy a {
+  color: var(--main-color);
+  text-decoration: underline;
+  word-break: break-all;
+}
+.privacy-policy p {
+  margin-bottom: 1em;
+}
+@media (max-width: 600px) {
+  .privacy-policy {
+    padding: 1.2rem 0.5rem;
+    font-size: 0.98rem;
+  }
+  .privacy-policy h1 {
+    font-size: 1.4rem;
+  }
+  .privacy-policy h2 {
+    font-size: 1.08rem;
+  }
+}
 /* Imports the Poppins font from Google Fonts */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
