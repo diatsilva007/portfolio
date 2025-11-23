@@ -2774,27 +2774,6 @@ a {
   cursor: default;
 }
 
-.language-switcher.active-lang::after {
-  content: "●";
-  position: absolute;
-  bottom: -4px;
-  right: -4px;
-  background: linear-gradient(135deg, #00eeff 0%, #00c8ff 100%);
-  color: #0d2636;
-  font-size: 10px;
-  font-weight: bold;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 3;
-  box-shadow: 0 3px 12px rgba(0, 238, 255, 0.7), 0 0 0 3px rgba(13, 38, 54, 0.9),
-    inset 0 1px 2px rgba(255, 255, 255, 0.4);
-  animation: checkmark-appear 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
 @keyframes checkmark-appear {
   0% {
     transform: scale(0) rotate(-180deg);
