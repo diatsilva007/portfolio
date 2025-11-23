@@ -152,6 +152,46 @@ const TestimonialsSection = () => {
       avatar: "https://i.pravatar.cc/150?img=38",
       rating: 5,
     },
+    {
+      id: 13,
+      name: t("testimonial-13-name"),
+      role: t("testimonial-13-role"),
+      text: t("testimonial-13-text"),
+      avatar: "https://i.pravatar.cc/150?img=41",
+      rating: 5,
+    },
+    {
+      id: 14,
+      name: t("testimonial-14-name"),
+      role: t("testimonial-14-role"),
+      text: t("testimonial-14-text"),
+      avatar: "https://i.pravatar.cc/150?img=53",
+      rating: 5,
+    },
+    {
+      id: 15,
+      name: t("testimonial-15-name"),
+      role: t("testimonial-15-role"),
+      text: t("testimonial-15-text"),
+      avatar: "https://i.pravatar.cc/150?img=24",
+      rating: 5,
+    },
+    {
+      id: 16,
+      name: t("testimonial-16-name"),
+      role: t("testimonial-16-role"),
+      text: t("testimonial-16-text"),
+      avatar: "https://i.pravatar.cc/150?img=60",
+      rating: 5,
+    },
+    {
+      id: 17,
+      name: t("testimonial-17-name"),
+      role: t("testimonial-17-role"),
+      text: t("testimonial-17-text"),
+      avatar: "https://i.pravatar.cc/150?img=27",
+      rating: 5,
+    },
   ];
 
   // Duplicar testimonials para criar loop infinito
