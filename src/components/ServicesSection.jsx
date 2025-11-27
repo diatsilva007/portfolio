@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -62,6 +62,33 @@ const ServicesSection = () => {
     },
   };
 
+  // Estado do accordion múltiplo: array de booleanos
+  const [openIndexes, setOpenIndexes] = useState([false, false, false]);
+
+  const services = [
+    {
+      icon: "bx bx-code-alt",
+      title: t("Web-Development"),
+      desc: t("texto-paragrafo1"),
+      link: "/services/web-development",
+      delay: 100,
+    },
+    {
+      icon: "bx bx-code-curly",
+      title: t("Full-Stack-Development"),
+      desc: t("texto-paragrafo2"),
+      link: "/services/full-stack",
+      delay: 300,
+    },
+    {
+      icon: "bx bx-mobile-alt",
+      title: t("Mobile-Development"),
+      desc: t("texto-paragrafo3"),
+      link: "/services/mobile",
+      delay: 500,
+    },
+  ];
+
   return (
     <section className="services" id="services">
       <h2
@@ -72,98 +99,86 @@ const ServicesSection = () => {
         {t("My-services")}
       </h2>
       <div className="services-container">
-        <motion.div
-          className="services-box"
-          variants={cardVariants}
-          whileHover="hover"
-          data-aos="flip-left"
-          data-aos-duration="800"
-          data-aos-delay="100"
-        >
-          <motion.i
-            className="bx bx-code-alt"
-            variants={iconVariants}
-          ></motion.i>
-          <h3 data-translate="Web-Development">{t("Web-Development")}</h3>
-          <p data-translate="texto-paragrafo1" className="texto-paragrafo">
-            {t("texto-paragrafo1")}
-          </p>
-          <Link
-            to="/services/web-development"
-            className="btn"
-            data-translate="read-more-btn"
+        {services.map((service, idx) => (
+          <motion.div
+            className={`services-box${openIndexes[idx] ? " open" : ""}`}
+            variants={cardVariants}
+            whileHover="hover"
+            data-aos="flip-left"
+            data-aos-duration="800"
+            data-aos-delay={service.delay}
+            key={service.title}
           >
-            <motion.span
-              variants={buttonVariants}
-              whileHover="hover"
-              whileTap="tap"
+            <motion.i
+              className={service.icon}
+              variants={iconVariants}
+            ></motion.i>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
             >
-              {t("read-more-btn")}
-            </motion.span>
-          </Link>
-        </motion.div>
-        <motion.div
-          className="services-box"
-          variants={cardVariants}
-          whileHover="hover"
-          data-aos="flip-left"
-          data-aos-duration="800"
-          data-aos-delay="300"
-        >
-          <motion.i
-            className="bx bx-code-curly"
-            variants={iconVariants}
-          ></motion.i>
-          <h3 data-translate="Full-Stack-Development">
-            {t("Full-Stack-Development")}
-          </h3>
-          <p data-translate="texto-paragrafo2" className="texto-paragrafo">
-            {t("texto-paragrafo2")}
-          </p>
-          <Link
-            to="/services/full-stack"
-            className="btn"
-            data-translate="read-more-btn"
-          >
-            <motion.span
-              variants={buttonVariants}
-              whileHover="hover"
-              whileTap="tap"
-            >
-              {t("read-more-btn")}
-            </motion.span>
-          </Link>
-        </motion.div>
-        <motion.div
-          className="services-box"
-          variants={cardVariants}
-          whileHover="hover"
-          data-aos="flip-left"
-          data-aos-duration="800"
-          data-aos-delay="500"
-        >
-          <motion.i
-            className="bx bx-mobile-alt"
-            variants={iconVariants}
-          ></motion.i>
-          <h3 data-translate="Mobile-Development">{t("Mobile-Development")}</h3>
-          <p data-translate="texto-paragrafo3" className="texto-paragrafo">
-            {t("texto-paragrafo3")}
-          </p>
-          <Link
-            to="/services/mobile"
-            className="btn"
-            data-translate="read-more-btn"
-          >
-            <motion.span
-              variants={buttonVariants}
-              whileHover="hover"
-              whileTap="tap"
-            >
-              {t("read-more-btn")}
-            </motion.span>
-          </Link>
-        </motion.div>
+              <h3 data-translate={service.title} style={{ margin: 0 }}>
+                {service.title}
+              </h3>
+              <button
+                className="accordion-toggle"
+                aria-expanded={openIndexes[idx]}
+                aria-label={openIndexes[idx] ? "Fechar" : "Expandir"}
+                onClick={() => {
+                  setOpenIndexes((prev) => {
+                    const copy = [...prev];
+                    copy[idx] = !copy[idx];
+                    return copy;
+                  });
+                }}
+                style={{
+                  background: "none",
+                  border: "none",
+                  color: "inherit",
+                  font: "inherit",
+                  cursor: "pointer",
+                  fontSize: "1.5em",
+                  marginLeft: "0.5em",
+                  outline: "none",
+                  display: "flex",
+                  alignItems: "center",
+                }}
+              >
+                {openIndexes[idx] ? (
+                  <span aria-hidden="true">&#8722;</span> // ícone de menos
+                ) : (
+                  <span aria-hidden="true">&#43;</span> // ícone de mais
+                )}
+              </button>
+            </div>
+            {openIndexes[idx] && (
+              <>
+                <p
+                  data-translate={`texto-paragrafo${idx + 1}`}
+                  className="texto-paragrafo"
+                >
+                  {service.desc}
+                </p>
+                <Link
+                  to={service.link}
+                  className="btn"
+                  data-translate="read-more-btn"
+                >
+                  <motion.span
+                    variants={buttonVariants}
+                    whileHover="hover"
+                    whileTap="tap"
+                  >
+                    {t("read-more-btn")}
+                  </motion.span>
+                </Link>
+              </>
+            )}
+          </motion.div>
+        ))}
       </div>
     </section>
   );
