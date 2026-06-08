@@ -5,7 +5,14 @@ const CYCLES_PER_LETTER = 2;
 const SHUFFLE_TIME = 50;
 const CHARS = "!@#$%^&*():{};|,.<>/?";
 
-const EncryptButton = ({ href, download, text = "Download CV" }) => {
+const EncryptButton = ({
+  href,
+  download,
+  text = "Download CV",
+  onClick,
+  className = "",
+  trailingIconClass,
+}) => {
   const intervalRef = useRef(null);
   const [displayText, setDisplayText] = useState(text);
 
@@ -51,23 +58,15 @@ const EncryptButton = ({ href, download, text = "Download CV" }) => {
     setDisplayText(text);
   };
 
-  return (
-    <motion.a
-      href={href}
-      download={download}
-      whileHover={{
-        scale: 1.025,
-      }}
-      whileTap={{
-        scale: 0.975,
-      }}
-      onMouseEnter={scramble}
-      onMouseLeave={stopScramble}
-      className="btn encrypt-btn group relative overflow-hidden"
-    >
+  const rootClassName =
+    `btn encrypt-btn group relative overflow-hidden ${className}`.trim();
+
+  const content = (
+    <>
       <div className="relative z-10 flex items-center gap-2">
         <i className="bx bx-download"></i>
         <span>{displayText}</span>
+        {trailingIconClass ? <i className={trailingIconClass}></i> : null}
       </div>
       <motion.span
         initial={{
@@ -84,7 +83,45 @@ const EncryptButton = ({ href, download, text = "Download CV" }) => {
         }}
         className="encrypt-gradient"
       />
-    </motion.a>
+    </>
+  );
+
+  if (href) {
+    return (
+      <motion.a
+        href={href}
+        download={download}
+        whileHover={{
+          scale: 1.025,
+        }}
+        whileTap={{
+          scale: 0.975,
+        }}
+        onMouseEnter={scramble}
+        onMouseLeave={stopScramble}
+        className={rootClassName}
+      >
+        {content}
+      </motion.a>
+    );
+  }
+
+  return (
+    <motion.button
+      type="button"
+      whileHover={{
+        scale: 1.025,
+      }}
+      whileTap={{
+        scale: 0.975,
+      }}
+      onMouseEnter={scramble}
+      onMouseLeave={stopScramble}
+      onClick={onClick}
+      className={rootClassName}
+    >
+      {content}
+    </motion.button>
   );
 };
 

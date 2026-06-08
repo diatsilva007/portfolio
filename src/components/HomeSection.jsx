@@ -1,9 +1,12 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import EncryptButton from "./EncryptButton";
 
 const HomeSection = () => {
+  const [isCvMenuOpen, setIsCvMenuOpen] = useState(false);
+  const cvMenuRef = useRef(null);
+
   useEffect(() => {
     // Inicializar particles.js se o script estiver carregado
     let destroyed = false;
@@ -67,6 +70,17 @@ const HomeSection = () => {
       const container = document.getElementById("particles-js");
       if (container) container.innerHTML = "";
     };
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (cvMenuRef.current && !cvMenuRef.current.contains(event.target)) {
+        setIsCvMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const { t } = useTranslation();
@@ -200,12 +214,39 @@ const HomeSection = () => {
             <i className="fab fa-x-twitter"></i>
           </motion.a>
         </div>
-        <div className="btn-cv">
-          <EncryptButton
-            href="/resume/Resume - Diogo.pdf"
-            download="Resume - Diogo.pdf"
-            text={t("CV-button")}
-          />
+        <div className="btn-cv" ref={cvMenuRef}>
+          <div className="cv-menu">
+            <EncryptButton
+              text={t("CV-button")}
+              onClick={() => setIsCvMenuOpen((prev) => !prev)}
+              className="cv-menu-trigger"
+              trailingIconClass={`bx ${isCvMenuOpen ? "bx-chevron-up" : "bx-chevron-down"}`}
+            />
+            {isCvMenuOpen ? (
+              <div
+                className="cv-menu-dropdown"
+                role="menu"
+                aria-label="CV options"
+              >
+                <a
+                  href="/resume/Currículo - Diogo.pdf"
+                  download="Currículo - Diogo.pdf"
+                  className="cv-menu-option"
+                  role="menuitem"
+                >
+                  {t("CV-button-pt")}
+                </a>
+                <a
+                  href="/resume/Resume - Diogo.pdf"
+                  download="Resume - Diogo.pdf"
+                  className="cv-menu-option"
+                  role="menuitem"
+                >
+                  {t("CV-button-en")}
+                </a>
+              </div>
+            ) : null}
+          </div>
         </div>
       </div>
       <motion.div
