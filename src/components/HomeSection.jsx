@@ -79,8 +79,8 @@ const HomeSection = () => {
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("pointerup", handleClickOutside);
+    return () => document.removeEventListener("pointerup", handleClickOutside);
   }, []);
 
   const { t } = useTranslation();
@@ -233,6 +233,7 @@ const HomeSection = () => {
                   download="Currículo - Diogo.pdf"
                   className="cv-menu-option"
                   role="menuitem"
+                  onClick={() => setTimeout(() => setIsCvMenuOpen(false), 300)}
                 >
                   {t("CV-button-pt")}
                 </a>
@@ -241,6 +242,7 @@ const HomeSection = () => {
                   download="Resume - Diogo.pdf"
                   className="cv-menu-option"
                   role="menuitem"
+                  onClick={() => setTimeout(() => setIsCvMenuOpen(false), 300)}
                 >
                   {t("CV-button-en")}
                 </a>
