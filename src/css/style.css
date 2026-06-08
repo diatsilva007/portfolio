@@ -995,6 +995,8 @@ span {
   border-right: solid 0.6rem var(--main-color);
   border-bottom: solid 0.6rem var(--main-color);
   border-image: linear-gradient(135deg, transparent 50%, var(--main-color)) 1;
+  position: relative;
+  z-index: 0;
 }
 
 .about-img {
@@ -1922,6 +1924,7 @@ body.scrolled .back-to-top {
 .cv-menu {
   position: relative;
   display: inline-block;
+  z-index: 100;
 }
 
 .cv-menu-trigger {
