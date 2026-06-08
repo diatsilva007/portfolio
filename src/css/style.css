@@ -20,8 +20,14 @@
   font-size: 2.1rem;
   padding: 0.08em 0.28em;
   border-radius: 50%;
-  box-shadow: 0 2px 8px rgba(0, 238, 255, 0.1), 0 1px 4px rgba(0, 0, 0, 0.1);
-  transition: background 0.18s, color 0.18s, transform 0.18s, box-shadow 0.18s;
+  box-shadow:
+    0 2px 8px rgba(0, 238, 255, 0.1),
+    0 1px 4px rgba(0, 0, 0, 0.1);
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s,
+    box-shadow 0.18s;
   cursor: pointer;
   outline: none;
   margin-left: 0.5em;
@@ -38,12 +44,16 @@
 .services-box .accordion-toggle:focus-visible {
   background: rgba(0, 238, 255, 0.13);
   color: #fff;
-  box-shadow: 0 6px 18px rgba(0, 238, 255, 0.18), 0 2px 12px rgba(0, 0, 0, 0.13);
+  box-shadow:
+    0 6px 18px rgba(0, 238, 255, 0.18),
+    0 2px 12px rgba(0, 0, 0, 0.13);
   transform: scale(1.18) translateY(-2px) rotate(-8deg);
 }
 .services-box .accordion-toggle:active {
   transform: scale(0.96) translateY(1px);
-  box-shadow: 0 1px 4px rgba(0, 238, 255, 0.1), 0 1px 2px rgba(0, 0, 0, 0.1);
+  box-shadow:
+    0 1px 4px rgba(0, 238, 255, 0.1),
+    0 1px 2px rgba(0, 0, 0, 0.1);
 }
 .services-box .accordion-toggle span {
   font-weight: 700;
@@ -51,7 +61,9 @@
   font-size: 1.5em;
   display: block;
   line-height: 1;
-  transition: transform 0.33s cubic-bezier(0.68, -0.55, 0.27, 1.55), color 0.18s;
+  transition:
+    transform 0.33s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+    color 0.18s;
   will-change: transform;
 }
 .services-box.open .accordion-toggle span {
@@ -91,7 +103,10 @@
   padding: 0.08em 0.28em;
   border-radius: 50%;
   box-shadow: none;
-  transition: background 0.18s, color 0.18s, transform 0.18s;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
   cursor: pointer;
   outline: none;
   margin-left: 0.5em;
@@ -107,7 +122,9 @@
   font-size: 1.5em;
   display: block;
   line-height: 1;
-  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55), color 0.18s;
+  transition:
+    transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+    color 0.18s;
 }
 .services-box .accordion-toggle:hover,
 .services-box .accordion-toggle:focus-visible {
@@ -128,7 +145,11 @@
   padding: 0.18em 0.55em;
   border-radius: 50%;
   box-shadow: 0 1px 6px rgba(0, 238, 255, 0.08);
-  transition: background 0.2s, color 0.2s, border 0.2s, box-shadow 0.2s,
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border 0.2s,
+    box-shadow 0.2s,
     transform 0.2s;
   cursor: pointer;
   outline: none;
@@ -143,7 +164,9 @@
   background: var(--main-color);
   color: var(--bg-color-01);
   border-color: var(--main-color);
-  box-shadow: 0 0 0 2px var(--main-color), 0 2px 12px rgba(0, 238, 255, 0.13);
+  box-shadow:
+    0 0 0 2px var(--main-color),
+    0 2px 12px rgba(0, 238, 255, 0.13);
   transform: scale(1.08);
 }
 .services-box h3 {
@@ -167,7 +190,11 @@
   margin-top: 0.7em;
   margin-bottom: 0.2em;
   box-shadow: 0 2px 8px rgba(0, 238, 255, 0.08);
-  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
   cursor: pointer;
   display: inline-block;
 }
@@ -175,7 +202,9 @@
 .services-box .btn:focus-visible {
   background: #00b8c6;
   color: #fff;
-  box-shadow: 0 0 0 2px var(--main-color), 0 4px 16px rgba(0, 238, 255, 0.18);
+  box-shadow:
+    0 0 0 2px var(--main-color),
+    0 4px 16px rgba(0, 238, 255, 0.18);
   transform: translateY(-2px) scale(1.04);
 }
 .services-box .texto-paragrafo {
@@ -216,14 +245,19 @@
 .services-box {
   position: relative;
   overflow: hidden;
-  box-shadow: 0 2px 16px rgba(0, 238, 255, 0.04),
+  box-shadow:
+    0 2px 16px rgba(0, 238, 255, 0.04),
     0 1.5px 8px rgba(0, 0, 0, 0.08);
   border: 1.5px solid transparent;
-  transition: box-shadow 0.3s, border-color 0.3s;
+  transition:
+    box-shadow 0.3s,
+    border-color 0.3s;
 }
 services-box.open {
   border-color: var(--main-color);
-  box-shadow: 0 4px 32px rgba(0, 238, 255, 0.1), 0 2px 12px rgba(0, 0, 0, 0.13);
+  box-shadow:
+    0 4px 32px rgba(0, 238, 255, 0.1),
+    0 2px 12px rgba(0, 0, 0, 0.13);
   background: linear-gradient(
     120deg,
     rgba(0, 238, 255, 0.07) 0%,
@@ -241,7 +275,11 @@ services-box .accordion-toggle {
   margin-left: 0.5em;
   padding: 0.1em 0.3em;
   border-radius: 50%;
-  transition: background 0.2s, box-shadow 0.2s, color 0.2s, transform 0.2s;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s,
+    color 0.2s,
+    transform 0.2s;
   box-shadow: none;
   outline: none;
 }
@@ -285,7 +323,9 @@ services-box .texto-paragrafo {
   font-size: 1.08rem;
   box-shadow: 0 1px 8px rgba(0, 238, 255, 0.04);
   text-align: justify;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 services-box .btn {
   margin-top: 0.5em;
@@ -309,7 +349,9 @@ services-box .services-header {
 
 .services-box.open {
   border-color: var(--main-color);
-  box-shadow: 0 4px 32px rgba(0, 238, 255, 0.1), 0 2px 12px rgba(0, 0, 0, 0.13);
+  box-shadow:
+    0 4px 32px rgba(0, 238, 255, 0.1),
+    0 2px 12px rgba(0, 0, 0, 0.13);
   background: linear-gradient(
     120deg,
     rgba(0, 238, 255, 0.07) 0%,
@@ -327,7 +369,11 @@ services-box .services-header {
   margin-left: 0.5em;
   padding: 0.1em 0.3em;
   border-radius: 50%;
-  transition: background 0.2s, box-shadow 0.2s, color 0.2s, transform 0.2s;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s,
+    color 0.2s,
+    transform 0.2s;
   box-shadow: none;
   outline: none;
 }
@@ -371,7 +417,9 @@ services-box .services-header {
   font-size: 1.08rem;
   box-shadow: 0 1px 8px rgba(0, 238, 255, 0.04);
   text-align: justify;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 .services-box .btn {
   margin-top: 0.5em;
@@ -528,7 +576,8 @@ services-box .services-header {
 
 /* Estilo para o typing effect */
 #typing-effect {
-  font-family: "Poppins", monospace; /* Monospace é bom para efeito de digitação */
+  font-family:
+    "Poppins", monospace; /* Monospace é bom para efeito de digitação */
   font-size: 33px; /* Ajuste conforme necessário */
   color: var(--main-color);
   padding: 15px; /* Espaçamento interno */
@@ -928,8 +977,11 @@ span {
   background-color: var(
     --bg-color-02
   ); /* Fundo para a área de padding, destaca a moldura */
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), 0 0 0 2px transparent; /* Sombra e borda de transição (para o hover) */
-  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.15),
+    0 0 0 2px transparent; /* Sombra e borda de transição (para o hover) */
+  transition:
+    transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
     /* Transição mais elástica e um pouco mais longa */ box-shadow 0.5s
       cubic-bezier(0.25, 0.8, 0.25, 1);
   /* As definições de borda específicas (direita/esquerda/inferior) vêm depois */
@@ -968,7 +1020,8 @@ span {
   );
   opacity: 0.3; /* Sutil */
   z-index: 0; /* Atrás da imagem */
-  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1),
+  transition:
+    transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1),
     opacity 0.5s ease-out;
   border-radius: inherit; /* Herda o border-radius do pai */
 }
@@ -992,7 +1045,8 @@ span {
      height: 100%; object-fit: cover;
      Por agora, height: auto é mais seguro para manter a proporção original da imagem. */
   border-radius: 0.85rem; /* Cantos arredondados para a imagem */
-  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+  transition:
+    transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
     filter 0.5s ease-in-out;
   /* box-shadow: 0 4px 15px rgba(0,0,0,0.1); Sombra sutil na própria imagem - substituído por filter */
   filter: drop-shadow(
@@ -1024,7 +1078,8 @@ span {
 .home-img:hover,
 .about-img:hover {
   transform: translateY(-12px) scale(1.05) rotate(1.8deg); /* Interação um pouco mais pronunciada */
-  box-shadow: 0 25px 55px color-mix(in srgb, var(--main-color) 22%, transparent),
+  box-shadow:
+    0 25px 55px color-mix(in srgb, var(--main-color) 22%, transparent),
     /* Sombra principal mais difusa */ 0 0 0 4px var(--main-color),
     /* Contorno de destaque */ 0 0 20px
       color-mix(in srgb, var(--main-color) 35%, transparent) inset; /* Brilho interno mais forte */
@@ -1056,7 +1111,10 @@ h1 {
   font-size: 80px;
   text-transform: uppercase;
   color: #fff;
-  text-shadow: 0 0 5px #00eeff, 0 0 10px #00eeff, 0 0 20px #ff00ff;
+  text-shadow:
+    0 0 5px #00eeff,
+    0 0 10px #00eeff,
+    0 0 20px #ff00ff;
   animation: glitch-animation 2s infinite;
 }
 
@@ -1240,7 +1298,9 @@ h1 {
   overflow: hidden;
   display: flex;
   transform-style: preserve-3d;
-  transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+  transition:
+    transform 0.1s ease-out,
+    box-shadow 0.3s ease;
   will-change: transform;
   backface-visibility: hidden;
 }
@@ -1449,7 +1509,9 @@ h1 {
   padding: 2.5rem 3rem; /* Padding interno mais generoso */
   background-color: var(--bg-color-02);
   border-radius: 1.2rem; /* Bordas mais suaves */
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 0 1px 5px rgba(0, 0, 0, 0.08); /* Sombra mais suave e difundida */
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.1),
+    0 1px 5px rgba(0, 0, 0, 0.08); /* Sombra mais suave e difundida */
 }
 
 .contact form .input-group {
@@ -1471,7 +1533,9 @@ h1 {
   background-color: var(--bg-color-01); /* Fundo escuro para os campos */
   border-radius: 0.6rem; /* Bordas dos campos mais suaves */
   border: 2px solid transparent;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease,
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
     background-color 0.3s ease;
   resize: none; /* Impede que o textarea seja redimensionado pelo usuário */
 }
@@ -1503,7 +1567,9 @@ h1 {
   opacity: 0;
   max-height: 0;
   overflow: hidden;
-  transition: opacity 0.3s ease-out, max-height 0.3s ease-out,
+  transition:
+    opacity 0.3s ease-out,
+    max-height 0.3s ease-out,
     margin-top 0.3s ease-out;
 }
 
@@ -1701,7 +1767,8 @@ h1 {
   box-sizing: border-box;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+  transition:
+    opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
     visibility 0.4s cubic-bezier(0.4, 0, 0.2, 1),
     transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   transform: translateY(100%);
@@ -1792,7 +1859,9 @@ body.scrolled .footer {
   visibility: hidden;
   transform: translateY(100px) scale(0.8);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 8px 20px rgba(0, 238, 255, 0.3), 0 4px 10px rgba(0, 0, 0, 0.2);
+  box-shadow:
+    0 8px 20px rgba(0, 238, 255, 0.3),
+    0 4px 10px rgba(0, 0, 0, 0.2);
   border: 2px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
@@ -1805,7 +1874,9 @@ body.scrolled .footer {
     rgba(0, 200, 255, 0.9) 100%
   );
   transform: translateY(-5px) scale(1.1);
-  box-shadow: 0 12px 30px rgba(0, 238, 255, 0.5), 0 6px 15px rgba(0, 0, 0, 0.3),
+  box-shadow:
+    0 12px 30px rgba(0, 238, 255, 0.5),
+    0 6px 15px rgba(0, 0, 0, 0.3),
     0 0 20px rgba(0, 238, 255, 0.4);
   animation: pulse-glow 1.5s ease-in-out infinite;
 }
@@ -1825,22 +1896,70 @@ body.scrolled .back-to-top {
 @keyframes pulse-glow {
   0%,
   100% {
-    box-shadow: 0 12px 30px rgba(0, 238, 255, 0.5),
-      0 6px 15px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 238, 255, 0.4);
+    box-shadow:
+      0 12px 30px rgba(0, 238, 255, 0.5),
+      0 6px 15px rgba(0, 0, 0, 0.3),
+      0 0 20px rgba(0, 238, 255, 0.4);
   }
   50% {
-    box-shadow: 0 12px 35px rgba(0, 238, 255, 0.7),
-      0 6px 18px rgba(0, 0, 0, 0.3), 0 0 30px rgba(0, 238, 255, 0.6);
+    box-shadow:
+      0 12px 35px rgba(0, 238, 255, 0.7),
+      0 6px 18px rgba(0, 0, 0, 0.3),
+      0 0 30px rgba(0, 238, 255, 0.6);
   }
 }
 
 /* Botão currículo */
 .btn-cv {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 10px;
   pointer-events: auto;
+}
+
+.cv-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.cv-menu-trigger {
+  padding: 0.9rem 1.8rem !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+}
+
+.cv-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 210px;
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 238, 255, 0.35);
+  background: rgba(4, 17, 22, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  z-index: 20;
+}
+
+.cv-menu-option {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  color: var(--text-color);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.cv-menu-option:hover {
+  background: rgba(0, 238, 255, 0.12);
+  color: var(--main-color);
 }
 
 .btn i {
@@ -1959,7 +2078,8 @@ a {
   overflow-x: hidden;
   opacity: 0;
   transform: translateY(-100%);
-  transition: opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+  transition:
+    opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
     transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
   pointer-events: none;
 }
@@ -2078,14 +2198,17 @@ a {
   }
 
   .btn-cv {
-    display: column; /* Deveria ser flex ou grid, mas mantendo para consistência com o original se for intencional */
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 5px;
+  }
+
+  .cv-menu-trigger {
     font-size: 1rem !important;
     font-weight: 700 !important;
-    padding: 1rem 1.8rem !important;
-    /* pointer-events: auto; */ /* Removido daqui, já está no .btn-cv global */
+    padding: 0.85rem 1.5rem !important;
   }
 
   .btn-cv span {
@@ -2276,13 +2399,17 @@ a {
   }
 
   .btn-cv {
-    display: column; /* Deveria ser flex ou grid */
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 5px;
+  }
+
+  .cv-menu-trigger {
     font-size: 0.95rem !important;
     font-weight: 700 !important;
-    padding: 0.9rem 1.6rem !important;
+    padding: 0.8rem 1.35rem !important;
   }
 
   .btn-cv span {
@@ -2340,13 +2467,17 @@ a {
   }
 
   .btn-cv {
-    display: column; /* Deveria ser flex ou grid */
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 10px;
+  }
+
+  .cv-menu-trigger {
     font-size: 1.1rem !important;
     font-weight: 700 !important;
-    padding: 1.1rem 2rem !important;
+    padding: 0.9rem 1.7rem !important;
   }
 
   .btn-cv span {
@@ -2589,7 +2720,9 @@ a {
   box-sizing: border-box;
   height: auto; /* Permite que a altura do slide seja determinada pelo conteúdo */
   /* O padding entre slides é melhor controlado pelo parâmetro 'spaceBetween' do Swiper */
-  transition: transform 0.4s ease-out, opacity 0.4s ease-out; /* Suaviza transições de slide */
+  transition:
+    transform 0.4s ease-out,
+    opacity 0.4s ease-out; /* Suaviza transições de slide */
   /* Para o efeito coverflow, o Swiper pode aplicar transformações.
      Podemos adicionar um filtro para os slides não ativos para destacá-los menos. */
 }
@@ -2605,7 +2738,9 @@ a {
   flex-direction: column;
   transform-style: preserve-3d;
   perspective: 1000px;
-  transition: transform 0.1s ease-out, box-shadow 0.3s ease-out;
+  transition:
+    transform 0.1s ease-out,
+    box-shadow 0.3s ease-out;
 }
 
 /* Estilo para slides não ativos no modo Coverflow para dar mais foco ao slide ativo */
@@ -2640,7 +2775,10 @@ a {
   /* Adiciona um fundo sutil para melhor visibilidade sobre imagens variadas */
   background-color: rgba(30, 30, 30, 0.3);
   border-radius: 50%;
-  transition: background-color 0.3s ease, transform 0.2s ease, opacity 0.3s ease,
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease,
+    opacity 0.3s ease,
     box-shadow 0.3s ease;
   z-index: 10; /* Garante que fiquem sobre os slides */
 }
@@ -2688,7 +2826,10 @@ a {
   width: 10px;
   height: 10px;
   margin: 0 4px;
-  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .portfolio-swiper .swiper-pagination-bullet-active {
@@ -2821,7 +2962,9 @@ a {
   width: 35px; /* Tamanho das bandeiras */
   height: auto; /* Mantém a proporção */
   border-radius: 4px; /* Bordas levemente arredondadas */
-  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out,
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.25s ease-out,
     opacity 0.25s ease-out;
 }
 .nav-responsive-flags img:hover {
@@ -2855,12 +2998,13 @@ a {
   text-decoration: none;
   font-size: 24px; /* Tamanho do ícone aumentado */
   position: relative; /* Necessário para pseudo-elementos ::before e ::after */
-  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+  transition:
+    transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
     /* Efeito de "pulo" elástico */ box-shadow 0.35s
       cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transição mais suave para a sombra */
   box-shadow:
-        /* Efeito de espessura 3D sutil - borda inferior escura derivada do fundo */ 0
-      2px 0px color-mix(in srgb, var(--bg-color-01) 65%, black),
+        /* Efeito de espessura 3D sutil - borda inferior escura derivada do fundo */
+    0 2px 0px color-mix(in srgb, var(--bg-color-01) 65%, black),
     /* Sombra principal projetada mais suave */ 0 4px 8px rgba(0, 0, 0, 0.15);
   /* overflow: hidden; Removido para não cortar brilhos/tooltips externos */
 }
@@ -2878,8 +3022,10 @@ a {
   border: 2px solid transparent; /* Borda inicialmente transparente */
   opacity: 0;
   transform: scale(0.8); /* Começa menor */
-  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-    opacity 0.35s ease-out, border-color 0.35s ease-out;
+  transition:
+    transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    opacity 0.35s ease-out,
+    border-color 0.35s ease-out;
   z-index: 0; /* Atrás do conteúdo do link (ícone), mas acima do fundo do link */
   pointer-events: none; /* Não interfere com os eventos do mouse no link */
 }
@@ -2889,8 +3035,8 @@ a {
   /* Adicionado estado de foco para acessibilidade */
   transform: translateY(-5px) scale(1.12); /* Interação de hover levemente mais sutil */
   box-shadow:
-        /* Espessura 3D mais pronunciada e contrastante no hover */ 0
-      3px 0px color-mix(in srgb, var(--bg-color-01) 55%, black),
+        /* Espessura 3D mais pronunciada e contrastante no hover */
+    0 3px 0px color-mix(in srgb, var(--bg-color-01) 55%, black),
     /* Sombra projetada mais forte e distante devido à elevação */ 0 8px 18px
       rgba(0, 0, 0, 0.25);
   outline: none; /* Remove outline padrão no foco, pois temos o box-shadow */
@@ -2922,7 +3068,9 @@ a {
   opacity: 0;
   visibility: hidden;
   /* Transição suave com delay para não aparecer/sumir abruptamente */
-  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out,
+  transition:
+    opacity 0.3s ease-in-out,
+    transform 0.3s ease-in-out,
     visibility 0s 0.3s;
   z-index: 20; /* Garante que a tooltip fique sobre outros elementos */
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
@@ -2942,7 +3090,8 @@ a {
   position: relative; /* Para garantir que o ícone fique sobre o ::before */
   z-index: 1;
   /* Atualiza a transição para incluir transform e text-shadow com duração e easing consistentes */
-  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+  transition:
+    transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
     text-shadow 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -2952,10 +3101,11 @@ a {
   transform: perspective(200px) scale(1.15) translateZ(15px) rotateY(-10deg);
   /* Adiciona text-shadow para o efeito de rastro/sombra 3D no ícone */
   text-shadow: 
-        /* Camadas para profundidade */ 0 1px 0px
-      rgba(0, 0, 0, 0.1),
+        /* Camadas para profundidade */
+    0 1px 0px rgba(0, 0, 0, 0.1),
     /* Sombra sutil logo abaixo */ 1px 1px 0px rgba(0, 0, 0, 0.08),
-    2px 2px 0px rgba(0, 0, 0, 0.06), 3px 3px 0px rgba(0, 0, 0, 0.04),
+    2px 2px 0px rgba(0, 0, 0, 0.06),
+    3px 3px 0px rgba(0, 0, 0, 0.04),
     4px 4px 0px rgba(0, 0, 0, 0.02),
     /* Brilho sutil com a cor principal para destacar */ 0 0 8px
       rgba(var(--main-color-rgb), 0.3),
@@ -3029,7 +3179,8 @@ a {
 
 /* Garante que o ícone FontAwesome (X) seja renderizado corretamente */
 .social-icon-link .fab.fa-x-twitter {
-  font-family: "Font Awesome 6 Brands", "FontAwesome", sans-serif; /* Adicionado FontAwesome como fallback genérico */
+  font-family:
+    "Font Awesome 6 Brands", "FontAwesome", sans-serif; /* Adicionado FontAwesome como fallback genérico */
   font-weight: 400; /* Brands são geralmente 400 ou 'normal' */
 }
 
@@ -3076,7 +3227,9 @@ a {
   overflow: hidden;
   position: relative;
   backdrop-filter: blur(15px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 238, 255, 0.1),
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.4),
+    0 2px 5px rgba(0, 238, 255, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
   margin-top: 0 !important;
   color: inherit !important;
@@ -3135,8 +3288,10 @@ a {
     rgba(13, 38, 54, 0.95)
   );
   transform: translateY(-3px) scale(1.1);
-  box-shadow: 0 10px 30px rgba(0, 238, 255, 0.5),
-    0 0 0 3px rgba(0, 238, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 10px 30px rgba(0, 238, 255, 0.5),
+    0 0 0 3px rgba(0, 238, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
   outline: none;
 }
 
@@ -3175,13 +3330,17 @@ a {
 @keyframes active-flag-pulse {
   0%,
   100% {
-    box-shadow: 0 6px 25px rgba(0, 238, 255, 0.6),
-      0 0 0 0 rgba(0, 238, 255, 0.4), 0 2px 5px rgba(0, 238, 255, 0.1),
+    box-shadow:
+      0 6px 25px rgba(0, 238, 255, 0.6),
+      0 0 0 0 rgba(0, 238, 255, 0.4),
+      0 2px 5px rgba(0, 238, 255, 0.1),
       inset 0 1px 0 rgba(255, 255, 255, 0.25);
   }
   50% {
-    box-shadow: 0 8px 35px rgba(0, 238, 255, 0.8),
-      0 0 0 5px rgba(0, 238, 255, 0.25), 0 2px 5px rgba(0, 238, 255, 0.1),
+    box-shadow:
+      0 8px 35px rgba(0, 238, 255, 0.8),
+      0 0 0 5px rgba(0, 238, 255, 0.25),
+      0 2px 5px rgba(0, 238, 255, 0.1),
       inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
 }
@@ -3223,7 +3382,9 @@ a {
   visibility: hidden;
   transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   z-index: 100;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 0 1.5px rgba(0, 238, 255, 0.4),
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.4),
+    0 0 0 1.5px rgba(0, 238, 255, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
   pointer-events: none;
   backdrop-filter: blur(10px);
@@ -3393,7 +3554,8 @@ a {
   background: linear-gradient(135deg, #2c333f 0%, #1a1f2e 100%);
   border-radius: 20px;
   padding: 35px 40px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15),
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.15),
     0 0 0 1px rgba(255, 255, 255, 0.05);
   text-align: left;
   width: 100%;
@@ -3430,7 +3592,9 @@ a {
 
 .testimonial-box:hover {
   transform: scale(1.02);
-  box-shadow: 0 12px 35px rgba(0, 212, 255, 0.25), 0 0 0 2px var(--main-color);
+  box-shadow:
+    0 12px 35px rgba(0, 212, 255, 0.25),
+    0 0 0 2px var(--main-color);
   background: linear-gradient(135deg, #323a4a 0%, #1f2533 100%);
 }
 
