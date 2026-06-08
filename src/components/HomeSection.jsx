@@ -178,7 +178,7 @@ const HomeSection = () => {
             <i className="fab fa-facebook-f"></i>
           </motion.a>
           <motion.a
-            href="https://www.instagram.com/diogoatsilva/"
+            href="https://www.instagram.com/diogooataidee/"
             target="_blank"
             rel="noopener noreferrer"
             className="social-icon-link instagram"
