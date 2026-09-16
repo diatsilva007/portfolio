@@ -103,7 +103,6 @@ export const roleTerms = [
   "estagiário",
   "estagiária",
 
-
   // Design / UX
   "designer",
   "ux",
