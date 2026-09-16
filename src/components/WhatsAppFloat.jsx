@@ -435,7 +435,18 @@ export default function WhatsAppFloat() {
                 onChange={(e) => setSubject(e.target.value)}
                 aria-label={t("whatsapp-modal-subject-placeholder")}
               />
-              <div className="wh-helper" aria-hidden={false} aria-live="polite">
+              <div
+                className={
+                  "wh-helper " +
+                  (sending
+                    ? "ok"
+                    : !(name.trim() || company.trim() || subject.trim())
+                      ? "warn"
+                      : "ok")
+                }
+                aria-hidden={false}
+                aria-live="polite"
+              >
                 {sending
                   ? t("whatsapp-modal-sending")
                   : !(name.trim() || company.trim() || subject.trim())
@@ -457,15 +468,24 @@ export default function WhatsAppFloat() {
                 disabled={
                   sending || !(name.trim() || company.trim() || subject.trim())
                 }
+                aria-label={t("whatsapp-modal-send")}
+                title={t("whatsapp-modal-send")}
               >
                 <svg
-                  width="16"
-                  height="16"
+                  className="wh-icon"
                   viewBox="0 0 24 24"
-                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
                   aria-hidden="true"
                 >
-                  <path d="M2 21l21-9L2 3v7l15 2-15 2v7z" fill="#062523" />
+                  <path
+                    fill="#ffffff"
+                    d="M20.52 3.48A11.91 11.91 0 0012 0C5.37 0 .01 5.36.01 12a11.9 11.9 0 001.9 6.27L0 24l5.9-1.94A11.95 11.95 0 0012 24c6.63 0 12-5.36 12-12 0-3.2-1.24-6.2-3.48-8.52zM12 21.6c-1.73 0-3.42-.45-4.92-1.3l-.35-.2-3.5 1.15 1.18-3.4-.22-.36A9.6 9.6 0 012.4 12c0-5.31 4.29-9.6 9.6-9.6S21.6 6.69 21.6 12 17.31 21.6 12 21.6z"
+                  />
+                  <path
+                    fill="#ffffff"
+                    d="M17.1 14.1c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.34.22-.63.07-.3-.15-1.14-.42-2.17-1.33-.8-.72-1.34-1.61-1.5-1.9-.16-.3-.02-.46.12-.61.12-.12.27-.32.4-.48.13-.17.17-.28.27-.47.1-.2.03-.37-.02-.52-.05-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.03 1.01-1.03 2.46 0 1.45 1.06 2.86 1.21 3.06.15.2 2.09 3.37 5.06 4.73 2.97 1.36 2.97.91 3.51.85.54-.06 1.76-.72 2.01-1.41.25-.69.25-1.28.17-1.41-.08-.13-.27-.2-.57-.35z"
+                  />
                 </svg>
                 {sending
                   ? t("whatsapp-modal-sending")
