@@ -402,6 +402,31 @@ export default function WhatsAppFloat() {
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
           >
+            <button
+              className="wh-modal-close"
+              onClick={() => setOpen(false)}
+              aria-label={
+                t("whatsapp-modal-close") ||
+                (i18n &&
+                i18n.language &&
+                i18n.language.toLowerCase().startsWith("pt")
+                  ? "Fechar"
+                  : "Close")
+              }
+              title={
+                t("whatsapp-modal-close") ||
+                (i18n &&
+                i18n.language &&
+                i18n.language.toLowerCase().startsWith("pt")
+                  ? "Fechar"
+                  : "Close")
+              }
+            >
+              <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+              <span className="wh-modal-close-fallback" aria-hidden="true">
+                ×
+              </span>
+            </button>
             <h3 className="wh-modal-title">{t("whatsapp-modal-title")}</h3>
             <div className="wh-modal-grid two-col">
               <input
