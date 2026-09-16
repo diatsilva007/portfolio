@@ -456,9 +456,11 @@ export default function WhatsAppFloat() {
             </div>
             <div className="wh-modal-actions">
               <button
-                className="wh-btn wh-btn-ghost"
+                className="wh-btn wh-btn-ghost wh-btn-ghost--accent"
                 onClick={handleSkip}
                 disabled={sending}
+                aria-label={t("whatsapp-modal-skip")}
+                title={t("whatsapp-modal-skip")}
               >
                 {t("whatsapp-modal-skip")}
               </button>
