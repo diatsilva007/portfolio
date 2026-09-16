@@ -22,6 +22,7 @@ export default function WhatsAppFloat() {
     const greet = t("whatsapp-greeting");
     const tail = t("whatsapp-tail");
     const subjectPrefix = t("whatsapp-tail-subject-prefix");
+    const subjectLabel = t("whatsapp-subject-label-prefix");
     const verbIm = t("whatsapp-verb-im");
     const verbRep = t("whatsapp-verb-represents");
     const andWork = t("whatsapp-and-work");
@@ -79,7 +80,8 @@ export default function WhatsAppFloat() {
       ) {
         tailToUse = tail;
       } else {
-        tailToUse = `${subjectPrefix} ${subjectShort}.`;
+        // usar rótulo explícito para assunto (localizado), ex: "Assunto: ..."
+        tailToUse = `${subjectLabel} ${subjectShort}.`;
       }
     } else {
       tailToUse = tail;
@@ -170,13 +172,14 @@ export default function WhatsAppFloat() {
 
   function handleSkip() {
     // open whatsapp with default message (cleaned)
-    const msg = formatMessage(null, null);
+    const msg = formatMessage(null, null, subject.trim() || null);
     const url = buildUrl(msg);
     const meta = collectMeta();
     const payload = {
       method: "skip",
       name: null,
       company: null,
+      subject: subject.trim() || null,
       message: msg,
       meta,
     };
@@ -189,6 +192,10 @@ export default function WhatsAppFloat() {
     setOpen(false);
     setToast(t("whatsapp-toast-sent"));
     setTimeout(() => setToast(""), 3200);
+    // limpar campos após ação
+    setName("");
+    setCompany("");
+    setSubject("");
   }
 
   function handleSend() {
@@ -217,6 +224,10 @@ export default function WhatsAppFloat() {
     setOpen(false);
     setToast(t("whatsapp-toast-sent"));
     setTimeout(() => setToast(""), 3200);
+    // limpar campos após envio
+    setName("");
+    setCompany("");
+    setSubject("");
   }
 
   return (
