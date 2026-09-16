@@ -291,5 +291,9 @@
     "marketingDesc": "Used to track visitors across websites to display relevant and personalized ads.",
     "back": "Back",
     "savePreferences": "Save Preferences"
-  }
+  },
+  "whatsapp-tooltip": "Chat with me on WhatsApp",
+  "whatsapp-title": "Open WhatsApp",
+  "whatsapp-initial-message": "Hi Diogo, my name is [Your Name]. I work at [Company] / I'm a recruiter / a potential client. I'd like to discuss an opportunity or a project. Can we chat?",
+  "back-to-top": "Back to top"
 }
