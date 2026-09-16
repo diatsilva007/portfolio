@@ -1,0 +1,110 @@
+.whatsapp-wrapper {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  transition: bottom 0.18s ease;
+}
+
+/* Quando a página estiver scrolled (classe adicionada em body pelo App),
+   sobe o botão para ficar acima do BackToTop evitando sobreposição */
+/* 70px (BackToTop bottom) + 50px (BackToTop height) + 30px gap = 150px */
+body.scrolled .whatsapp-wrapper {
+  bottom: 150px;
+}
+
+.whatsapp-float {
+  --size: 56px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%; /* circular fica melhor para FAB */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #00c853, #25d366);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(2, 48, 32, 0.28);
+  text-decoration: none;
+  position: relative;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+  font-size: 22px;
+  padding: 0;
+  border: none;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(2, 48, 32, 0.32);
+}
+
+.wh-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: rgba(8, 27, 41, 0.96);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease;
+  box-shadow: 0 6px 18px rgba(3, 18, 30, 0.4);
+}
+
+.whatsapp-float:hover .wh-tooltip,
+.whatsapp-float:focus .wh-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.wh-pulse {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  border-radius: 50%;
+  left: -10%;
+  top: -10%;
+  box-shadow: 0 0 0 rgba(37, 211, 102, 0.6);
+  transform: scale(1);
+  animation: pulse 2.4s infinite;
+  opacity: 0.28;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+  }
+  70% {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* Accessibility: ensure focus ring */
+.whatsapp-float:focus {
+  outline: 3px solid #00eeff66;
+}
+
+/* Small screens tweak */
+@media (max-width: 420px) {
+  .wh-tooltip {
+    display: none;
+  }
+  .whatsapp-float {
+    --size: 52px;
+    border-radius: 50%;
+  }
+}
