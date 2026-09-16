@@ -300,6 +300,8 @@
   "whatsapp-modal-company-placeholder": "Company / Role (optional)",
   "whatsapp-modal-send": "Send message",
   "whatsapp-modal-skip": "Skip (use quick message)",
+  "whatsapp-modal-subject-placeholder": "Subject (optional)",
+  "whatsapp-tail-subject-prefix": "I'd like to discuss",
   "whatsapp-greeting": "Hi Diogo —",
   "whatsapp-tail": "I'd like to discuss an opportunity or project.",
   "whatsapp-verb-im": "I'm",

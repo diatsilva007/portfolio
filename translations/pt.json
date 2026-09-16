@@ -299,6 +299,8 @@
   "whatsapp-modal-company-placeholder": "Empresa / Posição (opcional)",
   "whatsapp-modal-send": "Enviar mensagem",
   "whatsapp-modal-skip": "Pular (usar mensagem rápida)",
+  "whatsapp-modal-subject-placeholder": "Assunto (opcional)",
+  "whatsapp-tail-subject-prefix": "Gostaria de conversar sobre",
   "whatsapp-greeting": "Olá Diogo —",
   "whatsapp-tail": "Gostaria de conversar sobre uma oportunidade ou projeto.",
   "whatsapp-verb-im": "sou",
