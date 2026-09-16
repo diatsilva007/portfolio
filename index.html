@@ -57,6 +57,31 @@
             color: #081b29;
             text-decoration: none;
         }
+
+        /* WhatsApp flutuante */
+        .whatsapp-float {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #25D366;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            text-decoration: none;
+            font-size: 24px;
+        }
+
+        .whatsapp-float:focus {
+            outline: 3px solid #ffffff66;
+        }
+
+        /* Removido CTA "Contrate-me". */
     </style>
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
@@ -64,6 +89,8 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 
+    <!-- Tawk.to script commented out (desativado). Reinative somente se desejar. -->
+    <!--
     <script type="text/javascript">
         var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
         (function () {
@@ -75,6 +102,7 @@
             s0.parentNode.insertBefore(s1, s0);
         })();
     </script>
+    -->
     <!--End of Tawk.to Script -->
 
 </head>
@@ -82,6 +110,13 @@
 <body>
     <a href="#home" class="skip-to-content">Pular para o conteúdo principal</a>
     <div id="root"></div>
+
+    <!-- Botão WhatsApp flutuante -->
+    <a href="https://wa.me/5535997714779?text=Ol%C3%A1%20Diogo%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20contratar%20seus%20servi%C3%A7os.%20Podemos%20conversar%3F"
+        class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+        aria-label="Abrir WhatsApp para contato com Diogo">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
     <script type="module" src="/src/main.jsx"></script>
 </body>
 
