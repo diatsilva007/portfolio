@@ -1,25 +1,26 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import "./whatsapp.css";
 
 const PHONE = "5535997714779"; // número em formato internacional sem +
-const MESSAGE = encodeURIComponent(
-  "Olá Diogo, vi seu portfólio e gostaria de conversar sobre um projeto.",
-);
-const URL = `https://wa.me/${PHONE}?text=${MESSAGE}`;
 
 export default function WhatsAppFloat() {
+  const { t } = useTranslation();
+  const message = encodeURIComponent(t("whatsapp-initial-message"));
+  const url = `https://wa.me/${PHONE}?text=${message}`;
+
   return (
     <div className="whatsapp-wrapper" aria-hidden={false}>
       <a
-        href={URL}
+        href={url}
         className="whatsapp-float"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Abrir WhatsApp para contato com Diogo"
-        title="Abrir WhatsApp"
+        aria-label={t("whatsapp-title")}
+        title={t("whatsapp-title")}
       >
         <span className="wh-tooltip" role="tooltip">
-          Fale comigo no WhatsApp
+          {t("whatsapp-tooltip")}
         </span>
         <i className="fab fa-whatsapp" aria-hidden="true"></i>
         <span className="wh-pulse" aria-hidden="true"></span>
