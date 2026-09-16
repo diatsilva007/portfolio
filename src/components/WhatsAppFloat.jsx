@@ -11,6 +11,7 @@ export default function WhatsAppFloat() {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [subject, setSubject] = useState("");
+  const [sending, setSending] = useState(false);
   const nameRef = useRef(null);
 
   useEffect(() => {
@@ -346,13 +347,20 @@ export default function WhatsAppFloat() {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: "whatsapp_click", ...payload });
     // persist and optionally send
-    submitLead(payload).catch(() => {});
-    window.open(url, "_blank", "noopener");
-    setOpen(false);
-    // limpar campos após envio
-    setName("");
-    setCompany("");
-    setSubject("");
+    setSending(true);
+    submitLead(payload)
+      .catch(() => {})
+      .finally(() => {
+        // abrir whatsapp e fechar modal com pequeno delay para o usuário ver o feedback
+        window.open(url, "_blank", "noopener");
+        setTimeout(() => {
+          setOpen(false);
+          setSending(false);
+          setName("");
+          setCompany("");
+          setSubject("");
+        }, 600);
+      });
   }
 
   return (
@@ -395,34 +403,73 @@ export default function WhatsAppFloat() {
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="wh-modal-title">{t("whatsapp-modal-title")}</h3>
-            <input
-              ref={nameRef}
-              className="wh-modal-input"
-              placeholder={t("whatsapp-modal-name-placeholder")}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              aria-label={t("whatsapp-modal-name-placeholder")}
-            />
-            <input
-              className="wh-modal-input"
-              placeholder={t("whatsapp-modal-company-placeholder")}
-              value={company}
-              onChange={(e) => setCompany(e.target.value)}
-              aria-label={t("whatsapp-modal-company-placeholder")}
-            />
-            <input
-              className="wh-modal-input"
-              placeholder={t("whatsapp-modal-subject-placeholder")}
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              aria-label={t("whatsapp-modal-subject-placeholder")}
-            />
+            <div className="wh-modal-grid two-col">
+              <input
+                ref={nameRef}
+                className="wh-modal-input"
+                placeholder={
+                  t("whatsapp-modal-name-placeholder") + " — Ex: José"
+                }
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                aria-label={t("whatsapp-modal-name-placeholder")}
+              />
+              <input
+                className="wh-modal-input"
+                placeholder={
+                  t("whatsapp-modal-company-placeholder") +
+                  " — Ex: Motorista na Bassamar"
+                }
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                aria-label={t("whatsapp-modal-company-placeholder")}
+              />
+            </div>
+            <div style={{ marginTop: 8 }}>
+              <input
+                className="wh-modal-input"
+                placeholder={
+                  t("whatsapp-modal-subject-placeholder") + " — Ex: Orçamento"
+                }
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                aria-label={t("whatsapp-modal-subject-placeholder")}
+              />
+              <div className="wh-helper" aria-hidden={false} aria-live="polite">
+                {sending
+                  ? t("whatsapp-modal-sending")
+                  : !(name.trim() || company.trim() || subject.trim())
+                    ? t("whatsapp-modal-require-one")
+                    : t("whatsapp-modal-helper")}
+              </div>
+            </div>
             <div className="wh-modal-actions">
-              <button className="wh-btn wh-btn-primary" onClick={handleSend}>
-                {t("whatsapp-modal-send")}
-              </button>
-              <button className="wh-btn wh-btn-ghost" onClick={handleSkip}>
+              <button
+                className="wh-btn wh-btn-ghost"
+                onClick={handleSkip}
+                disabled={sending}
+              >
                 {t("whatsapp-modal-skip")}
+              </button>
+              <button
+                className="wh-btn wh-btn-primary"
+                onClick={handleSend}
+                disabled={
+                  sending || !(name.trim() || company.trim() || subject.trim())
+                }
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path d="M2 21l21-9L2 3v7l15 2-15 2v7z" fill="#062523" />
+                </svg>
+                {sending
+                  ? t("whatsapp-modal-sending")
+                  : t("whatsapp-modal-send")}
               </button>
             </div>
           </div>
