@@ -1,9 +1,11 @@
 import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const BackToTop = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { t } = useTranslation();
 
   const scrollToTop = () => {
     // Se estiver em uma página de rota diferente (/about-me, /services/web-development, etc)
@@ -31,8 +33,14 @@ const BackToTop = () => {
   };
 
   return (
-    <div className="back-to-top" onClick={scrollToTop} title="Voltar ao topo">
-      <i className="bx bx-up-arrow-alt"></i>
+    <div
+      className="back-to-top"
+      onClick={scrollToTop}
+      title={t("back-to-top")}
+      aria-label={t("back-to-top")}
+    >
+      <i className="bx bx-up-arrow-alt" aria-hidden="true"></i>
+      <span className="sr-only">{t("back-to-top")}</span>
     </div>
   );
 };
