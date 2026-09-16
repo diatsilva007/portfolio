@@ -131,31 +131,33 @@ body.scrolled .whatsapp-wrapper {
   width: 380px;
   max-width: 96%;
   background: linear-gradient(180deg, var(--wh-bg), #02131a);
-  padding: 20px;
+  padding: 26px;
   border-radius: var(--wh-radius);
   box-shadow: var(--wh-shadow);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.04);
+  position: relative;
 }
 .wh-modal-title {
-  margin: 0 0 8px 0;
-  font-size: 15px;
+  margin: 0 0 12px 0;
+  font-size: 16px;
   font-weight: 600;
+  line-height: 1.2;
 }
 .wh-modal-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px;
+  gap: 12px;
 }
 
 .wh-modal-grid.two-col {
   grid-template-columns: 1fr 1fr;
-  column-gap: 10px;
+  column-gap: 12px;
 }
 
 .wh-modal-input {
   width: 100%;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.06);
   background: rgba(255, 255, 255, 0.02);
@@ -171,8 +173,9 @@ body.scrolled .whatsapp-wrapper {
 }
 .wh-modal-actions {
   display: flex;
-  gap: 8px;
+  gap: 12px;
   justify-content: flex-end;
+  margin-top: 14px;
 }
 .wh-btn {
   padding: 8px 12px;
@@ -236,9 +239,9 @@ body.scrolled .whatsapp-wrapper {
 
 /* Helper subtle variations */
 .wh-helper {
-  font-size: 12px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.78);
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .wh-helper.warn {
   color: #ffd6a5;
@@ -301,9 +304,59 @@ body.scrolled .whatsapp-wrapper {
 @media (max-width: 420px) {
   .wh-modal {
     width: calc(100% - 24px);
-    padding: 14px;
+    padding: 16px;
   }
   .wh-modal-grid.two-col {
     grid-template-columns: 1fr;
   }
+}
+
+/* Close button inside modal */
+.wh-modal-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.48);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #fff;
+  cursor: pointer;
+  z-index: 12000;
+  transition:
+    background 120ms ease,
+    transform 120ms ease;
+}
+.wh-modal-close svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+.wh-modal-close svg path {
+  fill: #ffffff !important;
+  opacity: 1 !important;
+  stroke: #ffffff !important;
+  stroke-width: 0.5px !important;
+}
+.wh-modal-close svg {
+  shape-rendering: geometricPrecision;
+}
+.wh-modal-close .wh-modal-close-fallback {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  color: #ffffff;
+  pointer-events: none;
+}
+.wh-modal-close:hover {
+  background: rgba(0, 0, 0, 0.64);
+  transform: translateY(-1px) scale(1.02);
 }
