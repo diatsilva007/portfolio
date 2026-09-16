@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { roleTerms } from "../config/whatsappRoles";
 import "./whatsapp.css";
 
 const PHONE = "5535997714779"; // número em formato internacional sem +
@@ -26,6 +27,7 @@ export default function WhatsAppFloat() {
     const verbIm = t("whatsapp-verb-im");
     const verbRep = t("whatsapp-verb-represents");
     const andWork = t("whatsapp-and-work");
+    const andWorkAs = t("whatsapp-and-work-as");
 
     const normalize = (v) =>
       String(v || "")
@@ -41,6 +43,60 @@ export default function WhatsAppFloat() {
     const companyBase = cleanCompany
       .replace(/^(da |do |de |at |@)\s*/i, "")
       .trim();
+
+    // detectar se o campo informado parece ser um cargo/posição (recrutamento / RH / agência / hiring)
+    // Usamos uma combinação: termos configuráveis, sufixos comuns e heurísticas (identificadores jurídicos e capitalização)
+    const escapeRegex = (s) => String(s || "").replace(/[.*+?^${}()|[\\]\\]/g, "\\$&");
+    const roleRegex = new RegExp(
+      "\\b(" + roleTerms.map((t) => escapeRegex(t)).join("|") + ")\\b",
+      "i",
+    );
+
+    const corporateIndicators = [
+      "ltda",
+      "s/a",
+      "sa",
+      "eireli",
+      "me",
+      "lt",
+      "empresa",
+      "companhia",
+      "company",
+      "inc",
+      "llc",
+      "holdings",
+      "holding",
+      "group",
+    ];
+
+    const hasCorporateIndicator = (s) =>
+      corporateIndicators.some((ind) => new RegExp("\\b" + escapeRegex(ind) + "\\b", "i").test(s));
+
+    const looksLikeCompanyByCapitalization = (s) => {
+      const words = String(s || "").split(/\s+/).filter(Boolean);
+      const cap = words.filter((w) => /^[A-ZÀ-Ÿ]/.test(w));
+      return cap.length >= Math.min(2, Math.max(1, words.length));
+    };
+
+    const looksLikeRoleBySuffix = (s) => /\b(ista|dor|ora|eiro|ante|ente|ador|or|manager|lead|engineer|analyst|developer|coordenador|gerente|director|especialista)\b/i.test(s);
+
+    // heurística principal
+    let isRole = roleRegex.test(companyBase) || looksLikeRoleBySuffix(companyBase);
+
+    // se houver um padrão 'cargo - empresa' ou 'cargo / empresa', detecte e force isRole
+    if (!isRole && /[-–—\/|,]/.test(companyBase)) {
+      const parts = companyBase.split(/[-–—\/|,]/).map((p) => p.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        const left = parts[0];
+        const right = parts.slice(1).join(" ");
+        if (roleRegex.test(left) || looksLikeRoleBySuffix(left)) {
+          // se a direita parece com uma empresa, tratamos como cargo+empresa
+          if (hasCorporateIndicator(right) || looksLikeCompanyByCapitalization(right) || right.length > left.length) {
+            isRole = true;
+          }
+        }
+      }
+    }
 
     // build tail: prefer subject if provided, otherwise default tail
     const cleanSubject = String(subjectVal || "")
@@ -60,8 +116,6 @@ export default function WhatsAppFloat() {
       const tailLower = String(tail || "").toLowerCase();
 
       // remova o prefixo ou o rótulo ('Assunto:' / 'Subject:') do início, se presente
-      const escapeRegex = (s) =>
-        String(s || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const startRe = new RegExp(
         `^(${escapeRegex(subjectPrefix)}|${escapeRegex(subjectLabel)})\\s*`,
         "i",
@@ -85,25 +139,79 @@ export default function WhatsAppFloat() {
       tailToUse = tail;
     }
 
+    // helper: remove conectores redundantes no começo de um restante (ex.: 'na empresa Bassamar' -> 'Bassamar')
+    const leadingConnectors = [
+      "na empresa",
+      "na companhia",
+      "na",
+      "no",
+      "em",
+      "da",
+      "do",
+      "de",
+      "at the",
+      "at",
+      "in",
+      "the",
+      "empresa",
+      "company",
+    ];
+    const leadingRe = new RegExp(
+      `^(?:${leadingConnectors.map((c) => escapeRegex(c)).join("|")})\\b[\\s,:-–—]*`,
+      "i",
+    );
+
+    const cleanOutput = (s) => {
+      if (!s) return s;
+      // remove repetições consecutivas de palavras (ex.: 'na na' -> 'na') usando Unicode-aware regex
+      try {
+        s = s.replace(/(\b[\p{L}\p{N}._@]+)(?:\s+\1)+/giu, "$1");
+      } catch (e) {
+        // fallback simples se o engine não suportar \p
+        s = s.replace(/(\b[A-Za-z0-9_@]+)(?:\s+\1)+/gi, "$1");
+      }
+      // normalizar espaços e antes de pontuação
+      s = s.replace(/\s{2,}/g, " ").replace(/\s+([,.!?;:])/g, "$1").trim();
+      return s;
+    };
+
+    let message = "";
     if (cleanName && companyBase) {
-      return `${greet} ${verbIm} ${cleanName} ${andWork} ${companyBase}. ${tailToUse}`
-        .replace(/\s{2,}/g, " ")
-        .trim();
+      // se companyBase contém um cargo e também um nome de empresa, separe-os
+      if (isRole) {
+        const m = companyBase.match(roleRegex);
+        const roleMatched = m ? m[0].trim() : null;
+        let remaining = roleMatched
+          ? companyBase.replace(new RegExp(roleMatched, "i"), "").replace(/^[,\-–—\s]+/, "").trim()
+          : "";
+
+        // remover conectores que o usuário já tenha colocado no campo (ex.: 'na', 'na empresa', 'at')
+        if (remaining) remaining = remaining.replace(leadingRe, "").trim();
+
+        if (roleMatched && remaining) {
+          const isPt = (i18n && i18n.language || "").toLowerCase().startsWith("pt");
+          const connector = isPt ? "na" : "at";
+          message = `${greet} ${verbIm} ${cleanName}, ${roleMatched} ${connector} ${remaining}. ${tailToUse}`;
+        }
+      }
+
+      if (!message) {
+        const workPhrase = isRole ? andWorkAs : andWork;
+        message = `${greet} ${verbIm} ${cleanName} ${workPhrase} ${companyBase}. ${tailToUse}`;
+      }
+    } else if (cleanName) {
+      message = `${greet} ${verbIm} ${cleanName}. ${tailToUse}`;
+    } else if (companyBase) {
+      if (isRole) {
+        message = `${greet} ${verbIm} ${companyBase}. ${tailToUse}`;
+      } else {
+        message = `${greet} ${verbRep} ${companyBase}. ${tailToUse}`;
+      }
+    } else {
+      message = `${greet} ${tailToUse}`;
     }
 
-    if (cleanName) {
-      return `${greet} ${verbIm} ${cleanName}. ${tailToUse}`
-        .replace(/\s{2,}/g, " ")
-        .trim();
-    }
-
-    if (companyBase) {
-      return `${greet} ${verbRep} ${companyBase}. ${tailToUse}`
-        .replace(/\s{2,}/g, " ")
-        .trim();
-    }
-
-    return `${greet} ${tailToUse}`.replace(/\s{2,}/g, " ").trim();
+    return cleanOutput(message);
   }
 
   function getUtmParams() {
