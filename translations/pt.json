@@ -290,5 +290,9 @@
     "marketingDesc": "Utilizados para rastrear visitantes em diferentes sites para exibir anúncios relevantes e personalizados.",
     "back": "Voltar",
     "savePreferences": "Salvar Preferências"
-  }
+  },
+  "whatsapp-tooltip": "Fale comigo no WhatsApp",
+  "whatsapp-title": "Abrir WhatsApp",
+  "whatsapp-initial-message": "Olá Diogo, meu nome é [Seu Nome]. Trabalho na [Empresa] / sou recrutador(a) / sou cliente interessado. Gostaria de conversar sobre uma oportunidade ou projeto. Podemos falar?",
+  "back-to-top": "Voltar ao topo"
 }
