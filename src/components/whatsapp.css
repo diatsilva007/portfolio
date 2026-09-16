@@ -201,6 +201,52 @@ body.scrolled .whatsapp-wrapper {
   cursor: progress;
 }
 
+/* WhatsApp icon inside primary button */
+.wh-btn-primary svg.wh-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+.wh-btn-primary:hover:not([disabled]) {
+  box-shadow: 0 8px 28px rgba(18, 140, 126, 0.18);
+  transform: translateY(-2px);
+}
+
+/* Ghost / secondary button tweaks */
+.wh-btn-ghost {
+  background: transparent;
+  color: #cfe;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition:
+    background 140ms ease,
+    color 140ms ease,
+    transform 120ms ease;
+}
+.wh-btn-ghost:hover:not([disabled]) {
+  background: rgba(255, 255, 255, 0.02);
+  color: #e8fff3;
+  transform: translateY(-2px);
+}
+.wh-btn-ghost[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Helper subtle variations */
+.wh-helper {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 6px;
+}
+.wh-helper.warn {
+  color: #ffd6a5;
+}
+.wh-helper.ok {
+  color: rgba(255, 255, 255, 0.7);
+}
+
 .wh-btn-ghost {
   background: transparent;
   color: #cfe;
