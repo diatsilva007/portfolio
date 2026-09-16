@@ -51,7 +51,7 @@ export default function WhatsAppFloat() {
       .trim()
       .replace(/^,|,$/g, "");
 
-    // Evita duplicação: se o usuário colou o texto padrão ou incluiu o próprio prefixo,
+    // Evita duplicação: se o usuário colou o texto padrão ou incluiu o próprio prefixo/label,
     // removemos o prefixo/tail redundante antes de montar a frase.
     let tailToUse;
     if (cleanSubject) {
@@ -59,16 +59,14 @@ export default function WhatsAppFloat() {
       const prefixLower = String(subjectPrefix || "").toLowerCase();
       const tailLower = String(tail || "").toLowerCase();
 
-      // remova o prefixo do início se presente
-      let subjectShort = cleanSubject
-        .replace(
-          new RegExp(
-            `^${subjectPrefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\s*`,
-            "i",
-          ),
-          "",
-        )
-        .trim();
+      // remova o prefixo ou o rótulo ('Assunto:' / 'Subject:') do início, se presente
+      const escapeRegex = (s) =>
+        String(s || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const startRe = new RegExp(
+        `^(${escapeRegex(subjectPrefix)}|${escapeRegex(subjectLabel)})\\s*`,
+        "i",
+      );
+      let subjectShort = cleanSubject.replace(startRe, "").trim();
       // remova ponto final extra
       subjectShort = subjectShort.replace(/\.+$/g, "").trim();
 
@@ -80,8 +78,8 @@ export default function WhatsAppFloat() {
       ) {
         tailToUse = tail;
       } else {
-        // usar rótulo explícito para assunto (localizado), ex: "Assunto: ..."
-        tailToUse = `${subjectLabel} ${subjectShort}.`;
+        // exibir o texto do campo assunto de forma natural, sem rótulo
+        tailToUse = `${subjectShort}.`;
       }
     } else {
       tailToUse = tail;
