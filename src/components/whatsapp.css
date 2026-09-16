@@ -247,6 +247,22 @@ body.scrolled .whatsapp-wrapper {
   color: rgba(255, 255, 255, 0.7);
 }
 
+/* Accent variant for secondary/ghost button to increase visibility */
+.wh-btn-ghost--accent {
+  border-color: var(--wh-accent);
+  color: var(--wh-accent);
+  background: transparent;
+}
+.wh-btn-ghost--accent:hover:not([disabled]) {
+  background: rgba(37, 211, 102, 0.06);
+  color: #eafff5;
+  transform: translateY(-2px);
+  border-color: var(--wh-accent-dark);
+}
+.wh-btn-ghost--accent:focus {
+  outline: 3px solid rgba(37, 211, 102, 0.12);
+}
+
 .wh-btn-ghost {
   background: transparent;
   color: #cfe;
