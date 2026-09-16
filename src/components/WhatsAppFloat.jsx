@@ -9,6 +9,7 @@ export default function WhatsAppFloat() {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
+  const [subject, setSubject] = useState("");
   const nameRef = useRef(null);
 
   useEffect(() => {
@@ -17,9 +18,10 @@ export default function WhatsAppFloat() {
 
   const defaultMessage = t("whatsapp-initial-message");
 
-  function formatMessage(nameVal, companyVal) {
+  function formatMessage(nameVal, companyVal, subjectVal) {
     const greet = t("whatsapp-greeting");
     const tail = t("whatsapp-tail");
+    const subjectPrefix = t("whatsapp-tail-subject-prefix");
     const verbIm = t("whatsapp-verb-im");
     const verbRep = t("whatsapp-verb-represents");
     const andWork = t("whatsapp-and-work");
@@ -39,25 +41,69 @@ export default function WhatsAppFloat() {
       .replace(/^(da |do |de |at |@)\s*/i, "")
       .trim();
 
+    // build tail: prefer subject if provided, otherwise default tail
+    const cleanSubject = String(subjectVal || "")
+      .replace(/[()]/g, "")
+      .replace(/[\u2013\u2014\-]+/g, ",")
+      .replace(/\s*,\s*/g, ", ")
+      .replace(/\s{2,}/g, " ")
+      .trim()
+      .replace(/^,|,$/g, "");
+
+    // Evita duplicação: se o usuário colou o texto padrão ou incluiu o próprio prefixo,
+    // removemos o prefixo/tail redundante antes de montar a frase.
+    let tailToUse;
+    if (cleanSubject) {
+      const subjLower = cleanSubject.toLowerCase();
+      const prefixLower = String(subjectPrefix || "").toLowerCase();
+      const tailLower = String(tail || "").toLowerCase();
+
+      // remova o prefixo do início se presente
+      let subjectShort = cleanSubject
+        .replace(
+          new RegExp(
+            `^${subjectPrefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\s*`,
+            "i",
+          ),
+          "",
+        )
+        .trim();
+      // remova ponto final extra
+      subjectShort = subjectShort.replace(/\.+$/g, "").trim();
+
+      // se o texto é igual ao tail completo ou já contém o tail, tratamos como ausência para evitar repetição
+      if (
+        subjLower === tailLower ||
+        subjLower.includes(tailLower) ||
+        subjectShort === ""
+      ) {
+        tailToUse = tail;
+      } else {
+        tailToUse = `${subjectPrefix} ${subjectShort}.`;
+      }
+    } else {
+      tailToUse = tail;
+    }
+
     if (cleanName && companyBase) {
-      return `${greet} ${verbIm} ${cleanName} ${andWork} ${companyBase}. ${tail}`
+      return `${greet} ${verbIm} ${cleanName} ${andWork} ${companyBase}. ${tailToUse}`
         .replace(/\s{2,}/g, " ")
         .trim();
     }
 
     if (cleanName) {
-      return `${greet} ${verbIm} ${cleanName}. ${tail}`
+      return `${greet} ${verbIm} ${cleanName}. ${tailToUse}`
         .replace(/\s{2,}/g, " ")
         .trim();
     }
 
     if (companyBase) {
-      return `${greet} ${verbRep} ${companyBase}. ${tail}`
+      return `${greet} ${verbRep} ${companyBase}. ${tailToUse}`
         .replace(/\s{2,}/g, " ")
         .trim();
     }
 
-    return `${greet} ${tail}`.replace(/\s{2,}/g, " ").trim();
+    return `${greet} ${tailToUse}`.replace(/\s{2,}/g, " ").trim();
   }
   const [toast, setToast] = useState("");
 
@@ -147,13 +193,18 @@ export default function WhatsAppFloat() {
 
   function handleSend() {
     // build a friendly message replacing placeholders when possible
-    const msg = formatMessage(name.trim() || null, company.trim() || null);
+    const msg = formatMessage(
+      name.trim() || null,
+      company.trim() || null,
+      subject.trim() || null,
+    );
     const url = buildUrl(msg);
     const meta = collectMeta();
     const payload = {
       method: "send_with_details",
       name: name.trim() || null,
       company: company.trim() || null,
+      subject: subject.trim() || null,
       message: msg,
       meta,
     };
@@ -228,6 +279,13 @@ export default function WhatsAppFloat() {
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               aria-label={t("whatsapp-modal-company-placeholder")}
+            />
+            <input
+              className="wh-modal-input"
+              placeholder={t("whatsapp-modal-subject-placeholder")}
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              aria-label={t("whatsapp-modal-subject-placeholder")}
             />
             <div className="wh-modal-actions">
               <button className="wh-btn wh-btn-primary" onClick={handleSend}>
