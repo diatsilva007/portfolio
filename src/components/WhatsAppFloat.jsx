@@ -107,7 +107,6 @@ export default function WhatsAppFloat() {
 
     return `${greet} ${tailToUse}`.replace(/\s{2,}/g, " ").trim();
   }
-  const [toast, setToast] = useState("");
 
   function getUtmParams() {
     try {
@@ -126,6 +125,8 @@ export default function WhatsAppFloat() {
       timestamp: new Date().toISOString(),
     };
   }
+
+  
 
   async function submitLead(payload) {
     // save locally as backup
@@ -190,8 +191,6 @@ export default function WhatsAppFloat() {
     submitLead(payload).catch(() => {});
     window.open(url, "_blank", "noopener");
     setOpen(false);
-    setToast(t("whatsapp-toast-sent"));
-    setTimeout(() => setToast(""), 3200);
     // limpar campos após ação
     setName("");
     setCompany("");
@@ -222,8 +221,6 @@ export default function WhatsAppFloat() {
     submitLead(payload).catch(() => {});
     window.open(url, "_blank", "noopener");
     setOpen(false);
-    setToast(t("whatsapp-toast-sent"));
-    setTimeout(() => setToast(""), 3200);
     // limpar campos após envio
     setName("");
     setCompany("");
@@ -261,11 +258,7 @@ export default function WhatsAppFloat() {
         <span className="wh-pulse" aria-hidden="true"></span>
       </a>
 
-      {toast && (
-        <div className="wh-toast" role="status">
-          {toast}
-        </div>
-      )}
+      
 
       {open && (
         <div className="wh-modal-overlay" onClick={() => setOpen(false)}>
