@@ -46,7 +46,8 @@ export default function WhatsAppFloat() {
 
     // detectar se o campo informado parece ser um cargo/posição (recrutamento / RH / agência / hiring)
     // Usamos uma combinação: termos configuráveis, sufixos comuns e heurísticas (identificadores jurídicos e capitalização)
-    const escapeRegex = (s) => String(s || "").replace(/[.*+?^${}()|[\\]\\]/g, "\\$&");
+    const escapeRegex = (s) =>
+      String(s || "").replace(/[.*+?^${}()|[\\]\\]/g, "\\$&");
     const roleRegex = new RegExp(
       "\\b(" + roleTerms.map((t) => escapeRegex(t)).join("|") + ")\\b",
       "i",
@@ -70,28 +71,43 @@ export default function WhatsAppFloat() {
     ];
 
     const hasCorporateIndicator = (s) =>
-      corporateIndicators.some((ind) => new RegExp("\\b" + escapeRegex(ind) + "\\b", "i").test(s));
+      corporateIndicators.some((ind) =>
+        new RegExp("\\b" + escapeRegex(ind) + "\\b", "i").test(s),
+      );
 
     const looksLikeCompanyByCapitalization = (s) => {
-      const words = String(s || "").split(/\s+/).filter(Boolean);
+      const words = String(s || "")
+        .split(/\s+/)
+        .filter(Boolean);
       const cap = words.filter((w) => /^[A-ZÀ-Ÿ]/.test(w));
       return cap.length >= Math.min(2, Math.max(1, words.length));
     };
 
-    const looksLikeRoleBySuffix = (s) => /\b(ista|dor|ora|eiro|ante|ente|ador|or|manager|lead|engineer|analyst|developer|coordenador|gerente|director|especialista)\b/i.test(s);
+    const looksLikeRoleBySuffix = (s) =>
+      /\b(ista|dor|ora|eiro|ante|ente|ador|or|manager|lead|engineer|analyst|developer|coordenador|gerente|director|especialista)\b/i.test(
+        s,
+      );
 
     // heurística principal
-    let isRole = roleRegex.test(companyBase) || looksLikeRoleBySuffix(companyBase);
+    let isRole =
+      roleRegex.test(companyBase) || looksLikeRoleBySuffix(companyBase);
 
     // se houver um padrão 'cargo - empresa' ou 'cargo / empresa', detecte e force isRole
     if (!isRole && /[-–—\/|,]/.test(companyBase)) {
-      const parts = companyBase.split(/[-–—\/|,]/).map((p) => p.trim()).filter(Boolean);
+      const parts = companyBase
+        .split(/[-–—\/|,]/)
+        .map((p) => p.trim())
+        .filter(Boolean);
       if (parts.length >= 2) {
         const left = parts[0];
         const right = parts.slice(1).join(" ");
         if (roleRegex.test(left) || looksLikeRoleBySuffix(left)) {
           // se a direita parece com uma empresa, tratamos como cargo+empresa
-          if (hasCorporateIndicator(right) || looksLikeCompanyByCapitalization(right) || right.length > left.length) {
+          if (
+            hasCorporateIndicator(right) ||
+            looksLikeCompanyByCapitalization(right) ||
+            right.length > left.length
+          ) {
             isRole = true;
           }
         }
@@ -171,7 +187,10 @@ export default function WhatsAppFloat() {
         s = s.replace(/(\b[A-Za-z0-9_@]+)(?:\s+\1)+/gi, "$1");
       }
       // normalizar espaços e antes de pontuação
-      s = s.replace(/\s{2,}/g, " ").replace(/\s+([,.!?;:])/g, "$1").trim();
+      s = s
+        .replace(/\s{2,}/g, " ")
+        .replace(/\s+([,.!?;:])/g, "$1")
+        .trim();
       return s;
     };
 
@@ -182,14 +201,19 @@ export default function WhatsAppFloat() {
         const m = companyBase.match(roleRegex);
         const roleMatched = m ? m[0].trim() : null;
         let remaining = roleMatched
-          ? companyBase.replace(new RegExp(roleMatched, "i"), "").replace(/^[,\-–—\s]+/, "").trim()
+          ? companyBase
+              .replace(new RegExp(roleMatched, "i"), "")
+              .replace(/^[,\-–—\s]+/, "")
+              .trim()
           : "";
 
         // remover conectores que o usuário já tenha colocado no campo (ex.: 'na', 'na empresa', 'at')
         if (remaining) remaining = remaining.replace(leadingRe, "").trim();
 
         if (roleMatched && remaining) {
-          const isPt = (i18n && i18n.language || "").toLowerCase().startsWith("pt");
+          const isPt = ((i18n && i18n.language) || "")
+            .toLowerCase()
+            .startsWith("pt");
           const connector = isPt ? "na" : "at";
           message = `${greet} ${verbIm} ${cleanName}, ${roleMatched} ${connector} ${remaining}. ${tailToUse}`;
         }
