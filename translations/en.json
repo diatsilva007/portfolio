@@ -294,6 +294,17 @@
   },
   "whatsapp-tooltip": "Chat with me on WhatsApp",
   "whatsapp-title": "Open WhatsApp",
-  "whatsapp-initial-message": "Hi Diogo, my name is [Your Name]. I work at [Company] / I'm a recruiter / a potential client. I'd like to discuss an opportunity or a project. Can we chat?",
+  "whatsapp-initial-message": "Hi Diogo — I'm [Name] (company/recruiter/client). I'd like to discuss an opportunity or project.",
+  "whatsapp-modal-title": "Leave your name (optional)",
+  "whatsapp-modal-name-placeholder": "Your name (optional)",
+  "whatsapp-modal-company-placeholder": "Company / Role (optional)",
+  "whatsapp-modal-send": "Send message",
+  "whatsapp-modal-skip": "Skip (use quick message)",
+  "whatsapp-greeting": "Hi Diogo —",
+  "whatsapp-tail": "I'd like to discuss an opportunity or project.",
+  "whatsapp-verb-im": "I'm",
+  "whatsapp-verb-represents": "I represent",
+  "whatsapp-and-work": "and I work at",
+  "whatsapp-toast-sent": "Message prepared — opening WhatsApp",
   "back-to-top": "Back to top"
 }
