@@ -1,30 +1,245 @@
-import React from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import "./whatsapp.css";
 
 const PHONE = "5535997714779"; // número em formato internacional sem +
 
 export default function WhatsAppFloat() {
-  const { t } = useTranslation();
-  const message = encodeURIComponent(t("whatsapp-initial-message"));
-  const url = `https://wa.me/${PHONE}?text=${message}`;
+  const { t, i18n } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
+  const nameRef = useRef(null);
+
+  useEffect(() => {
+    if (open && nameRef.current) nameRef.current.focus();
+  }, [open]);
+
+  const defaultMessage = t("whatsapp-initial-message");
+
+  function formatMessage(nameVal, companyVal) {
+    const greet = t("whatsapp-greeting");
+    const tail = t("whatsapp-tail");
+    const verbIm = t("whatsapp-verb-im");
+    const verbRep = t("whatsapp-verb-represents");
+    const andWork = t("whatsapp-and-work");
+
+    const normalize = (v) =>
+      String(v || "")
+        .replace(/[()]/g, "")
+        .replace(/[\u2013\u2014\-]+/g, ",")
+        .replace(/\s*,\s*/g, ", ")
+        .replace(/\s{2,}/g, " ")
+        .trim()
+        .replace(/^,|,$/g, "");
+
+    const cleanName = normalize(nameVal).replace(/[:]\s*$/, "");
+    const cleanCompany = normalize(companyVal);
+    const companyBase = cleanCompany
+      .replace(/^(da |do |de |at |@)\s*/i, "")
+      .trim();
+
+    if (cleanName && companyBase) {
+      return `${greet} ${verbIm} ${cleanName} ${andWork} ${companyBase}. ${tail}`
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
+    if (cleanName) {
+      return `${greet} ${verbIm} ${cleanName}. ${tail}`
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
+    if (companyBase) {
+      return `${greet} ${verbRep} ${companyBase}. ${tail}`
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
+    return `${greet} ${tail}`.replace(/\s{2,}/g, " ").trim();
+  }
+  const [toast, setToast] = useState("");
+
+  function getUtmParams() {
+    try {
+      const s = window.location.search.replace(/^\?/, "");
+      return Object.fromEntries(new URLSearchParams(s));
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function collectMeta() {
+    return {
+      page: window.location.href,
+      referrer: document.referrer || null,
+      utm: getUtmParams(),
+      timestamp: new Date().toISOString(),
+    };
+  }
+
+  async function submitLead(payload) {
+    // save locally as backup
+    try {
+      const existing = JSON.parse(localStorage.getItem("wh_leads") || "[]");
+      existing.unshift(payload);
+      localStorage.setItem("wh_leads", JSON.stringify(existing.slice(0, 200)));
+    } catch (err) {
+      console.warn("whatsapp: failed saving local lead", err);
+    }
+
+    // optionally post to remote webhook if configured (Vite env: VITE_WHATSAPP_WEBHOOK)
+    const webhook = import.meta.env.VITE_WHATSAPP_WEBHOOK;
+    if (webhook) {
+      try {
+        await fetch(webhook, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      } catch (err) {
+        console.warn("whatsapp: webhook post failed", err);
+      }
+    }
+  }
+
+  function buildUrl(msg) {
+    const encoded = encodeURIComponent(msg);
+    return `https://wa.me/${PHONE}?text=${encoded}`;
+  }
+
+  function handleOpen(e) {
+    e.preventDefault();
+    // open modal optional
+    setOpen(true);
+    // tracking
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "whatsapp_click", method: "open_modal" });
+    } catch (err) {
+      console.log("whatsapp: open modal", err);
+    }
+  }
+
+  function handleSkip() {
+    // open whatsapp with default message (cleaned)
+    const msg = formatMessage(null, null);
+    const url = buildUrl(msg);
+    const meta = collectMeta();
+    const payload = {
+      method: "skip",
+      name: null,
+      company: null,
+      message: msg,
+      meta,
+    };
+    // tracking
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "whatsapp_click", ...payload });
+    // persist and optionally send
+    submitLead(payload).catch(() => {});
+    window.open(url, "_blank", "noopener");
+    setOpen(false);
+    setToast(t("whatsapp-toast-sent"));
+    setTimeout(() => setToast(""), 3200);
+  }
+
+  function handleSend() {
+    // build a friendly message replacing placeholders when possible
+    const msg = formatMessage(name.trim() || null, company.trim() || null);
+    const url = buildUrl(msg);
+    const meta = collectMeta();
+    const payload = {
+      method: "send_with_details",
+      name: name.trim() || null,
+      company: company.trim() || null,
+      message: msg,
+      meta,
+    };
+    // tracking
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "whatsapp_click", ...payload });
+    // persist and optionally send
+    submitLead(payload).catch(() => {});
+    window.open(url, "_blank", "noopener");
+    setOpen(false);
+    setToast(t("whatsapp-toast-sent"));
+    setTimeout(() => setToast(""), 3200);
+  }
 
   return (
     <div className="whatsapp-wrapper" aria-hidden={false}>
       <a
-        href={url}
+        href="#open-whatsapp"
+        onClick={handleOpen}
         className="whatsapp-float"
-        target="_blank"
-        rel="noopener noreferrer"
         aria-label={t("whatsapp-title")}
         title={t("whatsapp-title")}
       >
         <span className="wh-tooltip" role="tooltip">
           {t("whatsapp-tooltip")}
         </span>
-        <i className="fab fa-whatsapp" aria-hidden="true"></i>
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            fill="#fff"
+            d="M20.52 3.48A11.91 11.91 0 0012 0C5.37 0 .01 5.36.01 12a11.9 11.9 0 001.9 6.27L0 24l5.9-1.94A11.95 11.95 0 0012 24c6.63 0 12-5.36 12-12 0-3.2-1.24-6.2-3.48-8.52zM12 21.6c-1.73 0-3.42-.45-4.92-1.3l-.35-.2-3.5 1.15 1.18-3.4-.22-.36A9.6 9.6 0 012.4 12c0-5.31 4.29-9.6 9.6-9.6S21.6 6.69 21.6 12 17.31 21.6 12 21.6z"
+          />
+          <path
+            fill="#fff"
+            d="M17.1 14.1c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.34.22-.63.07-.3-.15-1.14-.42-2.17-1.33-.8-.72-1.34-1.61-1.5-1.9-.16-.3-.02-.46.12-.61.12-.12.27-.32.4-.48.13-.17.17-.28.27-.47.1-.2.03-.37-.02-.52-.05-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.03 1.01-1.03 2.46 0 1.45 1.06 2.86 1.21 3.06.15.2 2.09 3.37 5.06 4.73 2.97 1.36 2.97.91 3.51.85.54-.06 1.76-.72 2.01-1.41.25-.69.25-1.28.17-1.41-.08-.13-.27-.2-.57-.35z"
+          />
+        </svg>
         <span className="wh-pulse" aria-hidden="true"></span>
       </a>
+
+      {toast && (
+        <div className="wh-toast" role="status">
+          {toast}
+        </div>
+      )}
+
+      {open && (
+        <div className="wh-modal-overlay" onClick={() => setOpen(false)}>
+          <div
+            className="wh-modal"
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="wh-modal-title">{t("whatsapp-modal-title")}</h3>
+            <input
+              ref={nameRef}
+              className="wh-modal-input"
+              placeholder={t("whatsapp-modal-name-placeholder")}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              aria-label={t("whatsapp-modal-name-placeholder")}
+            />
+            <input
+              className="wh-modal-input"
+              placeholder={t("whatsapp-modal-company-placeholder")}
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+              aria-label={t("whatsapp-modal-company-placeholder")}
+            />
+            <div className="wh-modal-actions">
+              <button className="wh-btn wh-btn-primary" onClick={handleSend}>
+                {t("whatsapp-modal-send")}
+              </button>
+              <button className="wh-btn wh-btn-ghost" onClick={handleSkip}>
+                {t("whatsapp-modal-skip")}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
