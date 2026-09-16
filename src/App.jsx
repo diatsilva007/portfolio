@@ -17,6 +17,7 @@ import Footer from "./components/Footer.jsx";
 import BackToTop from "./components/BackToTop.jsx";
 import CookieConsent from "./components/CookieConsent.jsx";
 import PageTransition from "./components/PageTransition.jsx";
+import WhatsAppFloat from "./components/WhatsAppFloat.jsx";
 import AboutMePage from "./pages/AboutMePage.jsx";
 import WebDevelopmentPage from "./pages/WebDevelopmentPage.jsx";
 import FullStackDevelopmentPage from "./pages/FullStackDevelopmentPage.jsx";
@@ -193,6 +194,7 @@ const App = () => {
       </AnimatePresence>
       <Footer />
       <BackToTop />
+      <WhatsAppFloat />
       <CookieConsent />
     </>
   );
