@@ -126,8 +126,6 @@ export default function WhatsAppFloat() {
     };
   }
 
-  
-
   async function submitLead(payload) {
     // save locally as backup
     try {
@@ -257,8 +255,6 @@ export default function WhatsAppFloat() {
         </svg>
         <span className="wh-pulse" aria-hidden="true"></span>
       </a>
-
-      
 
       {open && (
         <div className="wh-modal-overlay" onClick={() => setOpen(false)}>
