@@ -331,6 +331,15 @@ body.scrolled .whatsapp-wrapper {
     background 120ms ease,
     transform 120ms ease;
 }
+.wh-modal-close:focus,
+.wh-modal-close:focus-visible {
+  outline: none;
+  border-color: rgba(37, 211, 102, 0.22);
+  box-shadow:
+    0 0 0 4px rgba(37, 211, 102, 0.1),
+    0 8px 24px rgba(2, 6, 10, 0.6);
+  transform: translateY(-1px) scale(1.02);
+}
 .wh-modal-close svg {
   width: 16px;
   height: 16px;
