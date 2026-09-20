@@ -39,10 +39,12 @@ export default function WhatsAppFloat() {
         .trim()
         .replace(/^,|,$/g, "");
 
-    const cleanName = normalize(nameVal).replace(/[:]\s*$/, "");
+    const cleanName = normalize(nameVal)
+      .replace(/[:]\s*$/, "")
+      .replace(/^(meu nome é|sou)\s+/i, "");
     const cleanCompany = normalize(companyVal);
     const companyBase = cleanCompany
-      .replace(/^(da |do |de |at |@)\s*/i, "")
+      .replace(/^(da |do |de |at |@|o )\s*/i, "")
       .trim();
 
     // detectar se o campo informado parece ser um cargo/posição (recrutamento / RH / agência / hiring)
@@ -85,7 +87,7 @@ export default function WhatsAppFloat() {
     };
 
     const looksLikeRoleBySuffix = (s) =>
-      /\b(ista|dor|ora|eiro|ante|ente|ador|or|manager|lead|engineer|analyst|developer|coordenador|gerente|director|especialista)\b/i.test(
+      /\b(ista|dor|ora|eiro|ante|ente|ador|or|manager|lead|engineer|analyst|developer|coordenador|gerente|director|especialista|owner|founder|proprietario|empreendedor|consultor)\b/i.test(
         s,
       );
 
@@ -195,6 +197,10 @@ export default function WhatsAppFloat() {
       return s;
     };
 
+    // Constrói mensagem com variantes mais naturais em PT/EN
+    const capitalize = (s) =>
+      String(s || "").replace(/(^|\s)\S/g, (l) => l.toUpperCase());
+
     let message = "";
     if (cleanName && companyBase) {
       // se companyBase contém um cargo e também um nome de empresa, separe-os
@@ -216,21 +222,26 @@ export default function WhatsAppFloat() {
             .toLowerCase()
             .startsWith("pt");
           const connector = isPt ? "na" : "at";
-          message = `${greet} ${verbIm} ${cleanName}, ${roleMatched} ${connector} ${remaining}. ${tailToUse}`;
+          // small cleanup of roleMatched (capitalize) and remaining
+          const roleClean = capitalize(roleMatched);
+          const remClean = remaining.replace(leadingRe, "");
+          message = `${greet} ${verbIm} ${cleanName}, ${roleClean} ${connector} ${remClean}. ${tailToUse}`;
         }
       }
 
       if (!message) {
         const workPhrase = isRole ? andWorkAs : andWork;
-        message = `${greet} ${verbIm} ${cleanName} ${workPhrase} ${companyBase}. ${tailToUse}`;
+        // if companyBase looks like multiple words, try capitalizing nicely
+        const companyPretty = capitalize(companyBase);
+        message = `${greet} ${verbIm} ${cleanName} ${workPhrase} ${companyPretty}. ${tailToUse}`;
       }
     } else if (cleanName) {
       message = `${greet} ${verbIm} ${cleanName}. ${tailToUse}`;
     } else if (companyBase) {
       if (isRole) {
-        message = `${greet} ${verbIm} ${companyBase}. ${tailToUse}`;
+        message = `${greet} ${verbIm} ${capitalize(companyBase)}. ${tailToUse}`;
       } else {
-        message = `${greet} ${verbRep} ${companyBase}. ${tailToUse}`;
+        message = `${greet} ${verbRep} ${capitalize(companyBase)}. ${tailToUse}`;
       }
     } else {
       message = `${greet} ${tailToUse}`;
