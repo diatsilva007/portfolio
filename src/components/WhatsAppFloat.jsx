@@ -432,19 +432,18 @@ export default function WhatsAppFloat() {
               <input
                 ref={nameRef}
                 className="wh-modal-input"
-                placeholder={
-                  t("whatsapp-modal-name-placeholder") + " — Ex: José"
-                }
+                placeholder={`${t("whatsapp-modal-name-placeholder")} — ${t(
+                  "whatsapp-example-name",
+                )}`}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 aria-label={t("whatsapp-modal-name-placeholder")}
               />
               <input
                 className="wh-modal-input"
-                placeholder={
-                  t("whatsapp-modal-company-placeholder") +
-                  " — Ex: Motorista na Bassamar"
-                }
+                placeholder={`${t(
+                  "whatsapp-modal-company-placeholder",
+                )} — ${t("whatsapp-example-company")}`}
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 aria-label={t("whatsapp-modal-company-placeholder")}
@@ -453,9 +452,9 @@ export default function WhatsAppFloat() {
             <div style={{ marginTop: 8 }}>
               <input
                 className="wh-modal-input"
-                placeholder={
-                  t("whatsapp-modal-subject-placeholder") + " — Ex: Orçamento"
-                }
+                placeholder={`${t(
+                  "whatsapp-modal-subject-placeholder",
+                )} — ${t("whatsapp-example-subject")}`}
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 aria-label={t("whatsapp-modal-subject-placeholder")}
