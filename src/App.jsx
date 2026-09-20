@@ -33,11 +33,33 @@ const App = () => {
     const originalTitle = "Portfolio - Diogo Ataide";
     const messages = {
       pt: [
-        "👋 Hey, volte aqui!",
-        "💼 Veja meu portfólio!",
-        "🚀 Não vá embora!",
+        "👋 Eii, volta aqui!",
+        "👀 Perdeu algo massa?",
+        "⏳ Volta logo, tô curioso!",
+        "🚀 Dá uma olhada nesse projeto novo!",
+        "✨ Tem coisa daora aqui, confere!",
+        "💡 Curtiu essa ideia?",
+        "💼 Meu portifa tá maneiro, vê aí!",
+        "📁 Quer ver meus trampos?",
+        "📝 Bora trocar uma ideia sobre seu projeto?",
+        "🤝 Topa uma conversa rápida?",
+        "📞 Me chama pra trocar uma ideia?",
+        "✉️ Manda um oi sobre seu projeto",
       ],
-      en: ["👋 Hey, come back!", "💼 Check my portfolio!", "🚀 Don't leave!"],
+      en: [
+        "👋 Heyy, come back!",
+        "👀 Missed something cool?",
+        "⏳ Come back, I'm curious!",
+        "🚀 Check this new project!",
+        "✨ There's some cool stuff here, peek!",
+        "💡 You like this idea?",
+        "💼 My portfolio's lit, take a look!",
+        "📁 Wanna see my work?",
+        "📝 Let's chat about your project?",
+        "🤝 Up for a quick convo?",
+        "📞 Hit me up to talk ideas?",
+        "✉️ Drop a hi about your project",
+      ],
     };
 
     let messageIndex = 0;
@@ -49,7 +71,7 @@ const App = () => {
         interval = setInterval(() => {
           document.title = messages[currentLang][messageIndex];
           messageIndex = (messageIndex + 1) % messages[currentLang].length;
-        }, 1500);
+        }, 1800);
       } else {
         clearInterval(interval);
         document.title = originalTitle;
