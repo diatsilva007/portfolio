@@ -246,6 +246,19 @@ export const roleTerms = [
   "vendedor",
   "vendedora",
 
+  // Small business / owner / freelancer
+  "empresário",
+  "empresaria",
+  "empreendedor",
+  "empreendedora",
+  "proprietario",
+  "proprietária",
+  "proprietário",
+  "proprietaria",
+  "lojista",
+  "freelancer",
+  "consultoria",
+
   // Medical / Health
   "doctor",
   "nurse",
