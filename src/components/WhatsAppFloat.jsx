@@ -43,9 +43,13 @@ export default function WhatsAppFloat() {
       .replace(/[:]\s*$/, "")
       .replace(/^(meu nome é|sou)\s+/i, "");
     const cleanCompany = normalize(companyVal);
-    const companyBase = cleanCompany
-      .replace(/^(da |do |de |at |@|o )\s*/i, "")
-      .trim();
+    // preserve any leading article the user typed (ex: 'do lar')
+    const articleMatch = cleanCompany.match(/^(da|do|de|na|no|a|o)\b\s*/i);
+    const leadingArticle = articleMatch ? articleMatch[0].trim() : "";
+    const companyStripped = articleMatch
+      ? cleanCompany.replace(articleMatch[0], "").trim()
+      : cleanCompany;
+    const companyBase = companyStripped;
 
     // detectar se o campo informado parece ser um cargo/posição (recrutamento / RH / agência / hiring)
     // Usamos uma combinação: termos configuráveis, sufixos comuns e heurísticas (identificadores jurídicos e capitalização)
@@ -90,6 +94,16 @@ export default function WhatsAppFloat() {
       /\b(ista|dor|ora|eiro|ante|ente|ador|or|manager|lead|engineer|analyst|developer|coordenador|gerente|director|especialista|owner|founder|proprietario|empreendedor|consultor)\b/i.test(
         s,
       );
+
+    const looksLikePersonByName = (s) => {
+      if (!s) return false;
+      const words = String(s || "")
+        .split(/\s+/)
+        .filter(Boolean);
+      if (words.length === 0 || words.length > 2) return false;
+      // each word starts with uppercase and has at least 2 letters (simple heuristic)
+      return words.every((w) => /^[A-ZÀ-Ý][a-zà-ÿ]{1,}$/.test(w));
+    };
 
     // heurística principal
     let isRole =
@@ -201,6 +215,103 @@ export default function WhatsAppFloat() {
     const capitalize = (s) =>
       String(s || "").replace(/(^|\s)\S/g, (l) => l.toUpperCase());
 
+    const choosePTArticle = (s) => {
+      if (!s) return "";
+      const w = String(s || "")
+        .toLowerCase()
+        .trim();
+      // common feminine endings -> 'da'
+      if (/(a|ção|dade|agem|tude|ez)$/i.test(w)) return "da";
+      // common masculine endings -> 'do'
+      if (/(o|or|al|el|il|um|us|mento|ismo)$/i.test(w)) return "do";
+      // fallback: no article
+      return "";
+    };
+
+    const isPt = ((i18n && i18n.language) || "").toLowerCase().startsWith("pt");
+
+    // templates com placeholders: {name}, {role}, {company}, {subject}
+    const templates = {
+      pt: [
+        "{greet} {verbIm} {name}, {role} — {company}. {subject}",
+        "{greet} {verbIm} {name}, sou {role} — {company}. {subject}",
+        "{greet} {verbIm} {name} — {role} da {company}. {subject}",
+        "{greet} {verbIm} {name}, represento {company} como {role}. {subject}",
+        "{greet} {verbIm} {name} ({role} — {company}). {subject}",
+      ],
+      pt_informal_role: [
+        "{greet} {verbIm} {name}, {role} — {company}. {subject}",
+        "{greet} {name} aqui, sou {role} — {company}. {subject}",
+        "{greet} {name}, trabalho como {role} na {company}. {subject}",
+      ],
+      pt_informal_company: [
+        "{greet} {name} aqui, trabalho na {company}. {subject}",
+        "{greet} {name} — da {company}. {subject}",
+        "{greet} {name}, sou da {company}. {subject}",
+      ],
+      pt_informal_person: [
+        "{greet} {name} — {company}. {subject}",
+        "{greet} {name} aqui, tudo bem? {subject}",
+        "{greet} {name} aqui — posso falar rapidinho? {subject}",
+      ],
+      pt_no_role: [
+        "{greet} {verbIm} {name}, represento {company}. {subject}",
+        "{greet} {verbIm} {name} — {company}. {subject}",
+        "{greet} {verbIm} {name}, da {company}. {subject}",
+      ],
+      en_informal_role: [
+        "{greet} {verbIm} {name}, {role} — {company}. {subject}",
+        "{greet} {name} here, I'm {role} at {company}. {subject}",
+        "{greet} {name}, I work as {role} at {company}. {subject}",
+      ],
+      en_informal_company: [
+        "{greet} {name} here, I work at {company}. {subject}",
+        "{greet} {name} — {company}. {subject}",
+        "{greet} {name}, I'm with {company}. {subject}",
+      ],
+      en_informal_person: [
+        "{greet} {name} here — {subject}",
+        "{greet} {name} — Hi! {subject}",
+      ],
+      en: [
+        "{greet} {verbIm} {name}, I'm {role} at {company}. {subject}",
+        "{greet} {verbIm} {name}, {role} at {company}. {subject}",
+        "{greet} {verbIm} {name} — {role} from {company}. {subject}",
+        "{greet} {verbIm} {name}, I represent {company} as {role}. {subject}",
+        "{greet} {verbIm} {name} ({role} — {company}). {subject}",
+      ],
+      en_no_role: [
+        "{greet} {verbIm} {name}, I represent {company}. {subject}",
+        "{greet} {verbIm} {name} — {company}. {subject}",
+        "{greet} {verbIm} {name}, from {company}. {subject}",
+      ],
+    };
+
+    const chooseTemplate = (isPt, seed, poolKey) => {
+      let pool;
+      if (poolKey && templates[poolKey]) pool = templates[poolKey];
+      else pool = isPt ? templates.pt : templates.en;
+      if (!pool || pool.length === 0)
+        return "{greet} {verbIm} {name} {company}. {subject}";
+      // deterministic-ish choice using seed (string)
+      let idx = 0;
+      try {
+        let n = 0;
+        for (let i = 0; i < (seed || "").length; i++)
+          n = (n * 31 + seed.charCodeAt(i)) % 100000;
+        idx = n % pool.length;
+      } catch (e) {
+        idx = Math.floor(Math.random() * pool.length);
+      }
+      return pool[idx];
+    };
+
+    const fillTemplate = (tpl, vars) => {
+      return tpl.replace(/\{([a-zA-Z0-9_]+)\}/g, (_, k) =>
+        (vars[k] || "").trim(),
+      );
+    };
+
     let message = "";
     if (cleanName && companyBase) {
       // se companyBase contém um cargo e também um nome de empresa, separe-os
@@ -218,31 +329,142 @@ export default function WhatsAppFloat() {
         if (remaining) remaining = remaining.replace(leadingRe, "").trim();
 
         if (roleMatched && remaining) {
-          const isPt = ((i18n && i18n.language) || "")
-            .toLowerCase()
-            .startsWith("pt");
-          const connector = isPt ? "na" : "at";
-          // small cleanup of roleMatched (capitalize) and remaining
           const roleClean = capitalize(roleMatched);
           const remClean = remaining.replace(leadingRe, "");
-          message = `${greet} ${verbIm} ${cleanName}, ${roleClean} ${connector} ${remClean}. ${tailToUse}`;
+          const subjectForTpl = String(tailToUse || "")
+            .replace(/[.]+$/g, "")
+            .trim();
+          const poolKey = isPt ? "pt_informal_role" : "en_informal_role";
+          const tpl = chooseTemplate(
+            isPt,
+            roleMatched + cleanName + companyBase + subjectForTpl,
+            poolKey,
+          );
+          // company: prefer keeping user's leading article; otherwise try heuristics for PT
+          const companyPretty = capitalize(remClean);
+          const companyWithArticle = leadingArticle
+            ? `${leadingArticle} ${companyPretty}`
+            : isPt
+              ? choosePTArticle(remClean)
+                ? `${choosePTArticle(remClean)} ${companyPretty}`
+                : companyPretty
+              : companyPretty;
+          message = fillTemplate(tpl, {
+            greet,
+            verbIm,
+            name: capitalize(cleanName),
+            role: roleClean,
+            company: companyWithArticle,
+            subject: subjectForTpl,
+          });
         }
       }
 
       if (!message) {
-        const workPhrase = isRole ? andWorkAs : andWork;
-        // if companyBase looks like multiple words, try capitalizing nicely
-        const companyPretty = capitalize(companyBase);
-        message = `${greet} ${verbIm} ${cleanName} ${workPhrase} ${companyPretty}. ${tailToUse}`;
+        const subjectForTpl = String(tailToUse || "")
+          .replace(/[.]+$/g, "")
+          .trim();
+        const roleVar = isRole
+          ? capitalize(companyBase.match(roleRegex)?.[0] || "")
+          : "";
+        const companyVar = isRole
+          ? capitalize(
+              companyBase
+                .replace(new RegExp(roleVar, "i"), "")
+                .replace(leadingRe, "")
+                .trim(),
+            )
+          : capitalize(companyBase);
+        // determine entity: role / person / company
+        const entityType = isRole
+          ? "role"
+          : looksLikePersonByName(companyBase)
+            ? "person"
+            : "company";
+        const tplKey =
+          entityType === "role"
+            ? isPt
+              ? "pt_informal_role"
+              : "en_informal_role"
+            : entityType === "person"
+              ? isPt
+                ? "pt_informal_person"
+                : "en_informal_person"
+              : isPt
+                ? "pt_informal_company"
+                : "en_informal_company";
+        const tpl = chooseTemplate(
+          isPt,
+          cleanName + companyBase + subjectForTpl,
+          tplKey,
+        );
+        // if role is detected but not separated, try to use roleVar/companyVar
+        const companyPretty = companyVar || capitalize(companyBase);
+        const companyWithArticle = leadingArticle
+          ? `${leadingArticle} ${companyPretty}`
+          : isPt
+            ? choosePTArticle(companyPretty)
+              ? `${choosePTArticle(companyPretty)} ${companyPretty}`
+              : companyPretty
+            : companyPretty;
+        message = fillTemplate(tpl, {
+          greet,
+          verbIm,
+          name: capitalize(cleanName),
+          role: roleVar || (isRole ? capitalize(companyBase) : ""),
+          company: companyWithArticle,
+          subject: subjectForTpl,
+        });
       }
     } else if (cleanName) {
-      message = `${greet} ${verbIm} ${cleanName}. ${tailToUse}`;
+      const subjectForTpl = String(tailToUse || "")
+        .replace(/[.]+$/g, "")
+        .trim();
+      message = subjectForTpl
+        ? isPt
+          ? `${greet} ${capitalize(cleanName)}, ${subjectForTpl}`
+          : `${greet} ${capitalize(cleanName)}, ${subjectForTpl}`
+        : isPt
+          ? `${greet} ${capitalize(cleanName)}, tudo bem?`
+          : `${greet} ${capitalize(cleanName)}, hi!`;
     } else if (companyBase) {
-      if (isRole) {
-        message = `${greet} ${verbIm} ${capitalize(companyBase)}. ${tailToUse}`;
-      } else {
-        message = `${greet} ${verbRep} ${capitalize(companyBase)}. ${tailToUse}`;
-      }
+      const subjectForTpl = String(tailToUse || "")
+        .replace(/[.]+$/g, "")
+        .trim();
+      const entityType = isRole
+        ? "role"
+        : looksLikePersonByName(companyBase)
+          ? "person"
+          : "company";
+      const tplKey =
+        entityType === "role"
+          ? isPt
+            ? "pt_informal_role"
+            : "en_informal_role"
+          : entityType === "person"
+            ? isPt
+              ? "pt_informal_person"
+              : "en_informal_person"
+            : isPt
+              ? "pt_informal_company"
+              : "en_informal_company";
+      const tpl = chooseTemplate(isPt, companyBase + subjectForTpl, tplKey);
+      const companyPretty = capitalize(companyBase);
+      const companyWithArticle = leadingArticle
+        ? `${leadingArticle} ${companyPretty}`
+        : isPt
+          ? choosePTArticle(companyPretty)
+            ? `${choosePTArticle(companyPretty)} ${companyPretty}`
+            : companyPretty
+          : companyPretty;
+      message = fillTemplate(tpl, {
+        greet,
+        verbIm,
+        name: "",
+        role: "",
+        company: companyWithArticle,
+        subject: subjectForTpl,
+      });
     } else {
       message = `${greet} ${tailToUse}`;
     }
