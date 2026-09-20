@@ -33,7 +33,7 @@ const Footer = () => {
         }}
         onClick={() => window.dispatchEvent(new Event("openCookieConsent"))}
       >
-        Gerenciar Cookies
+        {t("cookies.preferences")}
       </button>
     </footer>
   );
