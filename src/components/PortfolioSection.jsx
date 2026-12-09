@@ -24,6 +24,15 @@ const PortfolioSection = () => {
 
   const projects = [
     {
+      id: 14,
+      title: t("project-14-title"),
+      description: t("texto-paragrafo14"),
+      image: "/img/sabore.png",
+      tags: ["React", "Vite", "JavaScript", "HTML/CSS"],
+      github: "https://github.com/diatsilva007/proceyed-delivery-challenge",
+      demo: "https://sabore-brown.vercel.app/",
+    },
+    {
       id: 1,
       title: t("project-1-title"),
       description: t("texto-paragrafo-museu-nacional"),
@@ -286,7 +295,9 @@ const PortfolioSection = () => {
             style={{ width: "400px", height: "auto" }}
           >
             <motion.div
-              className={`portfolio-box ${
+              className={`portfolio-box${
+                project.id === 14 ? " portfolio-box-sabore" : ""
+              } ${
                 activeCard === project.id ? "active" : ""
               }`}
               custom={index}
