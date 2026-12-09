@@ -1315,6 +1315,23 @@ h1 {
   transition: 0.5s ease;
 }
 
+.portfolio-box-sabore {
+  background:
+    radial-gradient(circle at 85% 12%, rgb(166 70 41 / 12%), transparent 24%),
+    #fffdfa;
+}
+
+.portfolio-box-sabore .portfolio-image {
+  object-fit: contain;
+  object-position: center;
+  padding: 0.8rem;
+  background: #fffdfa;
+}
+
+.portfolio-box-sabore:hover .portfolio-image {
+  transform: scale(1.01);
+}
+
 .portfolio-box:hover img {
   /* Corrigido: o hover deve ser no box para afetar a img */
   transform: scale(1.05); /* Leve aumento no hover */
