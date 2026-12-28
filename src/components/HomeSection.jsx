@@ -152,6 +152,7 @@ const HomeSection = () => {
         >
           {t("glitch-software-engineer")}
         </h1>
+        <p className="home-location">{t("home-location")}</p>
         <div className="social-media" data-aos="fade-up" data-aos-delay="800">
           <motion.a
             href="https://www.github.com/diatsilva007"
