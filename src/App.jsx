@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { Routes, Route } from "react-router-dom";
+import { Navigate, Routes, Route } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import AOS from "aos";
@@ -18,6 +18,7 @@ import BackToTop from "./components/BackToTop.jsx";
 import CookieConsent from "./components/CookieConsent.jsx";
 import PageTransition from "./components/PageTransition.jsx";
 import WhatsAppFloat from "./components/WhatsAppFloat.jsx";
+import Seo, { getPageSeo } from "./components/Seo.jsx";
 import AboutMePage from "./pages/AboutMePage.jsx";
 import WebDevelopmentPage from "./pages/WebDevelopmentPage.jsx";
 import FullStackDevelopmentPage from "./pages/FullStackDevelopmentPage.jsx";
@@ -30,7 +31,10 @@ const App = () => {
 
   // Tab animation effect
   useEffect(() => {
-    const originalTitle = "Portfolio - Diogo Ataide";
+    const originalTitle = getPageSeo(
+      location.pathname,
+      i18n.language,
+    ).title;
     const messages = {
       pt: [
         "👋 Eii, volta aqui!",
@@ -85,7 +89,7 @@ const App = () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       clearInterval(interval);
     };
-  }, [i18n.language]);
+  }, [i18n.language, location.pathname]);
 
   // Inicializar AOS apenas uma vez
   useEffect(() => {
@@ -161,6 +165,7 @@ const App = () => {
   return (
     <>
       <ScrollToTop />
+      <Seo pathname={location.pathname} language={i18n.language} />
       <Header />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
@@ -212,6 +217,7 @@ const App = () => {
             }
           />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/index.html" element={<Navigate to="/" replace />} />
         </Routes>
       </AnimatePresence>
       <Footer />
