@@ -934,6 +934,14 @@ span {
   font-size: 1.25rem;
 }
 
+.home-content .home-location {
+  margin-top: 0.6rem;
+  text-align: left;
+  color: var(--text-color);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
 /* Efeito partículas */
 #particles-js {
   position: absolute;
