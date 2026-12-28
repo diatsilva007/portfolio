@@ -6,29 +6,29 @@ const DEFAULT_PATH = "/";
 const pageSeo = {
   pt: {
     "/": {
-      title: "Diogo Ataide | Engenheiro de Software e Desenvolvedor Full Stack",
+      title: "Engenheiro de Software em Andrelândia-MG | Diogo Ataide",
       description:
-        "Portfólio de Diogo Ataide Silva, engenheiro de software e desenvolvedor Full Stack em React, Node.js e aplicações web modernas.",
+        "Engenheiro de software em Andrelândia, MG. Desenvolvimento de sites, sistemas e aplicações web com React, Node.js e foco em resultados.",
     },
     "/about-me": {
-      title: "Sobre Diogo Ataide | Engenheiro de Software",
+      title: "Engenheiro de Software em Andrelândia | Sobre Diogo Ataide",
       description:
-        "Conheça a trajetória, as competências e a experiência de Diogo Ataide em engenharia e desenvolvimento de software.",
+        "Conheça Diogo Ataide, engenheiro de software em Andrelândia, Minas Gerais, e sua experiência em desenvolvimento de software.",
     },
     "/services/web-development": {
-      title: "Desenvolvimento Web | Diogo Ataide",
+      title: "Desenvolvimento Web em Andrelândia-MG | Diogo Ataide",
       description:
-        "Desenvolvimento de sites e aplicações web modernas, responsivas e orientadas à experiência do usuário.",
+        "Desenvolvimento de sites em Andrelândia, MG, com aplicações modernas, responsivas e orientadas à experiência do usuário.",
     },
     "/services/full-stack": {
-      title: "Desenvolvimento Full Stack | Diogo Ataide",
+      title: "Desenvolvedor Full Stack em Andrelândia-MG | Diogo Ataide",
       description:
-        "Soluções full stack com React, Node.js, integrações de APIs e bancos de dados.",
+        "Desenvolvimento full stack em Andrelândia, MG, com React, Node.js, integrações de APIs e bancos de dados.",
     },
     "/services/mobile": {
-      title: "Desenvolvimento Mobile | Diogo Ataide",
+      title: "Desenvolvimento Mobile em Andrelândia-MG | Diogo Ataide",
       description:
-        "Desenvolvimento de aplicações mobile com foco em usabilidade, desempenho e manutenção.",
+        "Desenvolvimento mobile em Andrelândia, MG, com foco em usabilidade, desempenho e manutenção.",
     },
     "/privacy-policy": {
       title: "Política de Privacidade | Diogo Ataide",
@@ -38,9 +38,9 @@ const pageSeo = {
   },
   en: {
     "/": {
-      title: "Diogo Ataide | Software Engineer and Full Stack Developer",
+      title: "Software Engineer in Andrelândia, Brazil | Diogo Ataide",
       description:
-        "Portfolio of Diogo Ataide Silva, software engineer and full stack developer specializing in React, Node.js and modern web applications.",
+        "Software engineer in Andrelândia, Minas Gerais, developing websites and web applications with React and Node.js.",
     },
     "/about-me": {
       title: "About Diogo Ataide | Software Engineer",
