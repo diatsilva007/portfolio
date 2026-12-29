@@ -14,7 +14,6 @@ import TestimonialsSection from "./components/TestimonialsSection.jsx";
 import AboutSection from "./components/AboutSection.jsx";
 import ContactSection from "./components/ContactSection.jsx";
 import Footer from "./components/Footer.jsx";
-import BackToTop from "./components/BackToTop.jsx";
 import CookieConsent from "./components/CookieConsent.jsx";
 import PageTransition from "./components/PageTransition.jsx";
 import WhatsAppFloat from "./components/WhatsAppFloat.jsx";
@@ -221,7 +220,6 @@ const App = () => {
         </Routes>
       </AnimatePresence>
       <Footer />
-      <BackToTop />
       <WhatsAppFloat />
       <CookieConsent />
     </>
