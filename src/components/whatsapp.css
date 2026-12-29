@@ -14,13 +14,6 @@
   --wh-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
 
-/* Quando a página estiver scrolled (classe adicionada em body pelo App),
-   sobe o botão para ficar acima do BackToTop evitando sobreposição */
-/* 70px (BackToTop bottom) + 50px (BackToTop height) + 30px gap = 150px */
-body.scrolled .whatsapp-wrapper {
-  bottom: 150px;
-}
-
 .whatsapp-float {
   --size: 56px;
   width: var(--size);
@@ -40,6 +33,13 @@ body.scrolled .whatsapp-wrapper {
   font-size: 22px;
   padding: 0;
   border: none;
+  cursor: pointer;
+}
+
+.whatsapp-float--top {
+  background: linear-gradient(135deg, var(--main-color), rgba(0, 238, 255, 0.8));
+  color: var(--bg-color-01);
+  font-size: 24px;
 }
 
 .whatsapp-float:hover,
