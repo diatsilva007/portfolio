@@ -33,15 +33,18 @@ const BackToTop = () => {
   };
 
   return (
-    <div
-      className="back-to-top"
+    <button
+      type="button"
+      className="whatsapp-float whatsapp-float--top"
       onClick={scrollToTop}
       title={t("back-to-top")}
       aria-label={t("back-to-top")}
     >
       <i className="bx bx-up-arrow-alt" aria-hidden="true"></i>
-      <span className="sr-only">{t("back-to-top")}</span>
-    </div>
+      <span className="wh-tooltip" role="tooltip">
+        {t("back-to-top")}
+      </span>
+    </button>
   );
 };
 
