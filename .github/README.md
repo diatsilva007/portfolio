@@ -1,197 +1,98 @@
-<div align="center">
+# Portfólio pessoal — Diogo Ataide
 
-# 💼 Portfólio Pessoal – Diogo Ataide
+Portfólio de [Diogo Ataide](https://github.com/diatsilva007) com apresentação profissional, projetos, serviços e formas de contato.
 
-[![Deploy](https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel)](https://www.diogoataide.dev)
-[![GitHub Stars](https://img.shields.io/github/stars/diatsilva007/portfolio?style=social)](https://github.com/diatsilva007/portfolio/stargazers)
-[![Last Commit](https://img.shields.io/github/last-commit/diatsilva007/portfolio)](https://github.com/diatsilva007/portfolio/commits)
-[![Repo Size](https://img.shields.io/github/repo-size/diatsilva007/portfolio)](https://github.com/diatsilva007/portfolio)
-[![Issues](https://img.shields.io/github/issues/diatsilva007/portfolio)](https://github.com/diatsilva007/portfolio/issues)
-[![Pull Requests](https://img.shields.io/github/issues-pr/diatsilva007/portfolio)](https://github.com/diatsilva007/portfolio/pulls)
-[![Language](https://img.shields.io/github/languages/top/diatsilva007/portfolio)](https://github.com/diatsilva007/portfolio)
-[![Hits](https://hits.sh/github.com/diatsilva007/portfolio.svg)](https://hits.sh/github.com/diatsilva007/portfolio/)
+O endereço indicado no projeto é [diogoataide.dev](https://www.diogoataide.dev/). A disponibilidade da versão publicada não foi verificada nesta revisão.
 
-> Projeto de portfólio pessoal desenvolvido por [Diogo](https://br.linkedin.com/in/diatsilva/pt), Software Engineer, com foco em Full Stack.
+![Apresentação do portfólio](../docs/README%20files/portfolio-apresentation.gif)
 
----
+## Funcionalidades
 
-</div>
+- Página inicial com apresentação, serviços, projetos, depoimentos e contato.
+- Páginas de apresentação, serviços de desenvolvimento e política de privacidade.
+- Seleção de idioma português ou inglês, com preferência salva no navegador.
+- Carrossel de projetos, animações e opções de download de currículo em português e inglês.
+- Formulário de contato enviado ao Formspree e botão para iniciar uma conversa pelo WhatsApp.
+- Banner de preferências de cookies e metadados de SEO atualizados por rota e idioma.
 
-## 📌 Visão Geral
+O widget Tawk.to está comentado no HTML e não deve ser considerado um chat ativo. As opções de analytics e marketing do banner são pontos de integração: o código atual não carrega essas ferramentas ao selecioná-las.
 
-Este repositório contém o código-fonte do meu portfólio pessoal, onde apresento meus projetos, habilidades e experiências profissionais. O objetivo é fornecer uma visão clara e organizada do meu trabalho como desenvolvedor.
+## Tecnologias
 
----
+- React 18, React Router e Vite.
+- JavaScript, JSX e CSS.
+- i18next e react-i18next para traduções.
+- Framer Motion e AOS para animações; Swiper para o carrossel.
+- DOMPurify para sanitização do HTML usado no rodapé.
 
-## 🚀 Tecnologias Utilizadas
+O projeto também carrega recursos externos, incluindo ícones e partículas, a partir de CDNs.
 
-### Frontend
+## Estrutura
 
-- **React 18** – Biblioteca para construção de interfaces de usuário
-- **Vite** – Build tool rápida e moderna
-- **Styled Components** – CSS-in-JS para estilização de componentes
-- **Framer Motion** – Biblioteca de animações para React
-- **React i18next** – Internacionalização (PT/EN)
+- [`src/App.jsx`](../src/App.jsx): rotas e composição das páginas.
+- [`src/components/`](../src/components/): seções e componentes da interface.
+- [`src/pages/`](../src/pages/): páginas de serviços, apresentação e privacidade.
+- [`src/css/`](../src/css/): estilos.
+- [`translations/`](../translations/): textos em português e inglês.
+- [`public/`](../public/): arquivos públicos, incluindo imagens e currículos.
+- [`img/`](../img/) e [`js/`](../js/): imagens e scripts existentes no repositório, incluindo arquivos legados.
+- [`scripts/`](../scripts/): script demonstrativo de formatação de mensagem para WhatsApp.
 
-### UI/UX
+## Executar localmente
 
-- **Swiper.js** – Carrossel touch-friendly para portfolio
-- **Particles.js** – Efeitos de partículas interativas
-- **Boxicons & Font Awesome** – Ícones modernos
-- **Design Responsivo** – Mobile-first com breakpoints otimizados
+É necessário ter Node.js e npm instalados. O Vite usado no projeto requer Node.js 18.x ou 20.0.0 e versões posteriores; confira também os requisitos das demais dependências.
 
-### Ferramentas & Deploy
+Na raiz do repositório:
 
-- **Vercel** – Hospedagem e deploy contínuo
-- **Git & GitHub** – Controle de versão
-- **Tawk.to** – Chat ao vivo para contato
-
----
-
-### 🖼️ Preview do Portfólio
-
-<div align="center">
-  <img src="https://github.com/diatsilva007/portfolio/blob/main/docs/README%20files/portfolio-apresentation.gif" alt="Apresentação do Portfólio" width="100%" height="100%"/>
-</div>
-
-> Interface limpa, responsiva e moderna — React + Vite
-
----
-
-## ✨ Features
-
-- 🌐 **Multilíngue** – Suporte para Português e Inglês
-- 📱 **100% Responsivo** – Otimizado para mobile, tablet e desktop
-- ⚡ **Performance** – Build otimizado com Vite
-- 🎨 **Animações Suaves** – Framer Motion para transições elegantes
-- 💬 **Chat ao Vivo** – Integração com Tawk.to
-- 🎭 **Carrossel Touch** – Navegação intuitiva no portfolio
-- 🌙 **Tema Escuro** – Design moderno com paleta dark
-- 📥 **Download de Currículo** – PDF disponível para download
-
----
-
-## 🖥️ Visualização
-
-Acesse a versão online do portfólio:
-
-👉 [https://www.diogoataide.dev](https://www.diogoataide.dev)
-
----
-
-## ⚙️ Como Rodar Localmente
-
-1. **Clone o repositório:**
-
-   ```bash
-   git clone https://github.com/diatsilva007/portfolio.git
-   ```
-
-2. **Acesse o diretório do projeto:**
-
-   ```bash
-   cd portfolio
-   ```
-
-3. **Instale as dependências:**
-
-   ```bash
-   npm install
-   ```
-
-4. **Execute o projeto em modo de desenvolvimento:**
-
-   ```bash
-   npm run dev
-   ```
-
-5. **Acesse no navegador:**
-
-   ```
-   http://localhost:5173
-   ```
-
-## 📂 Estrutura do Projeto
-
-```
-|—— .github
-|    |—— README.md
-|—— css
-|    |—— about_me.css
-|    |—— my_services_full_stack_development.css
-|    |—— my_services_mobile_development.css
-|    |—— my_services_web_development.css
-|    |—— style.css
-|—— docs
-|    |—— icons
-|        |—— portfolio-profissional.png
-|        |—— portfolio.png
-|        |—— portfolio2.png
-|    |—— README files
-|        |—— portfolio-apresentation.gif
-|    |—— Resume - Diogo.pdf
-|—— img
-|    |—— barberdev;.png
-|    |—— burguer.jpg
-|    |—— chale-hotel.png
-|    |—— chale-hotel2.jpg
-|    |—— Chalé-hotel.jpg
-|    |—— dietaAI.png
-|    |—— finans.png
-|    |—— finas-easy.png
-|    |—— hamburgueria.png
-|    |—— mario.png
-|    |—— mario2.png
-|    |—— Monalisa.jpg
-|    |—— museu-nacional.png
-|    |—— portfolio 1.jpg
-|    |—— portfolio 2.jpg
-|    |—— portfolio 3.jpg
-|    |—— portfolio 4.jpg
-|    |—— portfolio 5.jpg
-|    |—— portfolio 6.jpg
-|    |—— profile-pic.png
-|    |—— profile.png
-|    |—— spotify.png
-|    |—— spotify2.jpg
-|    |—— The Super Mario Bros_ Movie (2023).jpg
-|—— index
-|    |—— about_me.html
-|    |—— my_services_full_stack_development.html
-|    |—— my_services_mobile_development.html
-|    |—— my_services_web_development.html
-|—— index.html
-|—— js
-|    |—— about_me.js
-|    |—— my_services_full_stack_development.js
-|    |—— my_services_mobile_development.js
-|    |—— my_services_web_development.js
-|    |—— script.js
-|—— translations
-|    |—— en.json
-|    |—— pt.json
+```bash
+npm install
+npm run dev
 ```
 
-## 📈 Status do Projeto
+Abra a URL apresentada pelo Vite, normalmente `http://localhost:5173`. Não é necessário configurar variáveis de ambiente para iniciar a interface.
 
-Projeto em constante evolução. Novas funcionalidades e melhorias estão sendo implementadas regularmente.
+Para gerar e visualizar o build local:
 
----
+```bash
+npm run build
+npm run preview
+```
 
-## 🤝 Contribuições
+O build é gerado em `dist/`. O preview não substitui uma verificação no ambiente de hospedagem.
 
-Contribuições são bem-vindas! Se você deseja sugerir melhorias ou corrigir algo, sinta-se à vontade para abrir uma issue ou enviar um pull request.
+## Configuração e integrações
 
----
+| Item | Comportamento atual |
+| --- | --- |
+| Formspree | O endereço do formulário está definido diretamente no componente de contato. O envio depende do serviço externo e da configuração da conta. |
+| `VITE_WHATSAPP_WEBHOOK` | Variável opcional usada no frontend para enviar os dados preenchidos no fluxo do WhatsApp a um webhook. Sem ela, o envio ao webhook é ignorado. |
+| `VITE_FORMSPREE_FORM_ID` | Aparece em `.env.example`, mas não é lida pelo código atual; defini-la não altera o destino do formulário. |
 
-<div align="center">
-  
-# Feito com 💙
-| [<img src="https://avatars.githubusercontent.com/u/143373573?v=4" width="100" height="100"><br><sub>Diogo Ataide</sub>](https://github.com/diatsilva007)
-| :---: |
+Variáveis `VITE_` são expostas ao código executado no navegador: não coloque segredos nelas. Para testar contato e webhook, use dados fictícios e confirme antes o destino, pois as ações podem enviar informações a serviços externos.
 
- <p><img src="http://img.shields.io/static/v1?label=STATUS&message=CONCLUIDO&color=GREEN&style=for-the-badge"/></p>
- 
- # 🙅‍♂️
- 
- </div>
+O arquivo [`vercel.json`](../vercel.json) contém redirecionamento de `/index.html` para `/` e uma regra de reescrita para a aplicação. Isso não comprova o estado atual do deploy nem valida a configuração de outros provedores. Em outra hospedagem, configure o atendimento das rotas da aplicação conforme a plataforma.
+
+## Verificações
+
+O `package.json` disponibiliza `dev`, `build` e `preview`; não há scripts de lint ou de testes automatizados configurados.
+
+O comando abaixo imprime exemplos de formatação de mensagens:
+
+```bash
+node scripts/whatsapp-format-test.mjs
+```
+
+Trata-se de um script demonstrativo, sem asserções, que mantém sua própria implementação de formatação; sua saída não comprova o funcionamento do componente da interface.
+
+## Privacidade e limitações
+
+- O formulário envia os dados informados ao Formspree. O fluxo do WhatsApp salva dados e metadados da interação no `localStorage` e pode enviá-los ao webhook configurado; revise destino, retenção e tratamento desses dados.
+- O banner salva preferências no navegador, mas recursos externos já são carregados pelo HTML. As preferências e a [política de privacidade](../src/pages/PrivacyPolicy.jsx) devem ser revisadas em conjunto com os serviços efetivamente utilizados.
+- A configuração do Vite define alguns cabeçalhos para o servidor de desenvolvimento; não é evidência de que estejam presentes na hospedagem. O [guia de segurança](SECURITY.md) contém recomendações e afirmações que precisam de revisão antes de serem consideradas controles implantados.
+- Funcionalidade, acessibilidade e comportamento em dispositivos e integrações externas devem ser verificados no ambiente de destino; não há garantia de cobertura automatizada.
+
+## Contribuições
+
+Sugestões e correções podem ser enviadas por issue ou pull request. Descreva o objetivo e as verificações realizadas.
+
+Autoria: [Diogo Ataide](https://github.com/diatsilva007) · [LinkedIn](https://www.linkedin.com/in/diatsilva/)
