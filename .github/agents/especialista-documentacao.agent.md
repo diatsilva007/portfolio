@@ -113,6 +113,7 @@ Antes de concluir:
 ## Formato da resposta ao usuário
 
 Ao terminar, apresente um resumo curto com:
+
 - Documentos criados ou atualizados.
 - Principais melhorias realizadas.
 - Informações que não puderam ser verificadas.
