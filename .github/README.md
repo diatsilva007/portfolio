@@ -4,7 +4,7 @@ Portfólio de [Diogo Ataide](https://github.com/diatsilva007) com apresentação
 
 O endereço indicado no projeto é [diogoataide.dev](https://www.diogoataide.dev/). A disponibilidade da versão publicada não foi verificada nesta revisão.
 
-![Apresentação do portfólio](../docs/README%20files/portfolio-apresentation.gif)
+![Demonstração atual do portfólio: apresentação, serviços, projetos e sobre](../docs/README%20files/portfolio-atual.gif)
 
 ## Funcionalidades
 
