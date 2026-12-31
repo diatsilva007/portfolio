@@ -84,6 +84,14 @@ node scripts/whatsapp-format-test.mjs
 
 Trata-se de um script demonstrativo, sem asserções, que mantém sua própria implementação de formatação; sua saída não comprova o funcionamento do componente da interface.
 
+## Documentação do projeto
+
+- [Estado do projeto](../docs/PROJECT_STATUS.md)
+- [Roadmap](../docs/ROADMAP.md)
+- [Histórico de alterações](../docs/CHANGELOG.md)
+- [Segurança e privacidade](../docs/SECURITY-PRIVACY.md)
+- [Arquitetura](../docs/ARCHITECTURE.md)
+
 ## Privacidade e limitações
 
 - O formulário envia os dados informados ao Formspree. O fluxo do WhatsApp salva dados e metadados da interação no `localStorage` e pode enviá-los ao webhook configurado; revise destino, retenção e tratamento desses dados.
