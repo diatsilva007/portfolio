@@ -1,0 +1,23 @@
+# Histórico de alterações
+
+As datas abaixo são datas dos commits locais inspecionados, não datas comprovadas de publicação. O histórico é seletivo e descreve mudanças relevantes; o estado atual deve ser conferido no código e em [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## 2026-12-08
+
+- Atualização de conteúdo e apresentação do projeto Saborê no portfólio. Evidências: commits `785a0c6` e `3ded1f7`.
+
+## 2026-12-28
+
+- Inclusão de gerenciamento de SEO por rota e idioma e redirecionamento de `/index.html`; atualização posterior de títulos e descrições. Evidências: commits `1eb4912`, `f4de4c6` e `c273698`.
+
+## 2026-12-31
+
+- Evolução visual e responsiva do formulário, validação local, labels, mensagens associadas aos campos, estados ARIA e foco no primeiro erro. Evidências no código atual e nos commits `8ca1f07` e `3e37567`.
+- Inclusão de textos de labels e validação em português e inglês. Evidência: commit `3045593` e arquivos de tradução atuais.
+- Controle de carregamento ligado à requisição, trava por instância, campos desabilitados, limpeza imediata após sucesso e preservação dos dados em falhas HTTP ou de rede. O botão passou a receber estado e texto de carregamento; mensagens de status foram ampliadas em ambos os idiomas. Evidências: commits `70076c4`, `33fdea0` e `06b77c2`, além do código atual.
+
+Conforme o histórico da tarefa, o build e cenários simulados foram validados anteriormente. Não há aqui registro reproduzível dessa execução; ela não foi repetida nesta atualização documental. Envio real ao Formspree, teste completo com leitor de tela, navegação durante envio e recuperação de espera prolongada permanecem não comprovados.
+
+## Documentação atual
+
+Em 31/12/2026, foi registrada a presente organização documental: estado, arquitetura, privacidade e segurança, histórico e roadmap. Ela não altera funcionalidades nem significa que as tarefas pendentes foram implementadas.
