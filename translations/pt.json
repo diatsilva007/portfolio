@@ -328,6 +328,7 @@
   "whatsapp-example-subject": "Ex: Orçamento",
   "whatsapp-modal-helper": "Opcional — preencha para se identificar ou pule para enviar uma mensagem rápida.",
   "whatsapp-modal-sending": "Abrindo WhatsApp...",
+  "whatsapp-popup-blocked": "Não foi possível abrir o WhatsApp. Permita pop-ups e tente novamente.",
   "whatsapp-modal-require-one": "Preencha pelo menos um campo ou use 'Pular' para enviar uma mensagem rápida.",
   "whatsapp-modal-close": "Fechar",
   "whatsapp-tail-subject-prefix": "Gostaria de conversar sobre",

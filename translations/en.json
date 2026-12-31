@@ -329,6 +329,7 @@
   "whatsapp-example-subject": "Eg: Quote request",
   "whatsapp-modal-helper": "Optional — fill to identify yourself or skip to send a quick message.",
   "whatsapp-modal-sending": "Opening WhatsApp...",
+  "whatsapp-popup-blocked": "Could not open WhatsApp. Allow pop-ups and try again.",
   "whatsapp-modal-require-one": "Fill at least one field or use 'Skip' to send a quick message.",
   "whatsapp-modal-close": "Close",
   "whatsapp-tail-subject-prefix": "I'd like to discuss",
