@@ -8,8 +8,10 @@ import "./ContactSection.css";
 
 const ContactSection = () => {
   const formRef = useRef(null);
+  const submittingRef = useRef(false);
   const { t } = useTranslation();
-  const [formStatus, setFormStatus] = useState(null); // 'success', 'error', null
+  const [formStatus, setFormStatus] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [phone, setPhone] = useState("");
   const [validationErrors, setValidationErrors] = useState({});
   const [touchedFields, setTouchedFields] = useState({});
@@ -109,6 +111,8 @@ const ContactSection = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submittingRef.current) return;
+    setFormStatus(null);
 
     // Marca todos os campos como tocados
     const allFields = ["name", "email", "phone", "subject", "message"];
@@ -129,40 +133,40 @@ const ContactSection = () => {
         ...Object.fromEntries(allFields.map((field) => [field, undefined])),
         ...allErrors,
       });
-      setFormStatus("error");
+      setFormStatus("validation-error");
       setFocusField(allFields.find((field) => allErrors[field]));
-      setTimeout(() => setFormStatus(null), 3000);
       return;
     }
 
-    // Submete o formulário
+    submittingRef.current = true;
+    setIsSubmitting(true);
+    let response;
     try {
-      const response = await fetch(e.target.action, {
+      response = await fetch(e.target.action, {
         method: "POST",
         body: formData,
         headers: {
           Accept: "application/json",
         },
       });
-
-      if (response.ok) {
-        setFormStatus("success");
-        setTimeout(() => {
-          if (formRef.current) {
-            formRef.current.reset();
-            setValidationErrors({});
-            setTouchedFields({});
-            setFormStatus(null);
-          }
-        }, 3000);
-      } else {
-        setFormStatus("error");
-        setTimeout(() => setFormStatus(null), 3000);
-      }
-    } catch (error) {
-      setFormStatus("error");
-      setTimeout(() => setFormStatus(null), 3000);
+    } catch {
+      setFormStatus("network-error");
+      return;
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
     }
+
+    if (!response.ok) {
+      setFormStatus("http-error");
+      return;
+    }
+
+    formRef.current?.reset();
+    setPhone("");
+    setValidationErrors({});
+    setTouchedFields({});
+    setFormStatus("success");
   };
 
   const getFieldStatus = (fieldName) => {
@@ -203,6 +207,7 @@ const ContactSection = () => {
               id="name"
               name="name"
               required
+              disabled={isSubmitting}
               aria-invalid={getFieldStatus("name") === "error"}
               aria-describedby={
                 getFieldStatus("name") === "error"
@@ -240,6 +245,7 @@ const ContactSection = () => {
               id="email"
               name="email"
               required
+              disabled={isSubmitting}
               aria-invalid={getFieldStatus("email") === "error"}
               aria-describedby={
                 getFieldStatus("email") === "error"
@@ -277,6 +283,7 @@ const ContactSection = () => {
             <PhoneInput
               defaultCountry="br"
               value={phone}
+              disabled={isSubmitting}
               onChange={(phone) => {
                 setPhone(phone);
                 handleFieldChange({ target: { name: "phone", value: phone } });
@@ -320,6 +327,7 @@ const ContactSection = () => {
               id="subject"
               name="subject"
               required
+              disabled={isSubmitting}
               aria-invalid={getFieldStatus("subject") === "error"}
               aria-describedby={
                 getFieldStatus("subject") === "error"
@@ -356,6 +364,7 @@ const ContactSection = () => {
               id="message"
               name="message"
               required
+              disabled={isSubmitting}
               aria-invalid={getFieldStatus("message") === "error"}
               aria-describedby={
                 getFieldStatus("message") === "error"
@@ -397,10 +406,15 @@ const ContactSection = () => {
         </div>
 
         <div role="status" aria-live="polite" aria-atomic="true">
+          {isSubmitting && (
+            <span className="sr-only">{t("form-status-sending")}</span>
+          )}
           <AnimatePresence>
             {formStatus && (
               <motion.div
-                className={`form-status-message ${formStatus}`}
+                className={`form-status-message ${
+                  formStatus === "success" ? "success" : "error"
+                }`}
                 initial={{ opacity: 0, scale: 0.8, y: -20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.8, y: -20 }}
@@ -438,7 +452,7 @@ const ContactSection = () => {
                       <line x1="12" y1="8" x2="12" y2="12"></line>
                       <line x1="12" y1="16" x2="12.01" y2="16"></line>
                     </svg>
-                    <span>{t("form-status-error")}</span>
+                    <span>{t(`form-status-${formStatus}`)}</span>
                   </>
                 )}
               </motion.div>
@@ -448,6 +462,9 @@ const ContactSection = () => {
 
         <LoadButton
           type="submit"
+          isLoading={isSubmitting}
+          disabled={isSubmitting}
+          loadingText={t("form-status-sending")}
           data-translate="send"
           data-aos="zoom-in"
           data-aos-delay="800"
