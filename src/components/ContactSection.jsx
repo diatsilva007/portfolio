@@ -13,6 +13,7 @@ const ContactSection = () => {
   const [phone, setPhone] = useState("");
   const [validationErrors, setValidationErrors] = useState({});
   const [touchedFields, setTouchedFields] = useState({});
+  const [focusField, setFocusField] = useState(null);
 
   // Reseta o formulário quando o componente é montado (volta para a página)
   useEffect(() => {
@@ -25,53 +26,60 @@ const ContactSection = () => {
     }
   }, []);
 
+  useEffect(() => {
+    if (focusField) {
+      formRef.current?.elements.namedItem(focusField)?.focus();
+      setFocusField(null);
+    }
+  }, [focusField]);
+
   const validateField = (name, value) => {
     const errors = {};
 
     switch (name) {
       case "name":
         if (!value.trim()) {
-          errors.name = "Nome é obrigatório";
+          errors.name = "form-error-name-required";
         } else if (value.trim().length < 3) {
-          errors.name = "Nome deve ter pelo menos 3 caracteres";
+          errors.name = "form-error-name-length";
         }
         break;
 
       case "email":
         if (!value.trim()) {
-          errors.email = "Email é obrigatório";
+          errors.email = "form-error-email-required";
         } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-          errors.email = "Email inválido";
+          errors.email = "form-error-email-invalid";
         }
         break;
 
       case "phone":
         if (!value.trim()) {
-          errors.phone = "Telefone é obrigatório";
+          errors.phone = "form-error-phone-required";
         } else {
           // Remove todos os caracteres não numéricos para validação
           const digitsOnly = value.replace(/\D/g, "");
 
           // Aceita formatos internacionais: mínimo 7 dígitos
           if (digitsOnly.length < 7) {
-            errors.phone = "Telefone inválido";
+            errors.phone = "form-error-phone-invalid";
           }
         }
         break;
 
       case "subject":
         if (!value.trim()) {
-          errors.subject = "Assunto é obrigatório";
+          errors.subject = "form-error-subject-required";
         } else if (value.trim().length < 5) {
-          errors.subject = "Assunto deve ter pelo menos 5 caracteres";
+          errors.subject = "form-error-subject-length";
         }
         break;
 
       case "message":
         if (!value.trim()) {
-          errors.message = "Mensagem é obrigatória";
+          errors.message = "form-error-message-required";
         } else if (value.trim().length < 10) {
-          errors.message = "Mensagem deve ter pelo menos 10 caracteres";
+          errors.message = "form-error-message-length";
         }
         break;
 
@@ -95,6 +103,7 @@ const ContactSection = () => {
 
   const handleFieldBlur = (e) => {
     const { name } = e.target;
+    handleFieldChange(e);
     setTouchedFields((prev) => ({ ...prev, [name]: true }));
   };
 
@@ -116,8 +125,12 @@ const ContactSection = () => {
     });
 
     if (Object.keys(allErrors).length > 0) {
-      setValidationErrors(allErrors);
+      setValidationErrors({
+        ...Object.fromEntries(allFields.map((field) => [field, undefined])),
+        ...allErrors,
+      });
       setFormStatus("error");
+      setFocusField(allFields.find((field) => allErrors[field]));
       setTimeout(() => setFormStatus(null), 3000);
       return;
     }
@@ -153,7 +166,12 @@ const ContactSection = () => {
   };
 
   const getFieldStatus = (fieldName) => {
-    if (!touchedFields[fieldName]) return "";
+    if (
+      !touchedFields[fieldName] ||
+      !Object.prototype.hasOwnProperty.call(validationErrors, fieldName)
+    ) {
+      return "";
+    }
     return validationErrors[fieldName] ? "error" : "success";
   };
 
@@ -178,11 +196,19 @@ const ContactSection = () => {
         noValidate
       >
         <div className="input-group" data-aos="fade-right" data-aos-delay="300">
+          <label htmlFor="name">{t("form-label-name")}</label>
           <div className={`input-box ${getFieldStatus("name")}`}>
             <input
               type="text"
               id="name"
               name="name"
+              required
+              aria-invalid={getFieldStatus("name") === "error"}
+              aria-describedby={
+                getFieldStatus("name") === "error"
+                  ? "contact-name-error"
+                  : undefined
+              }
               placeholder={t("form-placeholder-name")}
               onChange={handleFieldChange}
               onBlur={handleFieldBlur}
@@ -193,24 +219,33 @@ const ContactSection = () => {
           <AnimatePresence>
             {touchedFields.name && validationErrors.name && (
               <motion.span
+                id="contact-name-error"
                 className="form-message error-message"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
               >
-                {validationErrors.name}
+                {t(validationErrors.name)}
               </motion.span>
             )}
           </AnimatePresence>
         </div>
 
         <div className="input-group" data-aos="fade-right" data-aos-delay="400">
+          <label htmlFor="email">{t("form-label-email")}</label>
           <div className={`input-box ${getFieldStatus("email")}`}>
             <input
               type="email"
               id="email"
               name="email"
+              required
+              aria-invalid={getFieldStatus("email") === "error"}
+              aria-describedby={
+                getFieldStatus("email") === "error"
+                  ? "contact-email-error"
+                  : undefined
+              }
               placeholder={t("form-placeholder-email")}
               onChange={handleFieldChange}
               onBlur={handleFieldBlur}
@@ -221,19 +256,21 @@ const ContactSection = () => {
           <AnimatePresence>
             {touchedFields.email && validationErrors.email && (
               <motion.span
+                id="contact-email-error"
                 className="form-message error-message"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
               >
-                {validationErrors.email}
+                {t(validationErrors.email)}
               </motion.span>
             )}
           </AnimatePresence>
         </div>
 
         <div className="input-group" data-aos="fade-right" data-aos-delay="500">
+          <label htmlFor="phone">{t("form-label-phone")}</label>
           <div
             className={`input-box phone-input-box ${getFieldStatus("phone")}`}
           >
@@ -244,10 +281,16 @@ const ContactSection = () => {
                 setPhone(phone);
                 handleFieldChange({ target: { name: "phone", value: phone } });
               }}
-              onBlur={() => handleFieldBlur({ target: { name: "phone" } })}
+              onBlur={handleFieldBlur}
               inputProps={{
+                id: "phone",
                 name: "phone",
                 required: true,
+                "aria-invalid": getFieldStatus("phone") === "error",
+                "aria-describedby":
+                  getFieldStatus("phone") === "error"
+                    ? "contact-phone-error"
+                    : undefined,
                 placeholder: t("form-placeholder-phone"),
               }}
             />
@@ -256,24 +299,33 @@ const ContactSection = () => {
           <AnimatePresence>
             {touchedFields.phone && validationErrors.phone && (
               <motion.span
+                id="contact-phone-error"
                 className="form-message error-message"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
               >
-                {validationErrors.phone}
+                {t(validationErrors.phone)}
               </motion.span>
             )}
           </AnimatePresence>
         </div>
 
         <div className="input-group" data-aos="fade-right" data-aos-delay="600">
+          <label htmlFor="subject">{t("form-label-subject")}</label>
           <div className={`input-box ${getFieldStatus("subject")}`}>
             <input
               type="text"
               id="subject"
               name="subject"
+              required
+              aria-invalid={getFieldStatus("subject") === "error"}
+              aria-describedby={
+                getFieldStatus("subject") === "error"
+                  ? "contact-subject-error"
+                  : undefined
+              }
               placeholder={t("form-placeholder-subject")}
               onChange={handleFieldChange}
               onBlur={handleFieldBlur}
@@ -284,23 +336,32 @@ const ContactSection = () => {
           <AnimatePresence>
             {touchedFields.subject && validationErrors.subject && (
               <motion.span
+                id="contact-subject-error"
                 className="form-message error-message"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
               >
-                {validationErrors.subject}
+                {t(validationErrors.subject)}
               </motion.span>
             )}
           </AnimatePresence>
         </div>
 
         <div className="input-group" data-aos="fade-up" data-aos-delay="700">
+          <label htmlFor="message">{t("form-label-message")}</label>
           <div className={`input-box ${getFieldStatus("message")}`}>
             <textarea
               id="message"
               name="message"
+              required
+              aria-invalid={getFieldStatus("message") === "error"}
+              aria-describedby={
+                getFieldStatus("message") === "error"
+                  ? "contact-message-error"
+                  : undefined
+              }
               rows="5"
               placeholder={t("form-placeholder-message")}
               onChange={handleFieldChange}
@@ -312,13 +373,14 @@ const ContactSection = () => {
           <AnimatePresence>
             {touchedFields.message && validationErrors.message && (
               <motion.span
+                id="contact-message-error"
                 className="form-message error-message"
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
               >
-                {validationErrors.message}
+                {t(validationErrors.message)}
               </motion.span>
             )}
           </AnimatePresence>
@@ -334,55 +396,55 @@ const ContactSection = () => {
           />
         </div>
 
-        <AnimatePresence>
-          {formStatus && (
-            <motion.div
-              className={`form-status-message ${formStatus}`}
-              initial={{ opacity: 0, scale: 0.8, y: -20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.8, y: -20 }}
-              transition={{ duration: 0.3, type: "spring" }}
-            >
-              {formStatus === "success" ? (
-                <>
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span>Mensagem enviada com sucesso!</span>
-                </>
-              ) : (
-                <>
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="8" x2="12" y2="12"></line>
-                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                  </svg>
-                  <span>
-                    Erro ao enviar. Verifique os campos e tente novamente.
-                  </span>
-                </>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <AnimatePresence>
+            {formStatus && (
+              <motion.div
+                className={`form-status-message ${formStatus}`}
+                initial={{ opacity: 0, scale: 0.8, y: -20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.8, y: -20 }}
+                transition={{ duration: 0.3, type: "spring" }}
+              >
+                {formStatus === "success" ? (
+                  <>
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>{t("form-status-success")}</span>
+                  </>
+                ) : (
+                  <>
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <span>{t("form-status-error")}</span>
+                  </>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
 
         <LoadButton
           type="submit"
