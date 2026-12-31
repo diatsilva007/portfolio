@@ -1,6 +1,6 @@
 # Histórico de alterações
 
-As datas abaixo são datas dos commits locais inspecionados, não datas comprovadas de publicação. O histórico é seletivo e descreve mudanças relevantes; o estado atual deve ser conferido no código e em [PROJECT_STATUS.md](PROJECT_STATUS.md).
+As datas das entradas com commits são datas dos commits locais inspecionados, não datas comprovadas de publicação. Outras alterações locais são identificadas como tal. O histórico é seletivo; o estado atual deve ser conferido no código e em [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## 2026-12-08
 
@@ -15,6 +15,7 @@ As datas abaixo são datas dos commits locais inspecionados, não datas comprova
 - Evolução visual e responsiva do formulário, validação local, labels, mensagens associadas aos campos, estados ARIA e foco no primeiro erro. Evidências no código atual e nos commits `8ca1f07` e `3e37567`.
 - Inclusão de textos de labels e validação em português e inglês. Evidência: commit `3045593` e arquivos de tradução atuais.
 - Controle de carregamento ligado à requisição, trava por instância, campos desabilitados, limpeza imediata após sucesso e preservação dos dados em falhas HTTP ou de rede. O botão passou a receber estado e texto de carregamento; mensagens de status foram ampliadas em ambos os idiomas. Evidências: commits `70076c4`, `33fdea0` e `06b77c2`, além do código atual.
+- Alteração local: simplificação do WhatsApp, removendo novas gravações de leads, eventos de WhatsApp no `dataLayer`, coleta de metadados e envio a webhook. O modal mantém as opções e idiomas, limpa os campos ao fechar e avisa quando a abertura é bloqueada. O build e cenários com Chrome headless foram verificados localmente, com abertura interceptada e sem requisições externas; isso não comprova envio ou entrega. Registros antigos não são excluídos automaticamente.
 
 Conforme o histórico da tarefa, o build e cenários simulados foram validados anteriormente. Não há aqui registro reproduzível dessa execução; ela não foi repetida nesta atualização documental. Envio real ao Formspree, teste completo com leitor de tela, navegação durante envio e recuperação de espera prolongada permanecem não comprovados.
 
