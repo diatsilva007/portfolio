@@ -20,10 +20,10 @@ Nenhuma tarefa classificada como P0 com as evidências disponíveis nesta inspe�
 
 ### PRIV-02 — Minimizar dados do WhatsApp
 
-- **Prioridade / status:** P1 / TODO.
-- **Descrição:** avaliar `wh_leads`, dados em `dataLayer`, parâmetros de URL e webhook opcional, incluindo retenção e falhas. No envio com detalhes, uma requisição pendente ao webhook configurado pode atrasar ou impedir a abertura do WhatsApp e manter os botões desabilitados; a configuração real ainda precisa ser confirmada.
+- **Prioridade / status:** P1 / IN_REVIEW.
+- **Descrição:** o código atual deixou de gravar `wh_leads`, publicar eventos de WhatsApp no `dataLayer` e enviar dados a webhook; a abertura passou a ser direta, com aviso quando bloqueada. Registros históricos e a versão publicada ainda exigem verificação.
 - **Arquivos:** [`WhatsAppFloat.jsx`](../src/components/WhatsAppFloat.jsx), [SECURITY-PRIVACY.md](SECURITY-PRIVACY.md).
-- **Conclusão:** necessidade e destinatários de cada dado justificados; estratégia de minimização, retenção e exclusão aprovada e verificada; timeout, recuperação e feedback ao usuário avaliados para requisições pendentes ao webhook, com o comportamento resultante verificado.
+- **Conclusão:** minimização e fluxos verificados; estratégia para retenção e exclusão dos dados históricos aprovada; versão publicada verificada quando houver deploy autorizado. No código atual, a remoção do webhook elimina a espera por essa requisição; o aviso e a recuperação de bloqueio de pop-up foram verificados por simulação.
 - **Dependências:** decisões de PRIV-01.
 
 ### SEC-01 — Revisar controles e reporte de segurança
