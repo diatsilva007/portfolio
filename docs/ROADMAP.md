@@ -21,9 +21,9 @@ Nenhuma tarefa classificada como P0 com as evidências disponíveis nesta inspe�
 ### PRIV-02 — Minimizar dados do WhatsApp
 
 - **Prioridade / status:** P1 / TODO.
-- **Descrição:** avaliar `wh_leads`, dados em `dataLayer`, parâmetros de URL e webhook opcional, incluindo retenção e falhas.
+- **Descrição:** avaliar `wh_leads`, dados em `dataLayer`, parâmetros de URL e webhook opcional, incluindo retenção e falhas. No envio com detalhes, uma requisição pendente ao webhook configurado pode atrasar ou impedir a abertura do WhatsApp e manter os botões desabilitados; a configuração real ainda precisa ser confirmada.
 - **Arquivos:** [`WhatsAppFloat.jsx`](../src/components/WhatsAppFloat.jsx), [SECURITY-PRIVACY.md](SECURITY-PRIVACY.md).
-- **Conclusão:** necessidade e destinatários de cada dado justificados; estratégia de minimização, retenção e exclusão aprovada e verificada.
+- **Conclusão:** necessidade e destinatários de cada dado justificados; estratégia de minimização, retenção e exclusão aprovada e verificada; timeout, recuperação e feedback ao usuário avaliados para requisições pendentes ao webhook, com o comportamento resultante verificado.
 - **Dependências:** decisões de PRIV-01.
 
 ### SEC-01 — Revisar controles e reporte de segurança
@@ -80,6 +80,7 @@ Nenhuma tarefa classificada como P0 com as evidências disponíveis nesta inspe�
 
 - **Prioridade / status:** P2 / TODO.
 - **Descrição:** avaliar teclado, nomes acessíveis e interação dos cards, landmarks e hierarquia de títulos em todas as rotas.
+- **Observação:** a prioridade poderá ser elevada para P1 caso os testes confirmem uma barreira relevante de navegação por teclado.
 - **Arquivos:** [`PortfolioSection.jsx`](../src/components/PortfolioSection.jsx), [`App.jsx`](../src/App.jsx), [`index.html`](../index.html).
 - **Conclusão:** avaliação documentada com teclado e tecnologias assistivas; problemas encontrados tratados e verificados.
 - **Dependências:** nenhuma.
