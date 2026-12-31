@@ -1,5 +1,12 @@
 /* Feedback Visual do Formulário */
 
+.contact form label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
 /* Garante que o botão de envio fique sempre visível */
 .contact form .load-button {
   position: relative !important;
@@ -263,7 +270,7 @@
 /* Mensagens de erro por campo */
 .form-message.error-message {
   display: block;
-  color: var(--color-04);
+  color: #ffb4ad;
   font-size: 0.85rem;
   margin-top: 0.5rem;
   margin-left: 0.5rem;
@@ -411,6 +418,10 @@
 }
 
 @media (max-width: 480px) {
+  .contact form {
+    padding: 1.5rem 1rem;
+  }
+
   .form-status-message {
     font-size: 0.85rem;
     padding: 0.75rem 1rem;
