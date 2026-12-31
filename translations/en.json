@@ -323,6 +323,7 @@
   "whatsapp-modal-company-placeholder": "Company / Role (optional)",
   "whatsapp-modal-send": "Send message",
   "whatsapp-modal-skip": "Skip (use quick message)",
+  "whatsapp-modal-skip-subject": "When skipping, the subject entered may be included in the message.",
   "whatsapp-modal-subject-placeholder": "Subject (optional)",
   "whatsapp-example-name": "Eg: John",
   "whatsapp-example-company": "Eg: Driver at Bassamar",

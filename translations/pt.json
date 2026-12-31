@@ -322,6 +322,7 @@
   "whatsapp-modal-company-placeholder": "Empresa / Posição (opcional)",
   "whatsapp-modal-send": "Enviar mensagem",
   "whatsapp-modal-skip": "Pular (usar mensagem rápida)",
+  "whatsapp-modal-skip-subject": "Ao pular, o assunto preenchido pode ser incluído na mensagem.",
   "whatsapp-modal-subject-placeholder": "Assunto (opcional)",
   "whatsapp-example-name": "Ex: José",
   "whatsapp-example-company": "Ex: Motorista na Bassamar",
