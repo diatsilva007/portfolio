@@ -61,9 +61,15 @@ O contexto anterior mencionava três agentes; a inspeção atual identificou tam
 
 **Pendente ou não verificado:** envio real autorizado e confirmação de entrega; teste completo com leitor de tela; foco após sucesso/erro; comportamento ao trocar de rota durante envio e diante de espera prolongada; localização completa do seletor de país. Ver [FORM-01 a FORM-04](ROADMAP.md).
 
+## WhatsApp
+
+**Implementado no código:** modal e mensagem personalizada em PT-BR/EN; abertura direta nas opções de pular e enviar detalhes; campos limpos ao fechar; aviso com preservação dos dados se o pop-up for bloqueado. Não há novas gravações `wh_leads`, eventos de WhatsApp no `dataLayer` ou requisição ao webhook nesse fluxo.
+
+**Validado localmente:** build e cenários em Chrome headless com dados fictícios, abertura interceptada e serviços externos bloqueados; teclado básico e dimensões de tela selecionadas também foram verificados. Isso não comprova funcionamento em todos os dispositivos, abertura efetiva do WhatsApp, envio ou entrega. [PRIV-02](ROADMAP.md) permanece em revisão.
+
 ## Principais riscos e pendências
 
-- A política de privacidade não descreve adequadamente Formspree, WhatsApp, armazenamento local e eventual webhook; retenção e práticas externas não foram confirmadas.
+- A política de privacidade não descreve adequadamente Formspree, WhatsApp e armazenamento local; retenção e práticas externas não foram confirmadas. Dados históricos de WhatsApp podem continuar em navegadores ou destinos anteriores.
 - O formulário não define timeout e a trava é local à instância; mudança de rota durante uma requisição exige avaliação.
 - Depoimentos usam imagens de um serviço externo; autenticidade e autorização dos textos, nomes e imagens precisam de confirmação.
 - Metadados usam títulos diferentes do posicionamento informado; a imagem Open Graph declara dimensões diferentes do arquivo referenciado.
