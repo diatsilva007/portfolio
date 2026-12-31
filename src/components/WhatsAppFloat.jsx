@@ -15,7 +15,7 @@ export default function WhatsAppFloat() {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [subject, setSubject] = useState("");
-  const [sending, setSending] = useState(false);
+  const [popupBlocked, setPopupBlocked] = useState(false);
   const nameRef = useRef(null);
 
   useEffect(() => {
@@ -500,128 +500,47 @@ export default function WhatsAppFloat() {
     return cleanOutput(message);
   }
 
-  function getUtmParams() {
-    try {
-      const s = window.location.search.replace(/^\?/, "");
-      return Object.fromEntries(new URLSearchParams(s));
-    } catch (e) {
-      return {};
-    }
-  }
-
-  function collectMeta() {
-    return {
-      page: window.location.href,
-      referrer: document.referrer || null,
-      utm: getUtmParams(),
-      timestamp: new Date().toISOString(),
-    };
-  }
-
-  async function submitLead(payload) {
-    // save locally as backup
-    try {
-      const existing = JSON.parse(localStorage.getItem("wh_leads") || "[]");
-      existing.unshift(payload);
-      localStorage.setItem("wh_leads", JSON.stringify(existing.slice(0, 200)));
-    } catch (err) {
-      console.warn("whatsapp: failed saving local lead", err);
-    }
-
-    // optionally post to remote webhook if configured (Vite env: VITE_WHATSAPP_WEBHOOK)
-    const webhook = import.meta.env.VITE_WHATSAPP_WEBHOOK;
-    if (webhook) {
-      try {
-        await fetch(webhook, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-      } catch (err) {
-        console.warn("whatsapp: webhook post failed", err);
-      }
-    }
-  }
-
   function buildUrl(msg) {
     const encoded = encodeURIComponent(msg);
     return `https://wa.me/${PHONE}?text=${encoded}`;
   }
 
-  function handleOpen(e) {
-    e.preventDefault();
-    // open modal optional
-    setOpen(true);
-    // tracking
-    try {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: "whatsapp_click", method: "open_modal" });
-    } catch (err) {
-      console.log("whatsapp: open modal", err);
-    }
-  }
-
-  function handleSkip() {
-    // open whatsapp with default message (cleaned)
-    const msg = formatMessage(null, null, subject.trim() || null);
-    const url = buildUrl(msg);
-    const meta = collectMeta();
-    const payload = {
-      method: "skip",
-      name: null,
-      company: null,
-      subject: subject.trim() || null,
-      message: msg,
-      meta,
-    };
-    // tracking
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "whatsapp_click", ...payload });
-    // persist and optionally send
-    submitLead(payload).catch(() => {});
-    window.open(url, "_blank", "noopener");
+  function handleClose() {
     setOpen(false);
-    // limpar campos após ação
     setName("");
     setCompany("");
     setSubject("");
+    setPopupBlocked(false);
+  }
+
+  function openWhatsApp(message) {
+    const whatsappWindow = window.open("", "_blank");
+    if (!whatsappWindow) {
+      setPopupBlocked(true);
+      return;
+    }
+
+    whatsappWindow.opener = null;
+    whatsappWindow.location.href = buildUrl(message);
+    handleClose();
+  }
+
+  function handleOpen() {
+    setOpen(true);
+  }
+
+  function handleSkip() {
+    openWhatsApp(formatMessage(null, null, subject.trim() || null));
   }
 
   function handleSend() {
-    // build a friendly message replacing placeholders when possible
-    const msg = formatMessage(
-      name.trim() || null,
-      company.trim() || null,
-      subject.trim() || null,
+    openWhatsApp(
+      formatMessage(
+        name.trim() || null,
+        company.trim() || null,
+        subject.trim() || null,
+      ),
     );
-    const url = buildUrl(msg);
-    const meta = collectMeta();
-    const payload = {
-      method: "send_with_details",
-      name: name.trim() || null,
-      company: company.trim() || null,
-      subject: subject.trim() || null,
-      message: msg,
-      meta,
-    };
-    // tracking
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "whatsapp_click", ...payload });
-    // persist and optionally send
-    setSending(true);
-    submitLead(payload)
-      .catch(() => {})
-      .finally(() => {
-        // abrir whatsapp e fechar modal com pequeno delay para o usuário ver o feedback
-        window.open(url, "_blank", "noopener");
-        setTimeout(() => {
-          setOpen(false);
-          setSending(false);
-          setName("");
-          setCompany("");
-          setSubject("");
-        }, 600);
-      });
   }
 
   return (
@@ -660,7 +579,7 @@ export default function WhatsAppFloat() {
       )}
 
       {open && (
-        <div className="wh-modal-overlay" onClick={() => setOpen(false)}>
+        <div className="wh-modal-overlay" onClick={handleClose}>
           <div
             className="wh-modal"
             role="dialog"
@@ -669,7 +588,7 @@ export default function WhatsAppFloat() {
           >
             <button
               className="wh-modal-close"
-              onClick={() => setOpen(false)}
+              onClick={handleClose}
               aria-label={
                 t("whatsapp-modal-close") ||
                 (i18n &&
@@ -727,27 +646,27 @@ export default function WhatsAppFloat() {
               <div
                 className={
                   "wh-helper " +
-                  (sending
-                    ? "ok"
-                    : !(name.trim() || company.trim() || subject.trim())
-                      ? "warn"
-                      : "ok")
+                  (!(name.trim() || company.trim() || subject.trim())
+                    ? "warn"
+                    : "ok")
                 }
                 aria-hidden={false}
                 aria-live="polite"
               >
-                {sending
-                  ? t("whatsapp-modal-sending")
-                  : !(name.trim() || company.trim() || subject.trim())
-                    ? t("whatsapp-modal-require-one")
-                    : t("whatsapp-modal-helper")}
+                {!(name.trim() || company.trim() || subject.trim())
+                  ? t("whatsapp-modal-require-one")
+                  : t("whatsapp-modal-helper")}
               </div>
+              {popupBlocked && (
+                <div className="wh-helper warn" role="alert">
+                  {t("whatsapp-popup-blocked")}
+                </div>
+              )}
             </div>
             <div className="wh-modal-actions">
               <button
                 className="wh-btn wh-btn-ghost wh-btn-ghost--accent"
                 onClick={handleSkip}
-                disabled={sending}
                 aria-label={t("whatsapp-modal-skip")}
                 title={t("whatsapp-modal-skip")}
               >
@@ -757,7 +676,7 @@ export default function WhatsAppFloat() {
                 className="wh-btn wh-btn-primary"
                 onClick={handleSend}
                 disabled={
-                  sending || !(name.trim() || company.trim() || subject.trim())
+                  !(name.trim() || company.trim() || subject.trim())
                 }
                 aria-label={t("whatsapp-modal-send")}
                 title={t("whatsapp-modal-send")}
@@ -778,9 +697,7 @@ export default function WhatsAppFloat() {
                     d="M17.1 14.1c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.34.22-.63.07-.3-.15-1.14-.42-2.17-1.33-.8-.72-1.34-1.61-1.5-1.9-.16-.3-.02-.46.12-.61.12-.12.27-.32.4-.48.13-.17.17-.28.27-.47.1-.2.03-.37-.02-.52-.05-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.03 1.01-1.03 2.46 0 1.45 1.06 2.86 1.21 3.06.15.2 2.09 3.37 5.06 4.73 2.97 1.36 2.97.91 3.51.85.54-.06 1.76-.72 2.01-1.41.25-.69.25-1.28.17-1.41-.08-.13-.27-.2-.57-.35z"
                   />
                 </svg>
-                {sending
-                  ? t("whatsapp-modal-sending")
-                  : t("whatsapp-modal-send")}
+                {t("whatsapp-modal-send")}
               </button>
             </div>
           </div>
