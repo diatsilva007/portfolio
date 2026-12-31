@@ -7,19 +7,21 @@
 | Fluxo | Dados e comportamento observados | Destino ou armazenamento |
 | --- | --- | --- |
 | Contato | Nome, e-mail, telefone, assunto e mensagem, além de campo oculto, são agrupados em `FormData`. | `POST` para o Formspree definido em [`ContactSection.jsx`](../src/components/ContactSection.jsx). |
-| WhatsApp | Nome, empresa/cargo e assunto quando preenchidos, mensagem formatada, método, URL da página, referência, parâmetros da URL e horário. | [`WhatsAppFloat.jsx`](../src/components/WhatsAppFloat.jsx) guarda o payload no navegador, o adiciona ao `dataLayer` e pode enviá-lo a webhook. A mensagem preparada integra a URL de abertura do WhatsApp. |
+| WhatsApp | Nome, empresa/cargo e assunto quando preenchidos, mensagem formatada, método, URL da página, referência, parâmetros da URL e horário. | [`WhatsAppFloat.jsx`](../src/components/WhatsAppFloat.jsx) tenta guardar o payload no navegador, o adiciona ao `dataLayer` e pode enviá-lo a webhook. A mensagem preparada integra a URL de abertura do WhatsApp. |
 | Idioma | Preferência de idioma. | `localStorage`, chave `lang`. |
 | Preferências | Escolhas de categorias e data de gravação. | `localStorage`, chaves `cookieConsent` e `cookieConsentDate`. |
-| Lead do WhatsApp | Payload da interação, limitado aos 200 registros mais recentes. | `localStorage`, chave `wh_leads`; não foi identificada expiração temporal automática. |
+| Lead do WhatsApp | Payload da interação, limitado aos 200 registros mais recentes quando a gravação é bem-sucedida. | Tentativa de gravação em `localStorage`, chave `wh_leads`; não foi identificada expiração temporal automática. |
 
 `window.dataLayer` é uma estrutura em memória acessível aos scripts da página; sua existência não comprova envio a uma plataforma de analytics, mas qualquer integração futura que a leia pode acessar o payload. Os parâmetros capturados correspondem à consulta da URL, não apenas a parâmetros UTM previamente filtrados. Não inclua dados pessoais em URLs de teste ou exemplos.
+
+O código tenta persistir o lead no navegador, mas a operação pode falhar; a exceção é tratada pela implementação. Não há garantia de armazenamento em todas as situações.
 
 O webhook é lido de `VITE_WHATSAPP_WEBHOOK`; sem valor, o código não faz esse `POST`. Sua configuração efetiva, destino, controles e retenção não foram verificados. Variáveis `VITE_` são públicas no bundle e não devem conter segredos. `VITE_FORMSPREE_FORM_ID` aparece em [`.env.example`](../.env.example), mas o contato usa o destino definido diretamente no componente; não trate essa variável como configuração efetiva do formulário.
 
 ## Integrações e rastreamento
 
-- **Formspree:** recebe o formulário quando o usuário envia. Resposta HTTP satisfatória não comprova entrega ou leitura da mensagem. Validação, antispam, segurança, retenção e configurações da conta precisam de verificação externa.
-- **WhatsApp:** a interface abre uma URL `wa.me` com texto codificado; isso não comprova que o usuário tenha enviado ou que o destinatário tenha recebido uma mensagem.
+- **Formspree:** após a validação local bem-sucedida, o navegador tenta enviar os dados. A tentativa não comprova recebimento; sua confirmação depende da resposta da requisição e do funcionamento do serviço externo, e falhas de rede ou do serviço podem impedi-la. Resposta HTTP satisfatória não comprova entrega ou leitura da mensagem. Validação, antispam, segurança, retenção e configurações da conta precisam de verificação externa.
+- **WhatsApp:** a interface abre uma URL `wa.me` com texto codificado; isso não comprova que o usuário tenha enviado ou que o destinatário tenha recebido uma mensagem. No envio com detalhes, se houver webhook configurado, o código aguarda a conclusão da requisição antes de tentar abrir o WhatsApp. Uma requisição pendente pode atrasar ou impedir a continuação do fluxo e manter os botões desabilitados. A configuração real precisa ser confirmada; timeout, recuperação e feedback ao usuário devem ser avaliados em [PRIV-02](ROADMAP.md).
 - **CDNs e recursos externos:** [`index.html`](../index.html) carrega folhas de ícones e particles.js; [`TestimonialsSection.jsx`](../src/components/TestimonialsSection.jsx) referencia imagens externas. Requisições a esses serviços podem transmitir metadados de rede segundo o navegador e as políticas dos provedores.
 - **Tawk.to:** o trecho no HTML está comentado; não foi identificado como chat ativo pelo código inspecionado.
 - **Cookies e analytics:** [`CookieConsent.jsx`](../src/components/CookieConsent.jsx) salva preferências no `localStorage`. Suas opções de analytics e marketing são pontos de integração que atualmente apenas registram mensagens no console; não foi identificado carregamento dessas ferramentas por esse componente. Isso não prova ausência de cookies ou rastreamento por todos os terceiros ou pela hospedagem. Recursos externos são referenciados no HTML independentemente das preferências do banner.
