@@ -84,6 +84,14 @@ node scripts/whatsapp-format-test.mjs
 
 Trata-se de um script demonstrativo, sem asserções, que mantém sua própria implementação de formatação; sua saída não comprova o funcionamento do componente da interface.
 
+Para verificar o modal com dados fictícios, execute na raiz do projeto:
+
+```bash
+node scripts/whatsapp-modal-test.mjs
+```
+
+Esse teste requer Node.js 22 ou posterior e Chrome/Chromium; se necessário, indique o executável pela variável `CHROME_PATH`. Ele usa um perfil temporário, bloqueia destinos externos e simula a abertura do WhatsApp. Não substitui testes com leitores de tela ou a verificação de abertura real.
+
 ## Documentação do projeto
 
 - [Estado do projeto](../docs/PROJECT_STATUS.md)
