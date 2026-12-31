@@ -18,12 +18,10 @@ flowchart TD
     App --> WhatsApp[WhatsAppFloat.jsx]
     Rotas --> Contato[ContactSection.jsx]
     Contato --> Formspree[Formspree]
-    WhatsApp --> Local[localStorage e dataLayer]
     WhatsApp --> WA[WhatsApp]
-    WhatsApp -. variável opcional .-> Webhook[Webhook externo]
 ```
 
-O webhook é opcional; o diagrama não afirma que esteja configurado ou ativo em produção. Para dados e limitações, consulte [segurança e privacidade](SECURITY-PRIVACY.md).
+O diagrama representa o código atual, não deployments anteriores nem necessariamente a versão publicada. Para dados e limitações, consulte [segurança e privacidade](SECURITY-PRIVACY.md).
 
 ## Stack
 
@@ -70,7 +68,9 @@ O tema visual é escuro com detalhes em ciano. [`style.css`](../src/css/style.cs
 
 [`ContactSection.jsx`](../src/components/ContactSection.jsx) valida cinco campos no cliente, cria `FormData` e faz `POST` ao destino Formspree definido no formulário. [`LoadButton.jsx`](../src/components/LoadButton.jsx) recebe o estado de envio. O estado, a trava por referência e o reset pertencem à instância do componente; HTTP não satisfatório e erro de rede têm mensagens distintas. Não há timeout ou cancelamento explícito no fluxo. A validação local não substitui validação no serviço.
 
-[`WhatsAppFloat.jsx`](../src/components/WhatsAppFloat.jsx) concentra modal, formatação da mensagem, metadados, tentativa de persistência local e envio opcional a webhook. No envio com detalhes, se houver webhook configurado, o código aguarda a conclusão da requisição antes de tentar abrir o WhatsApp com a mensagem preparada. Uma requisição pendente pode atrasar ou impedir a continuação do fluxo e manter os botões desabilitados; timeout, recuperação e feedback ao usuário precisam ser avaliados em [PRIV-02](ROADMAP.md). A opção de pular não aguarda o webhook antes de tentar abrir o WhatsApp. A configuração real do webhook, o comportamento dos provedores e a entrega não são comprovados pelo código local.
+[`WhatsAppFloat.jsx`](../src/components/WhatsAppFloat.jsx) concentra o modal e a formatação da mensagem. As opções de pular ou enviar detalhes tentam abrir o WhatsApp diretamente por uma ação do visitante, sem requisição a webhook, gravação de `wh_leads` ou eventos de WhatsApp no `dataLayer`. Os campos são limpos ao fechar o modal; se o navegador bloquear a abertura, um aviso é exibido e os dados permanecem para nova tentativa. Dados informados podem integrar o texto codificado na URL do WhatsApp. A abertura não comprova envio ou entrega da mensagem.
+
+A implementação anterior podia gravar registros locais, publicar eventos e aguardar um webhook no envio com detalhes. A remoção no código atual não apaga registros antigos e não comprova qual versão está publicada. Consulte [PRIV-02](ROADMAP.md).
 
 ## Build e deploy
 
