@@ -70,7 +70,7 @@ O tema visual é escuro com detalhes em ciano. [`style.css`](../src/css/style.cs
 
 [`ContactSection.jsx`](../src/components/ContactSection.jsx) valida cinco campos no cliente, cria `FormData` e faz `POST` ao destino Formspree definido no formulário. [`LoadButton.jsx`](../src/components/LoadButton.jsx) recebe o estado de envio. O estado, a trava por referência e o reset pertencem à instância do componente; HTTP não satisfatório e erro de rede têm mensagens distintas. Não há timeout ou cancelamento explícito no fluxo. A validação local não substitui validação no serviço.
 
-[`WhatsAppFloat.jsx`](../src/components/WhatsAppFloat.jsx) concentra modal, formatação da mensagem, metadados, persistência local e envio opcional a webhook. Abre o WhatsApp com mensagem preparada. O comportamento dos provedores, da entrega e da configuração externa não é comprovado pelo código local.
+[`WhatsAppFloat.jsx`](../src/components/WhatsAppFloat.jsx) concentra modal, formatação da mensagem, metadados, tentativa de persistência local e envio opcional a webhook. No envio com detalhes, se houver webhook configurado, o código aguarda a conclusão da requisição antes de tentar abrir o WhatsApp com a mensagem preparada. Uma requisição pendente pode atrasar ou impedir a continuação do fluxo e manter os botões desabilitados; timeout, recuperação e feedback ao usuário precisam ser avaliados em [PRIV-02](ROADMAP.md). A opção de pular não aguarda o webhook antes de tentar abrir o WhatsApp. A configuração real do webhook, o comportamento dos provedores e a entrega não são comprovados pelo código local.
 
 ## Build e deploy
 
