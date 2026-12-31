@@ -1585,32 +1585,6 @@ h1 {
   opacity: 1;
 }
 
-/* Estilos para mensagens de validação (controladas por JS) */
-.contact form .form-message {
-  display: block;
-  font-size: 0.75rem;
-  padding-left: 0.2rem;
-  font-weight: 500;
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition:
-    opacity 0.3s ease-out,
-    max-height 0.3s ease-out,
-    margin-top 0.3s ease-out;
-}
-
-.contact form .form-message.error-message {
-  color: var(--color-04); /* Vermelho para mensagens de erro */
-}
-
-.contact form .form-message.visible {
-  /* Classe a ser adicionada via JS para mostrar a mensagem */
-  opacity: 1;
-  max-height: 3em; /* Altura suficiente para 1-2 linhas de mensagem */
-  margin-top: 0.3rem; /* Espaço quando visível */
-}
-
 /* Estilos para campos com erro (classe adicionada por JS) */
 .contact form .input-box input.error-field,
 .contact form .input-box textarea.error-field {
