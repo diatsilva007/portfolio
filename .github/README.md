@@ -65,10 +65,10 @@ O build é gerado em `dist/`. O preview não substitui uma verificação no ambi
 | Item | Comportamento atual |
 | --- | --- |
 | Formspree | O endereço do formulário está definido diretamente no componente de contato. O envio depende do serviço externo e da configuração da conta. |
-| `VITE_WHATSAPP_WEBHOOK` | Variável opcional usada no frontend para enviar os dados preenchidos no fluxo do WhatsApp a um webhook. Sem ela, o envio ao webhook é ignorado. |
+| WhatsApp | A mensagem é preparada no navegador e a abertura é tentada diretamente; o código atual não envia dados a webhook. |
 | `VITE_FORMSPREE_FORM_ID` | Aparece em `.env.example`, mas não é lida pelo código atual; defini-la não altera o destino do formulário. |
 
-Variáveis `VITE_` são expostas ao código executado no navegador: não coloque segredos nelas. Para testar contato e webhook, use dados fictícios e confirme antes o destino, pois as ações podem enviar informações a serviços externos.
+Variáveis `VITE_` são expostas ao código executado no navegador: não coloque segredos nelas. Para testar contato ou WhatsApp, confirme antes o destino, pois as ações podem enviar informações a serviços externos.
 
 O arquivo [`vercel.json`](../vercel.json) contém redirecionamento de `/index.html` para `/` e uma regra de reescrita para a aplicação. Isso não comprova o estado atual do deploy nem valida a configuração de outros provedores. Em outra hospedagem, configure o atendimento das rotas da aplicação conforme a plataforma.
 
@@ -94,7 +94,7 @@ Trata-se de um script demonstrativo, sem asserções, que mantém sua própria i
 
 ## Privacidade e limitações
 
-- O formulário envia os dados informados ao Formspree. O fluxo do WhatsApp salva dados e metadados da interação no `localStorage` e pode enviá-los ao webhook configurado; revise destino, retenção e tratamento desses dados.
+- O formulário tenta enviar os dados informados ao Formspree. O fluxo atual do WhatsApp inclui na URL a mensagem preparada, sem novas gravações de leads ou envio a webhook. Registros antigos eventualmente existentes não são excluídos automaticamente; revise sua retenção e tratamento.
 - O banner salva preferências no navegador, mas recursos externos já são carregados pelo HTML. As preferências e a [política de privacidade](../src/pages/PrivacyPolicy.jsx) devem ser revisadas em conjunto com os serviços efetivamente utilizados.
 - A configuração do Vite define alguns cabeçalhos para o servidor de desenvolvimento; não é evidência de que estejam presentes na hospedagem. O [guia de segurança](SECURITY.md) contém recomendações e afirmações que precisam de revisão antes de serem consideradas controles implantados.
 - Funcionalidade, acessibilidade e comportamento em dispositivos e integrações externas devem ser verificados no ambiente de destino; não há garantia de cobertura automatizada.
