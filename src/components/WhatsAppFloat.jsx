@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useCallback, useRef, useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import BackToTop from "./BackToTop.jsx";
@@ -15,12 +15,59 @@ export default function WhatsAppFloat() {
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [subject, setSubject] = useState("");
-  const [popupBlocked, setPopupBlocked] = useState(false);
+  const [blockedAttempts, setBlockedAttempts] = useState(0);
+  const triggerRef = useRef(null);
+  const modalRef = useRef(null);
   const nameRef = useRef(null);
 
+  const handleClose = useCallback(() => {
+    setOpen(false);
+    setName("");
+    setCompany("");
+    setSubject("");
+    setBlockedAttempts(0);
+  }, []);
+
   useEffect(() => {
-    if (open && nameRef.current) nameRef.current.focus();
-  }, [open]);
+    if (!open) return;
+
+    const modal = modalRef.current;
+    const trigger = triggerRef.current;
+    nameRef.current.focus();
+
+    const keepFocusInside = (event) => {
+      if (!modal.contains(event.target)) nameRef.current.focus();
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        handleClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const controls = modal.querySelectorAll(
+        "button:not([disabled]), input:not([disabled])",
+      );
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("focusin", keepFocusInside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("focusin", keepFocusInside);
+      document.removeEventListener("keydown", handleKeyDown);
+      if (trigger && trigger.isConnected) trigger.focus();
+    };
+  }, [open, handleClose]);
 
   useEffect(() => {
     const checkBottom = () => {
@@ -505,18 +552,10 @@ export default function WhatsAppFloat() {
     return `https://wa.me/${PHONE}?text=${encoded}`;
   }
 
-  function handleClose() {
-    setOpen(false);
-    setName("");
-    setCompany("");
-    setSubject("");
-    setPopupBlocked(false);
-  }
-
   function openWhatsApp(message) {
     const whatsappWindow = window.open("", "_blank");
     if (!whatsappWindow) {
-      setPopupBlocked(true);
+      setBlockedAttempts((attempts) => attempts + 1);
       return;
     }
 
@@ -549,6 +588,7 @@ export default function WhatsAppFloat() {
         <BackToTop />
       ) : (
         <button
+          ref={triggerRef}
           type="button"
           onClick={handleOpen}
           className="whatsapp-float"
@@ -581,9 +621,11 @@ export default function WhatsAppFloat() {
       {open && (
         <div className="wh-modal-overlay" onClick={handleClose}>
           <div
+            ref={modalRef}
             className="wh-modal"
             role="dialog"
             aria-modal="true"
+            aria-labelledby="wh-modal-title"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -611,7 +653,9 @@ export default function WhatsAppFloat() {
                 ×
               </span>
             </button>
-            <h3 className="wh-modal-title">{t("whatsapp-modal-title")}</h3>
+            <h3 id="wh-modal-title" className="wh-modal-title">
+              {t("whatsapp-modal-title")}
+            </h3>
             <div className="wh-modal-grid two-col">
               <input
                 ref={nameRef}
@@ -657,8 +701,11 @@ export default function WhatsAppFloat() {
                   ? t("whatsapp-modal-require-one")
                   : t("whatsapp-modal-helper")}
               </div>
-              {popupBlocked && (
-                <div className="wh-helper warn" role="alert">
+              <div id="wh-skip-subject" className="wh-helper">
+                {t("whatsapp-modal-skip-subject")}
+              </div>
+              {blockedAttempts > 0 && (
+                <div key={blockedAttempts} className="wh-helper warn" role="alert">
                   {t("whatsapp-popup-blocked")}
                 </div>
               )}
@@ -668,6 +715,7 @@ export default function WhatsAppFloat() {
                 className="wh-btn wh-btn-ghost wh-btn-ghost--accent"
                 onClick={handleSkip}
                 aria-label={t("whatsapp-modal-skip")}
+                aria-describedby="wh-skip-subject"
                 title={t("whatsapp-modal-skip")}
               >
                 {t("whatsapp-modal-skip")}
