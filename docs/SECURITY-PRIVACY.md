@@ -7,7 +7,7 @@
 | Fluxo | Dados e comportamento observados | Destino ou armazenamento |
 | --- | --- | --- |
 | Contato | Nome, e-mail, telefone, assunto e mensagem, além de campo oculto, são agrupados em `FormData`. | `POST` para o Formspree definido em [`ContactSection.jsx`](../src/components/ContactSection.jsx). |
-| WhatsApp | Nome, empresa/cargo e assunto, quando preenchidos, podem compor a mensagem formatada; ao pular, o assunto preenchido ainda pode ser incluído. | [`WhatsAppFloat.jsx`](../src/components/WhatsAppFloat.jsx) prepara uma URL do WhatsApp contendo a mensagem. Os campos são mantidos em estado React enquanto o modal está aberto e limpos ao fechá-lo. |
+| WhatsApp | Nome, empresa/cargo e assunto, quando preenchidos, podem compor a mensagem formatada; ao pular, a interface informa que o assunto preenchido ainda pode ser incluído. | [`WhatsAppFloat.jsx`](../src/components/WhatsAppFloat.jsx) prepara uma URL do WhatsApp contendo a mensagem. Os campos são mantidos em estado React enquanto o modal está aberto e limpos ao fechá-lo. |
 | Idioma | Preferência de idioma. | `localStorage`, chave `lang`. |
 | Preferências | Escolhas de categorias e data de gravação. | `localStorage`, chaves `cookieConsent` e `cookieConsentDate`. |
 

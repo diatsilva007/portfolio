@@ -26,7 +26,7 @@ Esta documentação descreve o código inspecionado nesta data, não uma certifi
 | [`translations/`](../translations/) | Textos PT-BR e EN. |
 | [`public/`](../public/) | Imagens, currículos, `robots.txt` e sitemap. |
 | [`img/`](../img/) e [`js/`](../js/) | Recursos e scripts existentes, incluindo materiais legados. |
-| [`scripts/`](../scripts/) | Exemplo de formatação de mensagem do WhatsApp, sem asserções. |
+| [`scripts/`](../scripts/) | Exemplo de formatação sem asserções e teste automatizado do modal WhatsApp em navegador headless. |
 | [`.github/`](../.github/) | README, guia de segurança e configuração do Copilot. |
 | [`docs/`](./) | Esta documentação e recursos já existentes. |
 
@@ -63,9 +63,9 @@ O contexto anterior mencionava três agentes; a inspeção atual identificou tam
 
 ## WhatsApp
 
-**Implementado no código:** modal e mensagem personalizada em PT-BR/EN; abertura direta nas opções de pular e enviar detalhes; campos limpos ao fechar; aviso com preservação dos dados se o pop-up for bloqueado. Não há novas gravações `wh_leads`, eventos de WhatsApp no `dataLayer` ou requisição ao webhook nesse fluxo.
+**Implementado no código:** modal e mensagem personalizada em PT-BR/EN; abertura direta nas opções de pular e enviar detalhes; campos limpos ao fechar; aviso com preservação dos dados se o pop-up for bloqueado. O diálogo associa o título, gerencia o foco e permite Escape; a opção de pular informa que pode incluir o assunto preenchido. Não há novas gravações `wh_leads`, eventos de WhatsApp no `dataLayer` ou requisição ao webhook nesse fluxo.
 
-**Validado localmente:** build e cenários em Chrome headless com dados fictícios, abertura interceptada e serviços externos bloqueados; teclado básico e dimensões de tela selecionadas também foram verificados. Isso não comprova funcionamento em todos os dispositivos, abertura efetiva do WhatsApp, envio ou entrega. [PRIV-02](ROADMAP.md) permanece em revisão.
+**Validado localmente:** build e teste automatizado em Chrome headless com dados fictícios, abertura simulada e serviços externos bloqueados; foco, Escape, bloqueios repetidos e tela de 320 × 240 também foram verificados. Isso não comprova anúncios por leitores de tela, funcionamento em todos os dispositivos, abertura efetiva do WhatsApp, envio ou entrega. [PRIV-02](ROADMAP.md) permanece em revisão.
 
 ## Principais riscos e pendências
 

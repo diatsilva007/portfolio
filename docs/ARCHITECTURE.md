@@ -43,6 +43,7 @@ Consulte [`package.json`](../package.json) para versões declaradas. O lockfile 
 - [`src/hooks/useTypewriter.js`](../src/hooks/useTypewriter.js): hook de efeito de digitação; [`src/config/whatsappRoles.js`](../src/config/whatsappRoles.js) fornece termos usados pelo WhatsApp.
 - [`translations/`](../translations/): recursos de idioma; [`public/`](../public/) contém ativos públicos, sitemap e robots. [`img/`](../img/) e [`js/`](../js/) também contêm recursos existentes.
 - [`scripts/whatsapp-format-test.mjs`](../scripts/whatsapp-format-test.mjs): demonstração independente de formatação, sem asserções e sem substituir testes do componente.
+- [`scripts/whatsapp-modal-test.mjs`](../scripts/whatsapp-modal-test.mjs): teste do modal em Chrome/Chromium headless, com destinos externos bloqueados e abertura do WhatsApp simulada.
 
 ## Rotas
 
@@ -69,6 +70,8 @@ O tema visual é escuro com detalhes em ciano. [`style.css`](../src/css/style.cs
 [`ContactSection.jsx`](../src/components/ContactSection.jsx) valida cinco campos no cliente, cria `FormData` e faz `POST` ao destino Formspree definido no formulário. [`LoadButton.jsx`](../src/components/LoadButton.jsx) recebe o estado de envio. O estado, a trava por referência e o reset pertencem à instância do componente; HTTP não satisfatório e erro de rede têm mensagens distintas. Não há timeout ou cancelamento explícito no fluxo. A validação local não substitui validação no serviço.
 
 [`WhatsAppFloat.jsx`](../src/components/WhatsAppFloat.jsx) concentra o modal e a formatação da mensagem. As opções de pular ou enviar detalhes tentam abrir o WhatsApp diretamente por uma ação do visitante, sem requisição a webhook, gravação de `wh_leads` ou eventos de WhatsApp no `dataLayer`. Os campos são limpos ao fechar o modal; se o navegador bloquear a abertura, um aviso é exibido e os dados permanecem para nova tentativa. Dados informados podem integrar o texto codificado na URL do WhatsApp. A abertura não comprova envio ou entrega da mensagem.
+
+O diálogo associa seu título, mantém o foco em seus controles, aceita Escape e tenta restaurar o foco ao botão de abertura quando ele ainda está disponível. O aviso é inserido novamente a cada tentativa bloqueada. A interface informa em PT-BR/EN que o assunto preenchido pode ser incluído ao pular. A verificação de anúncios com leitores de tela continua pendente.
 
 A implementação anterior podia gravar registros locais, publicar eventos e aguardar um webhook no envio com detalhes. A remoção no código atual não apaga registros antigos e não comprova qual versão está publicada. Consulte [PRIV-02](ROADMAP.md).
 
