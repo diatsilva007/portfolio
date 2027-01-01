@@ -8,6 +8,8 @@
   left: 0;
   right: 0;
   z-index: 10000;
+  max-height: 100vh;
+  overflow-y: auto;
   animation: slideUp 0.5s ease-out;
 }
 
@@ -262,6 +264,11 @@
   .cookie-preferences {
     max-height: 50vh;
   }
+}
+
+/* Reserva espaço para o botão flutuante, inclusive junto à barra de rolagem. */
+.cookie-consent-banner {
+  padding-right: 112px;
 }
 
 /* Scrollbar personalizado para preferências */
