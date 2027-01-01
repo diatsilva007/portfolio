@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Navigate, Routes, Route } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
@@ -27,6 +27,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy.jsx";
 const App = () => {
   const location = useLocation();
   const { t, i18n } = useTranslation();
+  const [whatsappOpen, setWhatsappOpen] = useState(false);
 
   // Tab animation effect
   useEffect(() => {
@@ -220,8 +221,8 @@ const App = () => {
         </Routes>
       </AnimatePresence>
       <Footer />
-      <WhatsAppFloat />
-      <CookieConsent />
+      <WhatsAppFloat open={whatsappOpen} onOpenChange={setWhatsappOpen} />
+      <CookieConsent whatsappOpen={whatsappOpen} />
     </>
   );
 };
