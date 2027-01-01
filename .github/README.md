@@ -90,7 +90,7 @@ Para verificar o modal com dados fictícios, execute na raiz do projeto:
 node scripts/whatsapp-modal-test.mjs
 ```
 
-Esse teste requer Node.js 22 ou posterior e Chrome/Chromium; se necessário, indique o executável pela variável `CHROME_PATH`. Ele usa um perfil temporário, bloqueia destinos externos e simula a abertura do WhatsApp. Não substitui testes com leitores de tela ou a verificação de abertura real.
+Esse teste requer Node.js 22 ou posterior e Chrome/Chromium; se necessário, indique o executável pela variável `CHROME_PATH`. Ele usa um perfil temporário, bloqueia destinos externos e simula a abertura do WhatsApp. Inclui casos de retorno alternativo de foco e interação com o banner de cookies. Não substitui testes manuais, com leitores de tela ou a verificação de abertura real.
 
 ## Documentação do projeto
 
