@@ -7,26 +7,26 @@ import "./whatsapp.css";
 
 const PHONE = "5535997714779"; // número em formato internacional sem +
 
-export default function WhatsAppFloat() {
+export default function WhatsAppFloat({ open, onOpenChange }) {
   const { t, i18n } = useTranslation();
   const { pathname } = useLocation();
-  const [open, setOpen] = useState(false);
   const [isAtBottom, setIsAtBottom] = useState(false);
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [subject, setSubject] = useState("");
   const [blockedAttempts, setBlockedAttempts] = useState(0);
   const triggerRef = useRef(null);
+  const backToTopRef = useRef(null);
   const modalRef = useRef(null);
   const nameRef = useRef(null);
 
   const handleClose = useCallback(() => {
-    setOpen(false);
+    onOpenChange(false);
     setName("");
     setCompany("");
     setSubject("");
     setBlockedAttempts(0);
-  }, []);
+  }, [onOpenChange]);
 
   useEffect(() => {
     if (!open) return;
@@ -65,7 +65,10 @@ export default function WhatsAppFloat() {
     return () => {
       document.removeEventListener("focusin", keepFocusInside);
       document.removeEventListener("keydown", handleKeyDown);
-      if (trigger && trigger.isConnected) trigger.focus();
+      const returnTarget = trigger && trigger.isConnected
+        ? trigger
+        : backToTopRef.current || document.querySelector("header button.logo");
+      if (returnTarget && returnTarget.isConnected) returnTarget.focus();
     };
   }, [open, handleClose]);
 
@@ -565,7 +568,7 @@ export default function WhatsAppFloat() {
   }
 
   function handleOpen() {
-    setOpen(true);
+    onOpenChange(true);
   }
 
   function handleSkip() {
@@ -585,7 +588,7 @@ export default function WhatsAppFloat() {
   return (
     <div className="whatsapp-wrapper" aria-hidden={false}>
       {isAtBottom && !open ? (
-        <BackToTop />
+        <BackToTop ref={backToTopRef} />
       ) : (
         <button
           ref={triggerRef}
