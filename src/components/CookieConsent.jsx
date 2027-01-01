@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import "../css/CookieConsent.css";
 
-const CookieConsent = () => {
+const CookieConsent = ({ whatsappOpen }) => {
   const { t } = useTranslation();
   const [showBanner, setShowBanner] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
@@ -86,7 +86,7 @@ const CookieConsent = () => {
     }));
   };
 
-  if (!showBanner) return null;
+  if (!showBanner || whatsappOpen) return null;
 
   return (
     <div className="cookie-consent-overlay">
