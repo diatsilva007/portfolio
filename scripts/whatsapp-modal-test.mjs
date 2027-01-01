@@ -92,6 +92,7 @@ async function activate(selector) {
 }
 
 async function openModal() {
+  await evaluate("void (window.__testTrigger = document.querySelector('.whatsapp-float:not(.whatsapp-float--top)'))");
   await activate(".whatsapp-float:not(.whatsapp-float--top)");
   await until("Boolean(document.querySelector('.wh-modal'))", "abrir modal");
   await until(
@@ -115,7 +116,7 @@ async function fill(values) {
 async function assertClosedAndFocused() {
   await until("!document.querySelector('.wh-modal')", "fechar modal");
   await until(
-    "document.activeElement === document.querySelector('.whatsapp-float:not(.whatsapp-float--top)')",
+    "document.activeElement === window.__testTrigger && window.__testTrigger.isConnected",
     "restaurar foco",
   );
 }
@@ -196,7 +197,11 @@ try {
       if (location.hostname === '127.0.0.1') {
         const lang = new URLSearchParams(location.search).get('testLang');
         localStorage.setItem('lang', lang);
-        localStorage.setItem('cookieConsent', JSON.stringify({necessary:true,analytics:false,marketing:false}));
+        if (new URLSearchParams(location.search).has('noConsent')) {
+          localStorage.removeItem('cookieConsent');
+        } else {
+          localStorage.setItem('cookieConsent', JSON.stringify({necessary:true,analytics:false,marketing:false}));
+        }
         localStorage.setItem('wh_leads', 'test-sentinel');
         window.__writes = 0; window.__fetches = []; window.__calls = []; window.__blockPopup = true;
         window.dataLayer = [{event:'test-sentinel'}];
@@ -266,7 +271,10 @@ try {
       true,
       "cada bloqueio deve inserir um novo alerta",
     );
-    assert.equal(await evaluate("document.querySelector('.wh-modal-input').value"), "Nome Exemplo");
+    assert.deepEqual(
+      await evaluate("[...document.querySelectorAll('.wh-modal-input')].map(e => e.value)"),
+      ["Nome Exemplo", "Empresa Exemplo", "Assunto Exemplo"],
+    );
     const alertText = await evaluate("document.querySelector('.wh-modal [role=alert]').textContent");
     assert.ok(lang === "pt" ? alertText.includes("novamente") : alertText.includes("again"));
 
@@ -337,6 +345,141 @@ try {
     assert.deepEqual(await evaluate("window.__fetches"), []);
     console.log(`${lang}: modal, foco, bloqueio, limpeza, pular e responsividade OK`);
   }
+
+  await command("Emulation.setDeviceMetricsOverride", {
+    width: 320,
+    height: 568,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  await command("Page.navigate", { url: `${base}?testLang=pt&noConsent=1` });
+  await until(
+    "Boolean(document.querySelector('.whatsapp-float:not(.whatsapp-float--top)'))",
+    "aplicação sem consentimento",
+  );
+  assert.equal(await evaluate("Boolean(document.querySelector('.cookie-consent-overlay'))"), false);
+  await openModal();
+  await wait(1400);
+  assert.equal(
+    await evaluate("Boolean(document.querySelector('.cookie-consent-overlay'))"),
+    false,
+    "banner deve aguardar o fechamento do modal",
+  );
+  assert.equal(await evaluate("document.activeElement.classList.contains('wh-modal-input')"), true);
+  await key("Tab");
+  assert.equal(
+    await evaluate("document.activeElement === document.querySelectorAll('.wh-modal-input')[1]"),
+    true,
+  );
+  await key("Tab", true);
+  assert.equal(
+    await evaluate("document.activeElement === document.querySelector('.wh-modal-input')"),
+    true,
+  );
+  await key("Escape");
+  await assertClosedAndFocused();
+  await until("Boolean(document.querySelector('.cookie-consent-overlay'))", "banner adiado");
+  await wait(600);
+  assert.equal(await evaluate("document.activeElement === window.__testTrigger"), true);
+  for (const [width, height] of [[320, 240], [320, 568], [1280, 800]]) {
+    await command("Emulation.setDeviceMetricsOverride", {
+      width, height, deviceScaleFactor: 1, mobile: width < 768,
+    });
+    assert.equal(
+      await evaluate(`(() => {
+        const button = document.querySelector('.whatsapp-float');
+        const rect = button.getBoundingClientRect();
+        return button.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+      })()`),
+      true,
+      `banner não deve cobrir o botão flutuante em ${width}x${height}`,
+    );
+    for (const selector of [".btn-secondary", ".btn-settings", ".btn-primary"]) {
+      const state = await evaluate(`(() => {
+          const button = document.querySelector(${JSON.stringify(".cookie-actions " + selector)});
+          button.scrollIntoView({block:'nearest', behavior:'instant'});
+          const rect = button.getBoundingClientRect();
+          const floating = document.querySelector('.whatsapp-float').getBoundingClientRect();
+          const overlaps = rect.left < floating.right && rect.right > floating.left &&
+            rect.top < floating.bottom && rect.bottom > floating.top;
+          return { overlaps, hit: button.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)),
+            rect:rect.toJSON(), floating:floating.toJSON() };
+        })()`);
+      assert.ok(
+        !state.overlaps && state.hit,
+        `opção ${selector} deve estar acessível em ${width}x${height}: ${JSON.stringify(state)}`,
+      );
+    }
+  }
+  await activate(".cookie-actions .btn-secondary");
+  assert.equal(await evaluate("Boolean(document.querySelector('.cookie-consent-overlay'))"), false);
+  assert.deepEqual(
+    await evaluate("JSON.parse(localStorage.getItem('cookieConsent'))"),
+    { necessary: true, analytics: false, marketing: false },
+  );
+  console.log("Banner adiado, foco e consentimento necessário OK");
+
+  await evaluate("window.dispatchEvent(new Event('openCookieConsent'))");
+  await until("Boolean(document.querySelector('.cookie-preferences'))", "preferências");
+  await evaluate("document.querySelectorAll('.preference-label')[1].click()");
+  assert.equal(await evaluate("document.querySelectorAll('.preference-label input')[1].checked"), true);
+  await openModal();
+  assert.equal(await evaluate("Boolean(document.querySelector('.cookie-consent-overlay'))"), false);
+  await key("Escape");
+  await assertClosedAndFocused();
+  await until("Boolean(document.querySelector('.cookie-preferences'))", "preferências retomadas");
+  assert.equal(await evaluate("document.querySelectorAll('.preference-label input')[1].checked"), true);
+  await activate(".cookie-actions .btn-primary");
+  assert.deepEqual(
+    await evaluate("JSON.parse(localStorage.getItem('cookieConsent'))"),
+    { necessary: true, analytics: true, marketing: false },
+  );
+  await evaluate("window.dispatchEvent(new Event('openCookieConsent'))");
+  await until("Boolean(document.querySelector('.cookie-preferences'))", "reabrir preferências");
+  await activate(".cookie-actions .btn-secondary");
+  await activate(".cookie-actions .btn-primary");
+  assert.deepEqual(
+    await evaluate("JSON.parse(localStorage.getItem('cookieConsent'))"),
+    { necessary: true, analytics: true, marketing: true },
+  );
+  console.log("Preferências personalizadas preservadas durante o modal OK");
+  await command("Emulation.clearDeviceMetricsOverride");
+
+  await openModal();
+  await evaluate("window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'})");
+  await until(
+    "document.scrollingElement.scrollTop >= document.scrollingElement.scrollHeight - document.scrollingElement.clientHeight - 2",
+    "rolagem até o fim",
+  );
+  await wait(250);
+  await key("Escape");
+  await until("!document.querySelector('.wh-modal')", "fechar no fim da página");
+  await until(
+    "document.activeElement === document.querySelector('.whatsapp-float--top')",
+    "foco alternativo no botão voltar ao topo",
+  );
+  assert.equal(await evaluate("window.__testTrigger.isConnected"), false);
+  console.log("Foco alternativo ao fechar no fim da página OK");
+
+  await evaluate("window.scrollTo({top: 0, behavior: 'instant'})");
+  await until(
+    "Boolean(document.querySelector('.whatsapp-float:not(.whatsapp-float--top)'))",
+    "retorno ao início",
+  );
+  await openModal();
+  await evaluate("window.__testTrigger.remove()");
+  await key("Escape");
+  await until("!document.querySelector('.wh-modal')", "fechar sem acionador");
+  await until(
+    "document.activeElement === document.querySelector('header button.logo')",
+    "foco alternativo no cabeçalho",
+  );
+  assert.equal(await evaluate("window.__writes"), 0);
+  assert.equal(await evaluate("localStorage.getItem('wh_leads')"), "test-sentinel");
+  assert.equal(await evaluate("window.dataLayer.length"), 1);
+  assert.deepEqual(await evaluate("window.__fetches"), []);
+  console.log("Foco alternativo sem botão flutuante OK");
+
   assert.deepEqual(pageErrors, [], "Exceções não tratadas na página");
   assert.deepEqual(interceptionErrors, [], "Falhas na interceptação de rede");
   console.log("Navegação externa e abertura do WhatsApp foram simuladas.");
