@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-const BackToTop = () => {
+const BackToTop = React.forwardRef(function BackToTop(_props, ref) {
   const navigate = useNavigate();
   const location = useLocation();
   const { t } = useTranslation();
@@ -34,6 +34,7 @@ const BackToTop = () => {
 
   return (
     <button
+      ref={ref}
       type="button"
       className="whatsapp-float whatsapp-float--top"
       onClick={scrollToTop}
@@ -46,6 +47,6 @@ const BackToTop = () => {
       </span>
     </button>
   );
-};
+});
 
 export default BackToTop;
