@@ -71,7 +71,9 @@ O tema visual é escuro com detalhes em ciano. [`style.css`](../src/css/style.cs
 
 [`WhatsAppFloat.jsx`](../src/components/WhatsAppFloat.jsx) concentra o modal e a formatação da mensagem. As opções de pular ou enviar detalhes tentam abrir o WhatsApp diretamente por uma ação do visitante, sem requisição a webhook, gravação de `wh_leads` ou eventos de WhatsApp no `dataLayer`. Os campos são limpos ao fechar o modal; se o navegador bloquear a abertura, um aviso é exibido e os dados permanecem para nova tentativa. Dados informados podem integrar o texto codificado na URL do WhatsApp. A abertura não comprova envio ou entrega da mensagem.
 
-O diálogo associa seu título, mantém o foco em seus controles, aceita Escape e tenta restaurar o foco ao botão de abertura quando ele ainda está disponível. O aviso é inserido novamente a cada tentativa bloqueada. A interface informa em PT-BR/EN que o assunto preenchido pode ser incluído ao pular. A verificação de anúncios com leitores de tela continua pendente.
+O diálogo associa seu título, mantém o foco em seus controles e aceita Escape. Ao fechar, retorna o foco ao botão de abertura; se ele tiver sido substituído, usa o botão de voltar ao topo ou, na ausência deste, o botão inicial do cabeçalho. O aviso é inserido novamente a cada tentativa bloqueada. A interface informa em PT-BR/EN que o assunto preenchido pode ser incluído ao pular. A verificação de anúncios com leitores de tela continua pendente.
+
+[`App.jsx`](../src/App.jsx) compartilha o estado de abertura com [`CookieConsent.jsx`](../src/components/CookieConsent.jsx): o banner aguarda o fechamento do diálogo, preservando a tela e as escolhas de preferências em andamento. Quando o banner aparece, os estilos reservam espaço para o botão flutuante e permitem rolagem em telas baixas. Isso não altera o carregamento de recursos externos nem comprova sua conformidade com as preferências.
 
 A implementação anterior podia gravar registros locais, publicar eventos e aguardar um webhook no envio com detalhes. A remoção no código atual não apaga registros antigos e não comprova qual versão está publicada. Consulte [PRIV-02](ROADMAP.md).
 

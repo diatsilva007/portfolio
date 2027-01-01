@@ -21,7 +21,7 @@ Nenhuma tarefa classificada como P0 com as evidências disponíveis nesta inspe�
 ### PRIV-02 — Minimizar dados do WhatsApp
 
 - **Prioridade / status:** P1 / IN_REVIEW.
-- **Descrição:** o código atual deixou de gravar `wh_leads`, publicar eventos de WhatsApp no `dataLayer` e enviar dados a webhook; a abertura passou a ser direta, com aviso quando bloqueada. O modal recebeu ajustes de foco e esclarece o assunto ao pular. Registros históricos e a versão publicada ainda exigem verificação.
+- **Descrição:** o código atual deixou de gravar `wh_leads`, publicar eventos de WhatsApp no `dataLayer` e enviar dados a webhook; a abertura passou a ser direta, com aviso quando bloqueada. O modal recebeu retorno alternativo de foco, coordenação com o banner de cookies e esclarecimento do assunto ao pular. Registros históricos e a versão publicada ainda exigem verificação.
 - **Arquivos:** [`WhatsAppFloat.jsx`](../src/components/WhatsAppFloat.jsx), [`whatsapp-modal-test.mjs`](../scripts/whatsapp-modal-test.mjs), [SECURITY-PRIVACY.md](SECURITY-PRIVACY.md).
 - **Conclusão:** minimização e fluxos verificados; estratégia para retenção e exclusão dos dados históricos aprovada; versão publicada verificada quando houver deploy autorizado. No código atual, a remoção do webhook elimina a espera por essa requisição; o aviso e a recuperação de bloqueio de pop-up foram verificados por simulação. A validação com leitores de tela permanece pendente em A11Y-02.
 - **Dependências:** decisões de PRIV-01.

@@ -65,7 +65,9 @@ O contexto anterior mencionava três agentes; a inspeção atual identificou tam
 
 **Implementado no código:** modal e mensagem personalizada em PT-BR/EN; abertura direta nas opções de pular e enviar detalhes; campos limpos ao fechar; aviso com preservação dos dados se o pop-up for bloqueado. O diálogo associa o título, gerencia o foco e permite Escape; a opção de pular informa que pode incluir o assunto preenchido. Não há novas gravações `wh_leads`, eventos de WhatsApp no `dataLayer` ou requisição ao webhook nesse fluxo.
 
-**Validado localmente:** build e teste automatizado em Chrome headless com dados fictícios, abertura simulada e serviços externos bloqueados; foco, Escape, bloqueios repetidos e tela de 320 × 240 também foram verificados. Isso não comprova anúncios por leitores de tela, funcionamento em todos os dispositivos, abertura efetiva do WhatsApp, envio ou entrega. [PRIV-02](ROADMAP.md) permanece em revisão.
+**Implementado no código:** foco alternativo no botão de voltar ao topo ou, se ausente, no botão inicial do cabeçalho; banner de cookies adiado enquanto o modal estiver aberto, sem descartar preferências em edição.
+
+**Validado localmente:** build e teste automatizado em Chrome headless com dados fictícios, abertura simulada e serviços externos bloqueados; foco normal e alternativo, Escape, bloqueios repetidos, banner adiado, preferências e tamanhos selecionados foram verificados. Isso não comprova anúncios por leitores de tela, funcionamento em todos os dispositivos, abertura efetiva do WhatsApp, envio ou entrega. [PRIV-02](ROADMAP.md) permanece em revisão.
 
 ## Principais riscos e pendências
 
